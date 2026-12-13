@@ -1,4 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { transformJSONSchema } from "@anthropic-ai/sdk/lib/transform-json-schema";
+import { z } from "zod";
 import type { CompletionRequest, CompletionResult, LlmProvider, StopReason } from "./types.ts";
 
 const DEFAULT_MAX_TOKENS = 16_000;
@@ -16,6 +18,12 @@ function toStopReason(reason: Anthropic.Message["stop_reason"]): StopReason {
   }
 }
 
+// sdk's zodOutputFormat puts shared parts into $defs, and the api rejects $defs inside anyOf
+function toOutputFormat(schema: z.ZodType): Anthropic.JSONOutputFormat {
+  const jsonSchema = z.toJSONSchema(schema, { reused: "inline" });
+  return { type: "json_schema", schema: transformJSONSchema(jsonSchema) };
+}
+
 export function createAnthropicProvider(apiKey: string): LlmProvider {
   const client = new Anthropic({ apiKey });
 
@@ -29,6 +37,9 @@ export function createAnthropicProvider(apiKey: string): LlmProvider {
         max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
         system: request.system,
         messages: request.messages,
+        ...(request.outputSchema && {
+          output_config: { format: toOutputFormat(request.outputSchema) },
+        }),
       });
       const latencyMs = Math.round(performance.now() - startedAt);
 

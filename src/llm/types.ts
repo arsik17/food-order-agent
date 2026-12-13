@@ -1,3 +1,4 @@
+import type { z } from "zod";
 import type { ModelId, ProviderName } from "./models.ts";
 
 export type ChatMessage = {
@@ -10,6 +11,8 @@ export type CompletionRequest = {
   system: string;
   messages: ChatMessage[];
   maxTokens?: number;
+  // provider forces the reply into this shape, the caller still validates it
+  outputSchema?: z.ZodType;
 };
 
 export type StopReason = "end" | "max_tokens" | "refusal" | "other";
