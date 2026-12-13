@@ -1,105 +1,225 @@
 {
   "restaurant": "demo-almaty",
   "currency": "KZT",
-  "allergen_codes": ["gluten", "milk", "eggs", "nuts", "fish", "sesame"],
   "items": [
     {
       "id": "pizza_margherita",
       "name": "Маргарита",
       "category": "pizza",
       "price": 2900,
-      "ingredients": ["тесто", "томатный соус", "моцарелла", "базилик"],
-      "removable": ["базилик"],
-      "allergens": ["gluten", "milk"]
+      "ingredients": [
+        "тесто",
+        "томатный соус",
+        "моцарелла",
+        "базилик"
+      ],
+      "removable": [
+        "базилик"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
     },
     {
       "id": "pizza_pepperoni",
       "name": "Пепперони",
       "category": "pizza",
       "price": 3400,
-      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони", "халапеньо"],
-      "removable": ["халапеньо"],
-      "allergens": ["gluten", "milk"]
+      "ingredients": [
+        "тесто",
+        "томатный соус",
+        "моцарелла",
+        "пепперони",
+        "халапеньо"
+      ],
+      "removable": [
+        "халапеньо"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
     },
     {
       "id": "pizza_chicken_bbq",
       "name": "Барбекю с курицей",
       "category": "pizza",
       "price": 3600,
-      "ingredients": ["тесто", "соус барбекю", "моцарелла", "курица", "красный лук"],
-      "removable": ["красный лук"],
-      "allergens": ["gluten", "milk"]
+      "ingredients": [
+        "тесто",
+        "соус барбекю",
+        "моцарелла",
+        "курица",
+        "красный лук"
+      ],
+      "removable": [
+        "красный лук"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
     },
     {
       "id": "pizza_pesto_chicken",
       "name": "Песто с курицей",
       "category": "pizza",
       "price": 3800,
-      "ingredients": ["тесто", "соус песто с кедровым орехом", "моцарелла", "курица", "томаты черри"],
-      "removable": ["томаты черри"],
-      "allergens": ["gluten", "milk", "nuts"]
+      "ingredients": [
+        "тесто",
+        "соус песто с кедровым орехом",
+        "моцарелла",
+        "курица",
+        "томаты черри"
+      ],
+      "removable": [
+        "томаты черри"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "nuts"
+      ]
     },
     {
       "id": "pizza_four_cheese",
       "name": "Четыре сыра",
       "category": "pizza",
       "price": 3700,
-      "ingredients": ["тесто", "сливочный соус", "моцарелла", "пармезан", "дорблю", "чеддер"],
+      "ingredients": [
+        "тесто",
+        "сливочный соус",
+        "моцарелла",
+        "пармезан",
+        "дорблю",
+        "чеддер"
+      ],
       "removable": [],
-      "allergens": ["gluten", "milk"]
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
     },
     {
       "id": "roll_philadelphia",
       "name": "Филадельфия",
       "category": "rolls",
       "price": 3900,
-      "ingredients": ["рис", "лосось", "сливочный сыр", "огурец", "нори"],
-      "removable": ["огурец"],
-      "allergens": ["fish", "milk"]
+      "ingredients": [
+        "рис",
+        "лосось",
+        "сливочный сыр",
+        "огурец",
+        "нори"
+      ],
+      "removable": [
+        "огурец"
+      ],
+      "allergens": [
+        "fish",
+        "milk"
+      ]
     },
     {
       "id": "roll_california",
       "name": "Калифорния",
       "category": "rolls",
       "price": 3200,
-      "ingredients": ["рис", "снежный краб", "огурец", "икра тобико", "кунжут", "нори"],
-      "removable": ["кунжут"],
-      "allergens": ["fish", "sesame"]
+      "ingredients": [
+        "рис",
+        "снежный краб",
+        "огурец",
+        "икра тобико",
+        "кунжут",
+        "нори"
+      ],
+      "removable": [
+        "кунжут"
+      ],
+      "allergens": [
+        "fish",
+        "sesame"
+      ]
     },
     {
       "id": "roll_kappa",
       "name": "Каппа маки",
       "category": "rolls",
       "price": 1200,
-      "ingredients": ["рис", "огурец", "кунжут", "нори"],
-      "removable": ["кунжут"],
-      "allergens": ["sesame"]
+      "ingredients": [
+        "рис",
+        "огурец",
+        "кунжут",
+        "нори"
+      ],
+      "removable": [
+        "кунжут"
+      ],
+      "allergens": [
+        "sesame"
+      ]
     },
     {
       "id": "burger_classic",
       "name": "Классический бургер",
       "category": "burgers",
       "price": 2800,
-      "ingredients": ["булка", "говяжья котлета", "чеддер", "маринованный огурец", "лук", "соус с майонезом"],
-      "removable": ["чеддер", "маринованный огурец", "лук"],
-      "allergens": ["gluten", "milk", "eggs"]
+      "ingredients": [
+        "булка",
+        "говяжья котлета",
+        "чеддер",
+        "маринованный огурец",
+        "лук",
+        "соус с майонезом"
+      ],
+      "removable": [
+        "чеддер",
+        "маринованный огурец",
+        "лук"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs"
+      ]
     },
     {
       "id": "burger_chicken",
       "name": "Чикен бургер",
       "category": "burgers",
       "price": 2600,
-      "ingredients": ["булка", "куриная котлета в панировке", "салат", "томат", "соус с майонезом"],
-      "removable": ["салат", "томат"],
-      "allergens": ["gluten", "eggs"]
+      "ingredients": [
+        "булка",
+        "куриная котлета в панировке",
+        "салат",
+        "томат",
+        "соус с майонезом"
+      ],
+      "removable": [
+        "салат",
+        "томат"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs"
+      ]
     },
     {
       "id": "plov",
       "name": "Плов",
       "category": "hot",
       "price": 2400,
-      "ingredients": ["рис", "говядина", "морковь", "лук", "нут"],
-      "removable": ["нут"],
+      "ingredients": [
+        "рис",
+        "говядина",
+        "морковь",
+        "лук",
+        "нут"
+      ],
+      "removable": [
+        "нут"
+      ],
       "allergens": []
     },
     {
@@ -107,16 +227,33 @@
       "name": "Цезарь с курицей",
       "category": "salads",
       "price": 2700,
-      "ingredients": ["салат романо", "курица", "гренки", "пармезан", "соус цезарь с анчоусами"],
-      "removable": ["гренки", "пармезан"],
-      "allergens": ["gluten", "milk", "eggs", "fish"]
+      "ingredients": [
+        "салат романо",
+        "курица",
+        "гренки",
+        "пармезан",
+        "соус цезарь с анчоусами"
+      ],
+      "removable": [
+        "гренки",
+        "пармезан"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "fish"
+      ]
     },
     {
       "id": "fries",
       "name": "Картофель фри",
       "category": "sides",
       "price": 1100,
-      "ingredients": ["картофель", "соль"],
+      "ingredients": [
+        "картофель",
+        "соль"
+      ],
       "removable": [],
       "allergens": []
     },
@@ -136,7 +273,9 @@
       "price": 600,
       "ingredients": [],
       "removable": [],
-      "allergens": ["milk"]
+      "allergens": [
+        "milk"
+      ]
     },
     {
       "id": "drink_water",
