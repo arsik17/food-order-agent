@@ -7,20 +7,26 @@ export function buildExtractionSchema(menuItemIds: string[]) {
     quantity: z.number().int().positive(),
     removed_ingredients: z.array(z.string()),
   });
+  // an allergy mentioned in the message must survive whatever the status is
+  const allergyFields = {
+    allergies: z.array(allergenSchema),
+    other_allergies: z.array(z.string()),
+  };
   return z.discriminatedUnion("status", [
     z.object({
       status: z.literal("order"),
       items: z.array(itemSchema).min(1),
-      allergies: z.array(allergenSchema),
-      other_allergies: z.array(z.string()),
+      ...allergyFields,
     }),
     z.object({
       status: z.literal("ambiguous"),
       candidates: z.array(z.enum(menuItemIds)).min(2),
+      ...allergyFields,
     }),
     z.object({
       status: z.literal("not_in_menu"),
       absent_items: z.array(z.string()).min(1),
+      ...allergyFields,
     }),
     z.object({
       status: z.literal("not_order"),
