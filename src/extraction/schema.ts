@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { allergenSchema } from "../domain/menu.ts";
 
 export function buildExtractionSchema(menuItemIds: string[]) {
   const itemSchema = z.object({
@@ -10,6 +11,8 @@ export function buildExtractionSchema(menuItemIds: string[]) {
     z.object({
       status: z.literal("order"),
       items: z.array(itemSchema).min(1),
+      allergies: z.array(allergenSchema),
+      other_allergies: z.array(z.string()),
     }),
     z.object({
       status: z.literal("ambiguous"),
