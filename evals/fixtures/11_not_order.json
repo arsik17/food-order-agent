@@ -1,0 +1,13 @@
+{
+  "id": "11_not_order",
+  "tags": [
+    "not_order"
+  ],
+  "message": "Вы до скольки работаете?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "not_order"
+  }
+}

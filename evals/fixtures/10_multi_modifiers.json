@@ -1,0 +1,35 @@
+{
+  "id": "10_multi_modifiers",
+  "tags": [
+    "modifier",
+    "multi"
+  ],
+  "message": "3 фри, классический бургер без огурцов и без лука, и воду",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "fries",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "burger_classic",
+        "quantity": 1,
+        "removed_ingredients": [
+          "маринованный огурец",
+          "лук"
+        ]
+      },
+      {
+        "menu_item_id": "drink_water",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

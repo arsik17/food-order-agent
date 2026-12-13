@@ -1,0 +1,26 @@
+{
+  "id": "09_kazakh",
+  "tags": [
+    "kazakh"
+  ],
+  "message": "Екі палау және бір айран",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

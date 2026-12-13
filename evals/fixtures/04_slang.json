@@ -1,0 +1,26 @@
+{
+  "id": "04_slang",
+  "tags": [
+    "slang"
+  ],
+  "message": "одну пепперонку и ролл филу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "roll_philadelphia",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

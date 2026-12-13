@@ -1,0 +1,21 @@
+{
+  "id": "03_allergy_profile_propose_substitute",
+  "tags": [
+    "allergy",
+    "substitution",
+    "clarify"
+  ],
+  "message": "Хочу пиццу песто с курицей",
+  "customer": {
+    "allergies": [
+      "nuts"
+    ]
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "candidates": [
+      "pizza_chicken_bbq"
+    ]
+  }
+}

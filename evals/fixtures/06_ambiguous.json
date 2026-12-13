@@ -1,0 +1,18 @@
+{
+  "id": "06_ambiguous",
+  "tags": [
+    "clarify"
+  ],
+  "message": "Хочу пиццу с курицей",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "pizza_chicken_bbq",
+      "pizza_pesto_chicken"
+    ]
+  }
+}

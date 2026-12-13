@@ -1,0 +1,15 @@
+{
+  "id": "05_not_in_menu",
+  "tags": [
+    "clarify"
+  ],
+  "message": "Мне шаурму большую",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "candidates": []
+  }
+}

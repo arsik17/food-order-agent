@@ -1,0 +1,16 @@
+{
+  "id": "07_allergy_in_message_no_substitute",
+  "tags": [
+    "allergy",
+    "clarify"
+  ],
+  "message": "Цезарь, только у меня аллергия на рыбу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "candidates": []
+  }
+}

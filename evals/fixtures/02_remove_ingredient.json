@@ -1,0 +1,23 @@
+{
+  "id": "02_remove_ingredient",
+  "tags": [
+    "modifier"
+  ],
+  "message": "Барбекю с курицей без лука пожалуйста",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_chicken_bbq",
+        "quantity": 1,
+        "removed_ingredients": [
+          "красный лук"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

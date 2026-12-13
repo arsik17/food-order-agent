@@ -1,0 +1,28 @@
+{
+  "id": "08_remove_absent_ingredient",
+  "tags": [
+    "modifier",
+    "edge"
+  ],
+  "message": "Маргариту без лука",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_present",
+        "menu_item_id": "pizza_margherita",
+        "ingredient": "лук"
+      }
+    ]
+  }
+}
