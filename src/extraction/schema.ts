@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { allergenSchema } from "../domain/menu.ts";
+import type { CustomerRequest } from "../domain/order.ts";
 
 export function buildExtractionSchema(menuItemIds: string[]) {
   const itemSchema = z.object({
@@ -31,7 +32,7 @@ export function buildExtractionSchema(menuItemIds: string[]) {
     z.object({
       status: z.literal("not_order"),
     }),
-  ]);
+  ]) satisfies z.ZodType<CustomerRequest>;
 }
 
 export type Extraction = z.infer<ReturnType<typeof buildExtractionSchema>>;

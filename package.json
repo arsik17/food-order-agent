@@ -6,7 +6,8 @@
     "seed": "node scripts/generate-seed.ts && supabase db reset",
     "seed:generate": "node scripts/generate-seed.ts",
     "llm:smoke": "node --env-file=.env scripts/llm-smoke.ts",
-    "extract": "node --env-file=.env scripts/extract.ts"
+    "extract": "node --env-file=.env scripts/extract.ts",
+    "test": "node --test"
   },
   "type": "module",
   "private": true,

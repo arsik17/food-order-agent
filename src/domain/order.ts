@@ -1,0 +1,120 @@
+import type { Allergen, MenuItem } from "./menu.ts";
+
+export type RequestedItem = {
+  menu_item_id: string;
+  quantity: number;
+  removed_ingredients: string[];
+};
+
+type MentionedAllergies = {
+  allergies: Allergen[];
+  other_allergies: string[];
+};
+
+// what the customer asked for, as understood from the message
+export type CustomerRequest =
+  | ({ status: "order"; items: RequestedItem[] } & MentionedAllergies)
+  | ({ status: "ambiguous"; candidates: string[] } & MentionedAllergies)
+  | ({ status: "not_in_menu"; absent_items: string[] } & MentionedAllergies)
+  | { status: "not_order" };
+
+export type OrderNote = {
+  type: "ingredient_not_present" | "ingredient_not_removable";
+  menu_item_id: string;
+  ingredient: string;
+};
+
+export type Decision =
+  | { status: "order"; items: RequestedItem[]; notes: OrderNote[] }
+  | { status: "clarify"; reason: "ambiguous_item"; candidates: string[] }
+  | { status: "clarify"; reason: "allergen_conflict"; menu_item_id: string; candidates: string[] }
+  | { status: "clarify"; reason: "not_in_menu"; absent_items: string[] }
+  | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
+  | { status: "not_order" };
+
+export function decideOrder(
+  request: CustomerRequest,
+  menu: MenuItem[],
+  customerAllergies: Allergen[],
+): Decision {
+  if (request.status === "not_order") {
+    return { status: "not_order" };
+  }
+
+  // we cannot check an allergy we have no code for, so we ask before anything else
+  if (request.other_allergies.length > 0) {
+    return { status: "clarify", reason: "unknown_allergy", allergies: request.other_allergies };
+  }
+
+  if (request.status === "not_in_menu") {
+    return { status: "clarify", reason: "not_in_menu", absent_items: request.absent_items };
+  }
+
+  const allergies = new Set([...customerAllergies, ...request.allergies]);
+  const isSafe = (item: MenuItem) => !item.allergens.some((allergen) => allergies.has(allergen));
+  const menuById = new Map(menu.map((item) => [item.id, item]));
+
+  if (request.status === "ambiguous") {
+    const candidates = request.candidates.map((id) => findItem(menuById, id));
+    const safe = candidates.filter(isSafe);
+    const [first] = candidates;
+    if (safe.length > 0 || !first) {
+      return { status: "clarify", reason: "ambiguous_item", candidates: safe.map((item) => item.id) };
+    }
+    return allergenConflict(first, menu, isSafe);
+  }
+
+  const requested = request.items.map((item) => findItem(menuById, item.menu_item_id));
+  const unsafe = requested.find((item) => !isSafe(item));
+  if (unsafe) {
+    return allergenConflict(unsafe, menu, isSafe);
+  }
+
+  const notes: OrderNote[] = [];
+  const items = request.items.map((requestedItem) => {
+    const menuItem = findItem(menuById, requestedItem.menu_item_id);
+    const removed: string[] = [];
+    for (const ingredient of requestedItem.removed_ingredients) {
+      if (!menuItem.ingredients.includes(ingredient)) {
+        notes.push({ type: "ingredient_not_present", menu_item_id: menuItem.id, ingredient });
+      } else if (!menuItem.removable.includes(ingredient)) {
+        notes.push({ type: "ingredient_not_removable", menu_item_id: menuItem.id, ingredient });
+      } else {
+        removed.push(ingredient);
+      }
+    }
+    return { ...requestedItem, removed_ingredients: removed };
+  });
+
+  return { status: "order", items, notes };
+}
+
+function findItem(menuById: Map<string, MenuItem>, id: string): MenuItem {
+  const item = menuById.get(id);
+  if (!item) {
+    throw new Error(`menu item ${id} is not in the menu`);
+  }
+  return item;
+}
+
+// offers the safe items of the same category that share the most ingredients with the one we refuse
+function allergenConflict(
+  item: MenuItem,
+  menu: MenuItem[],
+  isSafe: (item: MenuItem) => boolean,
+): Decision {
+  const options = menu.filter(
+    (other) => other.id !== item.id && other.category === item.category && isSafe(other),
+  );
+  const shared = (other: MenuItem) =>
+    other.ingredients.filter((ingredient) => item.ingredients.includes(ingredient)).length;
+  const best = Math.max(0, ...options.map(shared));
+  const candidates = best > 0 ? options.filter((other) => shared(other) === best) : options;
+
+  return {
+    status: "clarify",
+    reason: "allergen_conflict",
+    menu_item_id: item.id,
+    candidates: candidates.map((other) => other.id),
+  };
+}
