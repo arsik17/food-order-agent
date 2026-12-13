@@ -10,6 +10,8 @@
   "expected": {
     "status": "clarify",
     "reason": "not_in_menu",
-    "candidates": []
+    "absent_items": [
+      "шаурма большая"
+    ]
   }
 }
