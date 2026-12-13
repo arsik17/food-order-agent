@@ -5,7 +5,8 @@
     "typecheck": "tsc",
     "seed": "node scripts/generate-seed.ts && supabase db reset",
     "seed:generate": "node scripts/generate-seed.ts",
-    "llm:smoke": "node --env-file=.env scripts/llm-smoke.ts"
+    "llm:smoke": "node --env-file=.env scripts/llm-smoke.ts",
+    "extract": "node --env-file=.env scripts/extract.ts"
   },
   "type": "module",
   "private": true,
