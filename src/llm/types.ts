@@ -29,3 +29,15 @@ export interface LlmProvider {
   name: ProviderName;
   complete(request: CompletionRequest): Promise<CompletionResult>;
 }
+
+// one paid model call, as it goes to the llm_calls log
+export type LlmCall = {
+  provider: ProviderName;
+  model: ModelId;
+  promptVersion: string;
+  inputTokens: number;
+  outputTokens: number;
+  latencyMs: number;
+  costUsd: number;
+  response: string;
+};

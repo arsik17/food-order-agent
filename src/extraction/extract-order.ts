@@ -1,20 +1,9 @@
 import { z } from "zod";
 import type { MenuItem } from "../domain/menu.ts";
-import { costUsd, type ModelId, type ProviderName } from "../llm/models.ts";
-import type { LlmProvider } from "../llm/types.ts";
+import { costUsd, type ModelId } from "../llm/models.ts";
+import type { LlmCall, LlmProvider } from "../llm/types.ts";
 import { PROMPT_VERSION, buildSystemPrompt } from "./prompt.ts";
 import { buildExtractionSchema, type Extraction } from "./schema.ts";
-
-export type LlmCall = {
-  provider: ProviderName;
-  model: ModelId;
-  promptVersion: string;
-  inputTokens: number;
-  outputTokens: number;
-  latencyMs: number;
-  costUsd: number;
-  response: string;
-};
 
 // a bad answer is still a paid call, so it comes back with its numbers instead of being thrown
 export type ExtractionOutcome =
