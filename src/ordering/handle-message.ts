@@ -2,6 +2,7 @@ import { decideOrder, type Decision } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
+import { FAILED_REPLY, formatReply } from "./reply.ts";
 import type { OrderStore } from "./store.ts";
 
 export type Deps = {
@@ -17,8 +18,8 @@ export type IncomingMessage = {
 };
 
 export type MessageResult =
-  | { ok: true; decision: Decision; orderId: string | null }
-  | { ok: false; error: string };
+  | { ok: true; decision: Decision; orderId: string | null; reply: string }
+  | { ok: false; error: string; reply: string };
 
 export async function handleMessage(deps: Deps, message: IncomingMessage): Promise<MessageResult> {
   const { store } = deps;
@@ -32,7 +33,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const outcome = await extractOrder(deps.provider, deps.model, menu, message.text);
   if (!outcome.ok) {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: outcome.error });
-    return { ok: false, error: outcome.error };
+    return { ok: false, error: outcome.error, reply: FAILED_REPLY };
   }
 
   const decision = decideOrder(outcome.extraction, menu, customer.allergies);
@@ -52,5 +53,5 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId, error: null });
   }
 
-  return { ok: true, decision, orderId };
+  return { ok: true, decision, orderId, reply: formatReply(decision, menu) };
 }
