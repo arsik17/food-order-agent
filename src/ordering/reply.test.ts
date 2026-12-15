@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, test } from "node:test";
+import { menuSchema } from "../domain/menu.ts";
+import { formatReply } from "./reply.ts";
+
+const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+
+describe("formatReply", () => {
+  test("lists order lines with total and notes", () => {
+    const reply = formatReply(
+      {
+        status: "order",
+        items: [
+          { menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: [] },
+          { menu_item_id: "burger_classic", quantity: 1, removed_ingredients: ["лук"] },
+        ],
+        notes: [{ type: "ingredient_not_removable", menu_item_id: "plov", ingredient: "морковь" }],
+      },
+      menu,
+    );
+    assert.equal(
+      reply,
+      [
+        "Ваш заказ:",
+        "Маргарита x2, 5800 тг",
+        "Классический бургер (без: лук) x1, 2800 тг",
+        "Итого: 8600 тг",
+        "Из блюда «Плов» нельзя убрать «морковь».",
+      ].join("\n"),
+    );
+  });
+
+  test("asks which dish when the request is ambiguous", () => {
+    const reply = formatReply(
+      { status: "clarify", reason: "ambiguous_item", candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"] },
+      menu,
+    );
+    assert.equal(reply, "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?");
+  });
+
+  test("says when an allergen has no replacement", () => {
+    const reply = formatReply(
+      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", candidates: [] },
+      menu,
+    );
+    assert.match(reply, /похожей замены в меню нет/);
+  });
+
+  test("throws on an id that is not in the menu", () => {
+    assert.throws(() => formatReply({ status: "clarify", reason: "ambiguous_item", candidates: ["nope", "plov"] }, menu));
+  });
+});
