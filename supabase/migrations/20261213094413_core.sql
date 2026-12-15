@@ -68,7 +68,7 @@ create table llm_calls (
   cost_usd numeric(10, 6),
   status text not null check (status in ('ok', 'error')),
   error text,
-  response jsonb,
+  response text,
   created_at timestamptz not null default now()
 );
 
