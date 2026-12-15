@@ -66,7 +66,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(config.PORT, () => {
+server.listen(config.PORT, "127.0.0.1", () => {
   console.log(`listening on http://localhost:${config.PORT}`);
 });
 
