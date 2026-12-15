@@ -22,6 +22,9 @@ function fakeStore(options: { failSave?: boolean } = {}) {
   const store: OrderStore = {
     loadMenu: async () => menu,
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
+    saveMessage: async () => {},
+    loadRecentMessages: async () => [],
+    resolvePendingOrder: async () => null,
     saveOrder: async (order) => {
       if (options.failSave) {
         throw new Error("db is down");

@@ -1,7 +1,19 @@
 import type { Customer } from "../domain/customer.ts";
+import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import type { RequestedItem } from "../domain/order.ts";
 import type { LlmCall } from "../llm/types.ts";
+
+// one customer talking to one restaurant
+export type DialogScope = {
+  customerId: string;
+  restaurantId: string;
+};
+
+export type HistoryQuery = {
+  since: Date;
+  limit: number;
+};
 
 export type NewOrder = {
   customerId: string;
@@ -22,6 +34,11 @@ export type LlmCallLog = {
 export interface OrderStore {
   loadMenu(restaurantId: string): Promise<MenuItem[]>;
   findOrCreateCustomer(telegramChatId: number): Promise<Customer>;
+  saveMessage(scope: DialogScope, message: DialogMessage): Promise<void>;
+  loadRecentMessages(scope: DialogScope, query: HistoryQuery): Promise<DialogMessage[]>;
+  // saves the order as pending and cancels the pending one it replaces
   saveOrder(order: NewOrder): Promise<string>;
+  // returns the id of the pending order it changed, or null when there was none
+  resolvePendingOrder(scope: DialogScope, status: "confirmed" | "cancelled", since: Date): Promise<string | null>;
   logLlmCall(log: LlmCallLog): Promise<void>;
 }

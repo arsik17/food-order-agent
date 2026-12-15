@@ -1,11 +1,17 @@
 import type pg from "pg";
-import type { NewOrder } from "../../ordering/store.ts";
+import type { DialogScope, NewOrder } from "../../ordering/store.ts";
 
 export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   // a transaction lives on one connection, so we take one from the pool instead of db.query
   const client = await db.connect();
   try {
     await client.query("begin");
+
+    await client.query(
+      `update orders set status = 'cancelled'
+       where customer_id = $1 and restaurant_id = $2 and status = 'pending'`,
+      [order.customerId, order.restaurantId],
+    );
 
     const { rows } = await client.query<{ id: string }>(
       `insert into orders (customer_id, restaurant_id, raw_message)
@@ -41,4 +47,19 @@ export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   } finally {
     client.release();
   }
+}
+
+export async function resolvePendingOrder(
+  db: pg.Pool,
+  scope: DialogScope,
+  status: "confirmed" | "cancelled",
+  since: Date,
+): Promise<string | null> {
+  const { rows } = await db.query<{ id: string }>(
+    `update orders set status = $3
+     where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $4
+     returning id`,
+    [scope.customerId, scope.restaurantId, status, since],
+  );
+  return rows[0]?.id ?? null;
 }
