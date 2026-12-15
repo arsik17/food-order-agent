@@ -15,6 +15,8 @@ export const MODELS = {
 
 export type ModelId = keyof typeof MODELS;
 
+export const DEFAULT_MODEL: ModelId = "claude-haiku-5-5";
+
 export function costUsd(model: ModelId, inputTokens: number, outputTokens: number): number {
   const { inputUsdPerMillion, outputUsdPerMillion } = MODELS[model];
   const cost = (inputTokens * inputUsdPerMillion + outputTokens * outputUsdPerMillion) / 1_000_000;

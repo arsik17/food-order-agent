@@ -7,7 +7,8 @@
     "seed:generate": "node scripts/generate-seed.ts",
     "llm:smoke": "node --env-file=.env scripts/llm-smoke.ts",
     "extract": "node --env-file=.env scripts/extract.ts",
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node --env-file=.env src/server.ts"
   },
   "type": "module",
   "private": true,
