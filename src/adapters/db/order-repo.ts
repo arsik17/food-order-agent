@@ -1,0 +1,51 @@
+import type pg from "pg";
+import type { RequestedItem } from "../../domain/order.ts";
+
+export type NewOrder = {
+  customerId: string;
+  restaurantId: string;
+  rawMessage: string;
+  items: RequestedItem[];
+};
+
+export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
+  // a transaction lives on one connection, so we take one from the pool instead of db.query
+  const client = await db.connect();
+  try {
+    await client.query("begin");
+
+    const { rows } = await client.query<{ id: string }>(
+      `insert into orders (customer_id, restaurant_id, raw_message)
+       values ($1, $2, $3)
+       returning id`,
+      [order.customerId, order.restaurantId, order.rawMessage],
+    );
+    const [created] = rows;
+    if (!created) {
+      throw new Error("no order row returned");
+    }
+    const orderId = created.id;
+
+    for (const item of order.items) {
+      // price is copied from the menu right now, so a later price change does not touch this order
+      const result = await client.query(
+        `insert into order_items (order_id, menu_item_id, quantity, unit_price, removed_ingredients)
+         select $1, id, $3, price, $4
+         from menu_items
+         where id = $2 and restaurant_id = $5`,
+        [orderId, item.menu_item_id, item.quantity, item.removed_ingredients, order.restaurantId],
+      );
+      if (result.rowCount !== 1) {
+        throw new Error(`menu item ${item.menu_item_id} not found in ${order.restaurantId}`);
+      }
+    }
+
+    await client.query("commit");
+    return orderId;
+  } catch (error) {
+    await client.query("rollback");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
