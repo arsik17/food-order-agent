@@ -1,12 +1,5 @@
 import type pg from "pg";
-import type { RequestedItem } from "../../domain/order.ts";
-
-export type NewOrder = {
-  customerId: string;
-  restaurantId: string;
-  rawMessage: string;
-  items: RequestedItem[];
-};
+import type { NewOrder } from "../../ordering/store.ts";
 
 export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   // a transaction lives on one connection, so we take one from the pool instead of db.query

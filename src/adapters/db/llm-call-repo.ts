@@ -1,13 +1,5 @@
 import type pg from "pg";
-import type { LlmCall } from "../../llm/types.ts";
-
-export type LlmCallLog = {
-  call: LlmCall;
-  purpose: "extract_order";
-  // null when the call did not end in an order, a clarify or a broken answer
-  orderId: string | null;
-  error: string | null;
-};
+import type { LlmCallLog } from "../../ordering/store.ts";
 
 export async function logLlmCall(db: pg.Pool, log: LlmCallLog): Promise<void> {
   const { call } = log;
