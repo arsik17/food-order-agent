@@ -2,7 +2,7 @@
 
 A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook. Questions that are not orders, like opening hours, delivery time or "where is my order", go to an agent with read-only tools.
 
-Most of the work went into the eval harness: 71 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
+Most of the work went into the eval harness: 74 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
 
 ## Results
 
@@ -18,7 +18,7 @@ Most of the work went into the eval harness: 71 test conversations that every mo
 | GPT-5.4 mini          | 93%      | 47 / 51             | 3               | $0.065                | 2.4 s       |
 | GPT-5.4 nano          | 89%      | 42 / 51             | 2               | $0.016                | 2.3 s       |
 
-Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before. After questions got their own status for the agent (prompt v6) and 6 routing fixtures were added, Haiku got 71 / 71.
+Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before. After questions got their own status for the agent and fixtures from real test chats were added (prompt v8), Haiku got 74 / 74.
 
 A critical error is one of two things: the bot confirms or cancels an order the customer did not confirm or cancel, or an order goes through although it contains the customer's allergen. Asking one question too many is a mistake but not a critical one: the customer sees the order summary before confirming anything.
 
@@ -126,7 +126,7 @@ The first call with a new schema is slow while the API compiles it, so every run
 ## Limitations
 
 - The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
-- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and in manual testing it once added a detail that is not in the data ("payment is chosen when ordering"). Tool calls work only with the Anthropic adapter for now.
+- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and manual testing found what they would catch: once the agent added a detail that is not in the data ("payment is chosen when ordering"), and once it told a customer their confirmed order was a mistake, because its prompt said it cannot confirm orders. The prompt is fixed, but only a manual chat shows it. Tool calls work only with the Anthropic adapter for now.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
 - The model sees 20 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window. Taking everything since the last finished order would fix that.
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
