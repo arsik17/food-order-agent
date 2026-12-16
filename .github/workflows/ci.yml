@@ -1,0 +1,25 @@
+# evals are not run here: every run calls paid model apis, so they are run by hand
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# the job only reads the code
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
