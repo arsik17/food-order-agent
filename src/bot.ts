@@ -1,5 +1,5 @@
 import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger.ts";
-import { handleMessage, type Deps } from "./ordering/handle-message.ts";
+import { type Deps, handleMessage } from "./ordering/handle-message.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
 
 // the whole message is one command, like "/start" or "/help@some_bot". "/2 пиццы" is an order, not a command

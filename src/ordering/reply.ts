@@ -51,12 +51,22 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
   if (decision.status === "order") {
     const lines = decision.items.map((requested) => {
       const { name, price } = item(requested.menu_item_id);
-      const without = requested.removed_ingredients.length > 0 ? ` (без: ${requested.removed_ingredients.join(", ")})` : "";
+      const without =
+        requested.removed_ingredients.length > 0 ? ` (без: ${requested.removed_ingredients.join(", ")})` : "";
       return `${name}${without} x${requested.quantity}, ${price * requested.quantity} тг`;
     });
-    const total = decision.items.reduce((sum, requested) => sum + item(requested.menu_item_id).price * requested.quantity, 0);
+    const total = decision.items.reduce(
+      (sum, requested) => sum + item(requested.menu_item_id).price * requested.quantity,
+      0,
+    );
     const notes = decision.notes.map((note) => noteText(note, item(note.menu_item_id).name));
-    return ["Ваш заказ:", ...lines, `Итого: ${total} тг`, ...notes, "Все верно? Напишите «да», чтобы подтвердить."].join("\n");
+    return [
+      "Ваш заказ:",
+      ...lines,
+      `Итого: ${total} тг`,
+      ...notes,
+      "Все верно? Напишите «да», чтобы подтвердить.",
+    ].join("\n");
   }
 
   switch (decision.reason) {
@@ -66,7 +76,8 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
         return `Уточните, пожалуйста, какое блюдо: ${orList(decision.candidates.map((id) => item(id).name))}?`;
       }
       const lines = [...groups].map(
-        ([category, items]) => `${CATEGORY_NAMES[category] ?? category}: ${orList(items.map((candidate) => candidate.name))}`,
+        ([category, items]) =>
+          `${CATEGORY_NAMES[category] ?? category}: ${orList(items.map((candidate) => candidate.name))}`,
       );
       return ["Уточните, пожалуйста, что именно:", ...lines].join("\n");
     }
@@ -80,7 +91,9 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
       if (decision.kept_items.length === 0) {
         return question;
       }
-      const kept = decision.kept_items.map((keptItem) => `${item(keptItem.menu_item_id).name} x${keptItem.quantity}`).join(", ");
+      const kept = decision.kept_items
+        .map((keptItem) => `${item(keptItem.menu_item_id).name} x${keptItem.quantity}`)
+        .join(", ");
       return `${question}\nОстальное оставляю в заказе: ${kept}.`;
     }
     case "not_in_menu":

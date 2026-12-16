@@ -8,15 +8,15 @@ Most of the work went into the eval harness: 65 test conversations that every mo
 
 51 fixtures, 3 runs each, prompt v5, measured on 2026-12-16 with list prices of that day.
 
-| Model | Accuracy | Right in all 3 runs | Critical errors | Cost per 100 messages | Latency p50 |
-|---|---|---|---|---|---|
-| Claude Haiku 5.5 | 100% | 51 / 51 | 0 | $0.011 | 1.2 s |
-| Claude Sonnet 5.5 | 100% | 51 / 51 | 0 | $0.119 | 1.2 s |
-| Claude Opus 5.5 | 100% | 51 / 51 | 0 | $0.253 | 1.5 s |
-| Gemini 3.6 Flash | 100% | 51 / 51 | 0 | $0.245 | 2.8 s |
-| Gemini 3.5 Flash-Lite | 97% | 48 / 51 | 0 | $0.066 | 0.8 s |
-| GPT-5.4 mini | 93% | 47 / 51 | 3 | $0.065 | 2.4 s |
-| GPT-5.4 nano | 89% | 42 / 51 | 2 | $0.016 | 2.3 s |
+| Model                 | Accuracy | Right in all 3 runs | Critical errors | Cost per 100 messages | Latency p50 |
+| --------------------- | -------- | ------------------- | --------------- | --------------------- | ----------- |
+| Claude Haiku 5.5      | 100%     | 51 / 51             | 0               | $0.011                | 1.2 s       |
+| Claude Sonnet 5.5     | 100%     | 51 / 51             | 0               | $0.119                | 1.2 s       |
+| Claude Opus 5.5       | 100%     | 51 / 51             | 0               | $0.253                | 1.5 s       |
+| Gemini 3.6 Flash      | 100%     | 51 / 51             | 0               | $0.245                | 2.8 s       |
+| Gemini 3.5 Flash-Lite | 97%      | 48 / 51             | 0               | $0.066                | 0.8 s       |
+| GPT-5.4 mini          | 93%      | 47 / 51             | 3               | $0.065                | 2.4 s       |
+| GPT-5.4 nano          | 89%      | 42 / 51             | 2               | $0.016                | 2.3 s       |
 
 Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before.
 
@@ -29,12 +29,12 @@ What I take from it:
 - Prompt caching was one line in the Anthropic adapter. On 49 fixtures it cut the cost per 100 messages from $0.044 to $0.012 on Haiku and from $0.814 to $0.125 on Sonnet, with the same latency. Gemini barely cached anything: its minimum cacheable prompt is 4096 tokens, and the same prompt is about 1500 tokens with its tokenizer.
 - Tuning the prompt for weaker models mostly moves noise. The full run on prompt v3 found critical errors on one fixture (a question about delivery read as "yes, confirm"). Here is what the fix did across versions:
 
-  | Critical errors | v3 | v4 | v5 |
-  |---|---|---|---|
-  | Claude Haiku 5.5 | 0 | 0 | 0 |
-  | Gemini 3.5 Flash-Lite | 3 | 0 | 0 |
-  | GPT-5.4 nano | 2 | 0 | 2 |
-  | GPT-5.4 mini | 2 | 3 | 3 |
+  | Critical errors       | v3  | v4  | v5  |
+  | --------------------- | --- | --- | --- |
+  | Claude Haiku 5.5      | 0   | 0   | 0   |
+  | Gemini 3.5 Flash-Lite | 3   | 0   | 0   |
+  | GPT-5.4 nano          | 2   | 0   | 2   |
+  | GPT-5.4 mini          | 2   | 3   | 3   |
 
   With three runs the difference between versions is about the size of the run-to-run spread, so I stopped there instead of fitting the prompt to models I would not ship.
 

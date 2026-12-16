@@ -60,9 +60,7 @@ The input may start with earlier messages between the customer and the bot, olde
 One item per line: id | name | category | ingredients`;
 
 export function buildSystemPrompt(items: MenuItem[]): string {
-  const lines = items.map(
-    (item) => `${item.id} | ${item.name} | ${item.category} | ${item.ingredients.join(", ")}`,
-  );
+  const lines = items.map((item) => `${item.id} | ${item.name} | ${item.category} | ${item.ingredients.join(", ")}`);
   return `${RULES}\n${lines.join("\n")}`;
 }
 

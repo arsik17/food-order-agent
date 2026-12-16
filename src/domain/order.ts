@@ -44,11 +44,7 @@ export type Decision =
   | { status: "confirm" }
   | { status: "cancel" };
 
-export function decideOrder(
-  request: CustomerRequest,
-  menu: MenuItem[],
-  customerAllergies: Allergen[],
-): Decision {
+export function decideOrder(request: CustomerRequest, menu: MenuItem[], customerAllergies: Allergen[]): Decision {
   // these carry no items, the service handles them against the pending order
   if (request.status === "not_order" || request.status === "confirm" || request.status === "cancel") {
     return { status: request.status };

@@ -14,7 +14,10 @@ const envSchema = z.object({
   OPENAI_API_KEY: optional(z.string().min(1)),
   PORT: z.coerce.number().int().positive().default(3000),
   // POST /message takes any chat id without a check, so it exists only when turned on for local testing
-  ENABLE_TEST_ROUTE: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
+  ENABLE_TEST_ROUTE: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((value) => value === "true"),
   // one bot serves one restaurant
   TELEGRAM_BOT_TOKEN: optional(z.string().min(1)),
   TELEGRAM_RESTAURANT_ID: z.string().min(1).default("demo-almaty"),

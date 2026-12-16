@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { menuSchema } from "../src/domain/menu.ts";
 import { loadFixtures } from "../src/evals/fixture.ts";
-import { summarize, toMarkdown, type ModelSummary } from "../src/evals/report.ts";
+import { type ModelSummary, summarize, toMarkdown } from "../src/evals/report.ts";
 import { assess, type CaseResult } from "../src/evals/run.ts";
 
 // re-scores saved runs with the current scorer, so a change in scoring does not mean paying for model calls again
@@ -24,7 +24,9 @@ for (const file of files) {
       if (!fixture) {
         throw new Error(`${file}: fixture ${result.fixtureId} no longer exists`);
       }
-      return result.decision ? { ...result, ...assess(result.decision, fixture.expected) } : { ...result, critical: false };
+      return result.decision
+        ? { ...result, ...assess(result.decision, fixture.expected) }
+        : { ...result, critical: false };
     });
     summaries.push(summarize(rescored, saved.runs));
   }

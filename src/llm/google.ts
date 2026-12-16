@@ -1,4 +1,4 @@
-import { FinishReason, GoogleGenAI, type GenerateContentResponse } from "@google/genai";
+import { FinishReason, type GenerateContentResponse, GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import type { CompletionRequest, CompletionResult, LlmProvider, StopReason } from "./types.ts";
 

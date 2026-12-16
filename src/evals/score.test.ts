@@ -63,32 +63,79 @@ describe("score: order", () => {
 
   test("different notes are wrong_modifiers", () => {
     const note = { type: "ingredient_not_present" as const, menu_item_id: "pizza_margherita", ingredient: "лук" };
-    assert.equal(score(order([line("pizza_margherita")]), order([line("pizza_margherita")], [note])), "wrong_modifiers");
+    assert.equal(
+      score(order([line("pizza_margherita")]), order([line("pizza_margherita")], [note])),
+      "wrong_modifiers",
+    );
   });
 });
 
 describe("score: clarify", () => {
   test("candidates in another order are ok", () => {
-    const actual: Decision = { status: "clarify", reason: "ambiguous_item", candidates: ["pizza_pesto_chicken", "pizza_chicken_bbq"] };
-    const expected: Decision = { status: "clarify", reason: "ambiguous_item", candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"] };
+    const actual: Decision = {
+      status: "clarify",
+      reason: "ambiguous_item",
+      candidates: ["pizza_pesto_chicken", "pizza_chicken_bbq"],
+    };
+    const expected: Decision = {
+      status: "clarify",
+      reason: "ambiguous_item",
+      candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"],
+    };
     assert.equal(score(actual, expected), "ok");
   });
 
   test("different candidates are wrong_candidates", () => {
-    const actual: Decision = { status: "clarify", reason: "ambiguous_item", candidates: ["burger_classic", "burger_chicken"] };
-    const expected: Decision = { status: "clarify", reason: "ambiguous_item", candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"] };
+    const actual: Decision = {
+      status: "clarify",
+      reason: "ambiguous_item",
+      candidates: ["burger_classic", "burger_chicken"],
+    };
+    const expected: Decision = {
+      status: "clarify",
+      reason: "ambiguous_item",
+      candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"],
+    };
     assert.equal(score(actual, expected), "wrong_candidates");
   });
 
   test("allergen conflict on another dish is wrong_items", () => {
-    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "drink_ayran", allergens: ["milk"], candidates: [], kept_items: [] };
-    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [], kept_items: [] };
+    const actual: Decision = {
+      status: "clarify",
+      reason: "allergen_conflict",
+      menu_item_id: "drink_ayran",
+      allergens: ["milk"],
+      candidates: [],
+      kept_items: [],
+    };
+    const expected: Decision = {
+      status: "clarify",
+      reason: "allergen_conflict",
+      menu_item_id: "salad_caesar",
+      allergens: ["milk"],
+      candidates: [],
+      kept_items: [],
+    };
     assert.equal(score(actual, expected), "wrong_items");
   });
 
   test("allergen conflict for another allergen is wrong_allergens", () => {
-    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [], kept_items: [] };
-    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [], kept_items: [] };
+    const actual: Decision = {
+      status: "clarify",
+      reason: "allergen_conflict",
+      menu_item_id: "salad_caesar",
+      allergens: ["milk"],
+      candidates: [],
+      kept_items: [],
+    };
+    const expected: Decision = {
+      status: "clarify",
+      reason: "allergen_conflict",
+      menu_item_id: "salad_caesar",
+      allergens: ["fish"],
+      candidates: [],
+      kept_items: [],
+    };
     assert.equal(score(actual, expected), "wrong_allergens");
   });
 

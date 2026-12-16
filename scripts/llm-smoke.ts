@@ -1,6 +1,6 @@
 import { config } from "../src/config.ts";
 import { createAnthropicProvider } from "../src/llm/anthropic.ts";
-import { MODELS, costUsd, type ModelId } from "../src/llm/models.ts";
+import { costUsd, MODELS, type ModelId } from "../src/llm/models.ts";
 
 const provider = createAnthropicProvider(config.ANTHROPIC_API_KEY);
 

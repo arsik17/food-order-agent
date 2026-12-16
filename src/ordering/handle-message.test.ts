@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
-import { UnknownRestaurantError, handleMessage } from "./handle-message.ts";
+import { handleMessage, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
@@ -17,7 +17,15 @@ function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] =
     name: "anthropic",
     complete: async (request) => {
       requests.push(request);
-      return { text, stopReason, inputTokens: 100, outputTokens: 20, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 5 };
+      return {
+        text,
+        stopReason,
+        inputTokens: 100,
+        outputTokens: 20,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: 5,
+      };
     },
   };
   return Object.assign(provider, { requests });
@@ -192,7 +200,10 @@ describe("handleMessage", () => {
     const { store } = fakeStore();
 
     await assert.rejects(
-      handleMessage({ store, provider: fakeProvider("{}"), model: "claude-haiku-5-5" }, { ...message, restaurantId: "nope" }),
+      handleMessage(
+        { store, provider: fakeProvider("{}"), model: "claude-haiku-5-5" },
+        { ...message, restaurantId: "nope" },
+      ),
       UnknownRestaurantError,
     );
   });

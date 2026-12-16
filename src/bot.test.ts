@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answer, type BotDeps } from "./bot.ts";
 import type { LlmProvider } from "./llm/types.ts";
-import type { OrderStore } from "./ordering/store.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
+import type { OrderStore } from "./ordering/store.ts";
 
 // the store fails at the first step, so no model is ever called
 const brokenStore = {

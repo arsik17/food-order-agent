@@ -3,13 +3,12 @@ import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { costUsd, type ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
-import { PROMPT_VERSION, buildSystemPrompt, buildUserContent } from "./prompt.ts";
+import { buildSystemPrompt, buildUserContent, PROMPT_VERSION } from "./prompt.ts";
 import { buildExtractionSchema, type Extraction } from "./schema.ts";
 
 // a bad answer is still a paid call, so it comes back with its numbers instead of being thrown
 export type ExtractionOutcome =
-  | { ok: true; extraction: Extraction; call: LlmCall }
-  | { ok: false; error: string; call: LlmCall };
+  { ok: true; extraction: Extraction; call: LlmCall } | { ok: false; error: string; call: LlmCall };
 
 export async function extractOrder(
   provider: LlmProvider,

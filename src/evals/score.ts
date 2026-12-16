@@ -36,7 +36,8 @@ export function score(actual: Decision, expected: Decision): Verdict {
       if (expected.menu_item_id !== actual.menu_item_id) return "wrong_items";
       if (!sameLists(expected.allergens, actual.allergens)) return "wrong_allergens";
       // a dish missing from what stays would quietly drop out of the order
-      if (!sameLists(expected.kept_items.map(dishWithQuantity), actual.kept_items.map(dishWithQuantity))) return "wrong_items";
+      if (!sameLists(expected.kept_items.map(dishWithQuantity), actual.kept_items.map(dishWithQuantity)))
+        return "wrong_items";
       return sameLists(expected.candidates, actual.candidates) ? "ok" : "wrong_candidates";
     // free text from the customer, so only the count is compared: "шаурму" and "шаурма" are the same answer
     case "not_in_menu":

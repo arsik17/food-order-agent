@@ -4,7 +4,10 @@ import { createTelegramClient, parseUpdate } from "./telegram.ts";
 
 describe("parseUpdate", () => {
   test("takes chat id and text from a text message", () => {
-    const update = { update_id: 7, message: { message_id: 1, chat: { id: 42, type: "private" }, text: " две маргариты " } };
+    const update = {
+      update_id: 7,
+      message: { message_id: 1, chat: { id: 42, type: "private" }, text: " две маргариты " },
+    };
     assert.deepEqual(parseUpdate(update), { updateId: 7, message: { chatId: 42, text: "две маргариты" } });
   });
 
@@ -32,11 +35,14 @@ describe("telegram client", () => {
 
     await createTelegramClient("TOKEN", fakeFetch).send(42, "привет");
 
-    assert.deepEqual(calls, [{ url: "https://api.telegram.org/botTOKEN/sendMessage", body: { chat_id: 42, text: "привет" } }]);
+    assert.deepEqual(calls, [
+      { url: "https://api.telegram.org/botTOKEN/sendMessage", body: { chat_id: 42, text: "привет" } },
+    ]);
   });
 
   test("throws when telegram says the call failed", async () => {
-    const fakeFetch = (async () => new Response(JSON.stringify({ ok: false, description: "chat not found" }))) as typeof fetch;
+    const fakeFetch = (async () =>
+      new Response(JSON.stringify({ ok: false, description: "chat not found" }))) as typeof fetch;
     await assert.rejects(createTelegramClient("TOKEN", fakeFetch).send(1, "x"), /chat not found/);
   });
 });

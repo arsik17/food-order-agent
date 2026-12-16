@@ -27,7 +27,8 @@ export async function deliverDue(
       sent++;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      const nextAttemptAt = entry.attempts >= MAX_ATTEMPTS ? null : new Date(now().getTime() + retryDelayMs(entry.attempts));
+      const nextAttemptAt =
+        entry.attempts >= MAX_ATTEMPTS ? null : new Date(now().getTime() + retryDelayMs(entry.attempts));
       await outbox.markFailed(entry, message, nextAttemptAt);
       failed++;
     }

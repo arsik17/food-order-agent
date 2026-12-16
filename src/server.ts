@@ -5,7 +5,7 @@ import { createTelegramClient, parseUpdate } from "./adapters/telegram.ts";
 import { createApp } from "./app.ts";
 import { answer } from "./bot.ts";
 import { config } from "./config.ts";
-import { UnknownRestaurantError, handleMessage } from "./ordering/handle-message.ts";
+import { handleMessage, UnknownRestaurantError } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -62,9 +62,13 @@ async function handleTestMessage(req: IncomingMessage, res: ServerResponse): Pro
   }
   const { restaurant_id, chat_id, text } = parsed.data;
   const result = await handleMessage(deps, { restaurantId: restaurant_id, chatId: chat_id, text });
-  sendJson(res, 200, result.ok
-    ? { ok: true, reply: result.reply, decision: result.decision, order_id: result.orderId }
-    : { ok: false, reply: result.reply, error: result.error });
+  sendJson(
+    res,
+    200,
+    result.ok
+      ? { ok: true, reply: result.reply, decision: result.decision, order_id: result.orderId }
+      : { ok: false, reply: result.reply, error: result.error },
+  );
 }
 
 async function handleTelegramWebhook(req: IncomingMessage, res: ServerResponse): Promise<void> {

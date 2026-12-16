@@ -1,8 +1,8 @@
-import { decideOrder, type Decision } from "../domain/order.ts";
+import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
-import { FAILED_REPLY, NO_PENDING_ORDER_REPLY, formatReply } from "./reply.ts";
+import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
 const HISTORY_LIMIT = 10;
@@ -24,8 +24,7 @@ export type IncomingMessage = {
 };
 
 export type MessageResult =
-  | { ok: true; decision: Decision; orderId: string | null; reply: string }
-  | { ok: false; error: string; reply: string };
+  { ok: true; decision: Decision; orderId: string | null; reply: string } | { ok: false; error: string; reply: string };
 
 export async function handleMessage(deps: Deps, message: IncomingMessage): Promise<MessageResult> {
   const { store } = deps;

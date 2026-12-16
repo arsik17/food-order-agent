@@ -52,7 +52,9 @@ export function createOpenAiProvider(apiKey: string): LlmProvider {
         input: request.messages.map((message) => ({ role: message.role, content: message.content })),
         max_output_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
         ...(request.outputSchema && {
-          text: { format: { type: "json_schema", name: "answer", strict: true, schema: toStrictSchema(request.outputSchema) } },
+          text: {
+            format: { type: "json_schema", name: "answer", strict: true, schema: toStrictSchema(request.outputSchema) },
+          },
         }),
       });
       const latencyMs = Math.round(performance.now() - startedAt);

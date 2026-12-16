@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
-import { menuSchema, type Allergen } from "./menu.ts";
-import { decideOrder, type CustomerRequest } from "./order.ts";
+import { type Allergen, menuSchema } from "./menu.ts";
+import { type CustomerRequest, decideOrder } from "./order.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
 
@@ -24,7 +24,14 @@ function order(
 
 describe("decideOrder", () => {
   test("passes a plain order through with no notes", () => {
-    const decision = decideOrder(order([["pizza_margherita", 2], ["drink_cola", 1]]), menu, []);
+    const decision = decideOrder(
+      order([
+        ["pizza_margherita", 2],
+        ["drink_cola", 1],
+      ]),
+      menu,
+      [],
+    );
     assert.deepEqual(decision, {
       status: "order",
       items: [
@@ -82,7 +89,15 @@ describe("decideOrder", () => {
   });
 
   test("keeps the safe rest of the order", () => {
-    const decision = decideOrder(order([["plov", 1], ["drink_ayran", 1], ["fries", 2]]), menu, ["milk"]);
+    const decision = decideOrder(
+      order([
+        ["plov", 1],
+        ["drink_ayran", 1],
+        ["fries", 2],
+      ]),
+      menu,
+      ["milk"],
+    );
     assert.deepEqual(decision.status === "clarify" && decision.reason === "allergen_conflict" && decision.kept_items, [
       { menu_item_id: "plov", quantity: 1, removed_ingredients: [] },
       { menu_item_id: "fries", quantity: 2, removed_ingredients: [] },

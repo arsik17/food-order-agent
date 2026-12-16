@@ -3,12 +3,12 @@ import { parseArgs } from "node:util";
 import { config } from "../src/config.ts";
 import { menuSchema } from "../src/domain/menu.ts";
 import { loadFixtures } from "../src/evals/fixture.ts";
-import { summarize, toMarkdown, type ModelSummary } from "../src/evals/report.ts";
-import { runEval, type CaseResult } from "../src/evals/run.ts";
+import { type ModelSummary, summarize, toMarkdown } from "../src/evals/report.ts";
+import { type CaseResult, runEval } from "../src/evals/run.ts";
 import { createAnthropicProvider } from "../src/llm/anthropic.ts";
 import { createGoogleProvider } from "../src/llm/google.ts";
-import { createOpenAiProvider } from "../src/llm/openai.ts";
 import { DEFAULT_MODEL, MODELS, type ModelId, type ProviderName } from "../src/llm/models.ts";
+import { createOpenAiProvider } from "../src/llm/openai.ts";
 import type { LlmProvider } from "../src/llm/types.ts";
 
 const { values } = parseArgs({
@@ -86,5 +86,8 @@ console.log(`\n${table}\n`);
 
 mkdirSync("evals/results", { recursive: true });
 const file = `evals/results/${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
-writeFileSync(file, `${JSON.stringify({ fixtures: fixtures.length, runs, cache, summaries, results: allResults }, null, 2)}\n`);
+writeFileSync(
+  file,
+  `${JSON.stringify({ fixtures: fixtures.length, runs, cache, summaries, results: allResults }, null, 2)}\n`,
+);
 console.log(`saved ${file}`);

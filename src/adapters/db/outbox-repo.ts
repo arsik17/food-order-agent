@@ -47,7 +47,11 @@ export function createPgOutbox(db: pg.Pool): Outbox {
       if (!deal) {
         throw new Error(`order ${orderId} not found for crm`);
       }
-      return { ...deal, telegram_chat_id: Number(deal.telegram_chat_id), confirmed_at: new Date(deal.confirmed_at).toISOString() };
+      return {
+        ...deal,
+        telegram_chat_id: Number(deal.telegram_chat_id),
+        confirmed_at: new Date(deal.confirmed_at).toISOString(),
+      };
     },
 
     async markSent(entry) {

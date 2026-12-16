@@ -22,7 +22,11 @@ const decisionSchema = z.union([
       }),
     ),
   }),
-  z.object({ status: z.literal("clarify"), reason: z.literal("ambiguous_item"), candidates: z.array(z.string()).min(1) }),
+  z.object({
+    status: z.literal("clarify"),
+    reason: z.literal("ambiguous_item"),
+    candidates: z.array(z.string()).min(1),
+  }),
   z.object({
     status: z.literal("clarify"),
     reason: z.literal("allergen_conflict"),
@@ -31,8 +35,16 @@ const decisionSchema = z.union([
     candidates: z.array(z.string()),
     kept_items: z.array(itemSchema),
   }),
-  z.object({ status: z.literal("clarify"), reason: z.literal("not_in_menu"), absent_items: z.array(z.string()).min(1) }),
-  z.object({ status: z.literal("clarify"), reason: z.literal("unknown_allergy"), allergies: z.array(z.string()).min(1) }),
+  z.object({
+    status: z.literal("clarify"),
+    reason: z.literal("not_in_menu"),
+    absent_items: z.array(z.string()).min(1),
+  }),
+  z.object({
+    status: z.literal("clarify"),
+    reason: z.literal("unknown_allergy"),
+    allergies: z.array(z.string()).min(1),
+  }),
   z.object({ status: z.literal("not_order") }),
   z.object({ status: z.literal("confirm") }),
   z.object({ status: z.literal("cancel") }),
@@ -52,7 +64,9 @@ export type Fixture = z.infer<typeof fixtureSchema>;
 // a typo in a fixture would quietly turn a right answer into a wrong one, so every file is checked on load
 export function loadFixtures(dir: string, menu: MenuItem[]): Fixture[] {
   const menuIds = new Set(menu.map((item) => item.id));
-  const files = readdirSync(dir).filter((file) => file.endsWith(".json")).sort();
+  const files = readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .sort();
 
   const fixtures = files.map((file) => {
     const parsed = fixtureSchema.safeParse(JSON.parse(readFileSync(join(dir, file), "utf8")));

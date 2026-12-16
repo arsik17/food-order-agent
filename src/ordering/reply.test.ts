@@ -51,7 +51,11 @@ describe("formatReply", () => {
     );
     assert.equal(
       reply,
-      ["Уточните, пожалуйста, что именно:", "роллы: Калифорния или Филадельфия", "пицца: Барбекю с курицей или Песто с курицей"].join("\n"),
+      [
+        "Уточните, пожалуйста, что именно:",
+        "роллы: Калифорния или Филадельфия",
+        "пицца: Барбекю с курицей или Песто с курицей",
+      ].join("\n"),
     );
   });
 
@@ -75,7 +79,14 @@ describe("formatReply", () => {
 
   test("names the allergen and says when there is no replacement", () => {
     const reply = formatReply(
-      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [], kept_items: [] },
+      {
+        status: "clarify",
+        reason: "allergen_conflict",
+        menu_item_id: "salad_caesar",
+        allergens: ["fish"],
+        candidates: [],
+        kept_items: [],
+      },
       menu,
     );
     assert.equal(
@@ -85,6 +96,8 @@ describe("formatReply", () => {
   });
 
   test("throws on an id that is not in the menu", () => {
-    assert.throws(() => formatReply({ status: "clarify", reason: "ambiguous_item", candidates: ["nope", "plov"] }, menu));
+    assert.throws(() =>
+      formatReply({ status: "clarify", reason: "ambiguous_item", candidates: ["nope", "plov"] }, menu),
+    );
   });
 });

@@ -40,7 +40,9 @@ createServer(async (req, res) => {
   }
   deals.add(key);
   const deal = JSON.parse(body) as { total: number; items: { name: string; quantity: number }[] };
-  console.log(`200 new deal ${key}: ${deal.items.map((item) => `${item.name} x${item.quantity}`).join(", ")}, ${deal.total} KZT`);
+  console.log(
+    `200 new deal ${key}: ${deal.items.map((item) => `${item.name} x${item.quantity}`).join(", ")}, ${deal.total} KZT`,
+  );
   res.writeHead(200).end();
 }).listen(port, "127.0.0.1", () => {
   console.log(`mock crm on http://localhost:${port}, fail rate ${failRate}`);

@@ -10,7 +10,11 @@ export async function saveMessage(db: pg.Pool, scope: DialogScope, message: Dial
   );
 }
 
-export async function loadRecentMessages(db: pg.Pool, scope: DialogScope, query: HistoryQuery): Promise<DialogMessage[]> {
+export async function loadRecentMessages(
+  db: pg.Pool,
+  scope: DialogScope,
+  query: HistoryQuery,
+): Promise<DialogMessage[]> {
   // newest first to apply the limit, then flipped back so the model reads the dialog in order
   const { rows } = await db.query<DialogMessage>(
     `select role, text

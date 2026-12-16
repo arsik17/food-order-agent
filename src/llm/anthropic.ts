@@ -37,7 +37,9 @@ export function createAnthropicProvider(apiKey: string, options: { cacheSystem?:
       const response = await client.messages.create({
         model: request.model,
         max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
-        system: cacheSystem ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }] : request.system,
+        system: cacheSystem
+          ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }]
+          : request.system,
         messages: request.messages,
         ...(request.outputSchema && {
           output_config: { format: toOutputFormat(request.outputSchema) },

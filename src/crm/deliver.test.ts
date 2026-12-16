@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { MAX_ATTEMPTS, deliverDue, retryDelayMs } from "./deliver.ts";
+import { deliverDue, MAX_ATTEMPTS, retryDelayMs } from "./deliver.ts";
 import type { Crm, Deal, Outbox, OutboxEntry } from "./types.ts";
 
 const deal: Deal = {
@@ -48,7 +48,9 @@ describe("deliverDue", () => {
   test("schedules a retry when the crm fails", async () => {
     const { outbox, failed } = fakeOutbox([{ id: 1, orderId: "order-1", attempts: 3 }]);
     await deliverDue(outbox, brokenCrm, now);
-    assert.deepEqual(failed, [{ id: 1, error: "crm answered 503", nextAttemptAt: new Date("2026-12-16T10:00:20.000Z") }]);
+    assert.deepEqual(failed, [
+      { id: 1, error: "crm answered 503", nextAttemptAt: new Date("2026-12-16T10:00:20.000Z") },
+    ]);
   });
 
   test("gives up after the last attempt", async () => {
