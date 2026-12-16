@@ -196,7 +196,8 @@ describe("handleMessage", () => {
     assert.equal(result.reply, NO_PENDING_ORDER_REPLY);
   });
 
-  test("asks the fallback model when the main provider fails", async () => {
+  test("asks the fallback model when the main provider fails", async (t) => {
+    const logged = t.mock.method(console, "error", () => {});
     const { store, saved } = fakeStore();
     const down: LlmProvider = {
       name: "anthropic",
@@ -223,6 +224,7 @@ describe("handleMessage", () => {
 
     assert.equal(result.ok, true);
     assert.equal(saved.length, 1);
+    assert.equal(logged.mock.callCount(), 1);
   });
 
   test("answers a too long message without calling the model", async () => {

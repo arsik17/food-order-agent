@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { afterEach, beforeEach, mock, test } from "node:test";
 import { answer, type BotDeps } from "./bot.ts";
 import type { LlmProvider } from "./llm/types.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
@@ -42,10 +42,20 @@ function fakeBot(options: { failSend?: boolean } = {}) {
 
 const update = { updateId: 1, message: { chatId: 42, text: "плов" } };
 
+// these tests break things on purpose, so the errors the bot logs are caught here instead of filling the test output
+let logged: ReturnType<typeof mock.method>;
+beforeEach(() => {
+  logged = mock.method(console, "error", () => {});
+});
+afterEach(() => {
+  mock.restoreAll();
+});
+
 test("apologizes instead of throwing when handling fails", async () => {
   const { bot, sent } = fakeBot();
   await answer(bot, update);
   assert.deepEqual(sent, [ERROR_REPLY]);
+  assert.equal(logged.mock.callCount(), 1);
 });
 
 test("handles a resent update only once", async () => {
@@ -71,4 +81,5 @@ test("treats text that only starts with a slash as a normal message", async () =
 test("does not throw when the reply cannot be sent", async () => {
   const { bot } = fakeBot({ failSend: true });
   await assert.doesNotReject(answer(bot, update));
+  assert.equal(logged.mock.callCount(), 2);
 });
