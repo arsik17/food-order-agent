@@ -15,6 +15,7 @@
     "allergens": [
       "fish"
     ],
-    "candidates": []
+    "candidates": [],
+    "kept_items": []
   }
 }

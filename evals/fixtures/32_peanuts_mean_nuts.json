@@ -18,6 +18,13 @@
     ],
     "candidates": [
       "pizza_chicken_bbq"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
     ]
   }
 }

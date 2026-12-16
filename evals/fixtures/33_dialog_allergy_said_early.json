@@ -36,6 +36,18 @@
     ],
     "candidates": [
       "roll_philadelphia"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
     ]
   }
 }

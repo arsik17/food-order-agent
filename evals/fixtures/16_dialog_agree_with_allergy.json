@@ -29,6 +29,13 @@
     "candidates": [
       "drink_cola",
       "drink_water"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
     ]
   }
 }
