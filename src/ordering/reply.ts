@@ -2,7 +2,7 @@ import type { Allergen, MenuItem } from "../domain/menu.ts";
 import type { Decision, OrderNote } from "../domain/order.ts";
 
 export const WELCOME_REPLY =
-  "Здравствуйте! Я принимаю заказы. Напишите, что хотите заказать, например: «две маргариты и колу» или «плов без лука».";
+  "Здравствуйте! Я принимаю заказы и отвечаю на вопросы о меню и доставке. Напишите, что хотите заказать, например: «две маргариты и колу» или «плов без лука».";
 export const TOO_LONG_REPLY = "Сообщение слишком длинное. Напишите, пожалуйста, заказ короче.";
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
 export const ERROR_REPLY = "Что-то пошло не так. Попробуйте, пожалуйста, еще раз чуть позже.";
@@ -42,7 +42,8 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
   }
 
   if (decision.status === "not_order") {
-    return "Я принимаю заказы еды. Напишите, что хотите заказать.";
+    // greetings, thanks and anything unrelated get the same friendly start as /start
+    return WELCOME_REPLY;
   }
 
   if (decision.status === "confirm") {
