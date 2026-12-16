@@ -35,8 +35,10 @@ export async function extractOrder(
     promptVersion: PROMPT_VERSION,
     inputTokens: result.inputTokens,
     outputTokens: result.outputTokens,
+    cacheReadTokens: result.cacheReadTokens,
+    cacheWriteTokens: result.cacheWriteTokens,
     latencyMs: result.latencyMs,
-    costUsd: costUsd(model, result.inputTokens, result.outputTokens),
+    costUsd: costUsd(model, result),
     response: result.text,
   };
 

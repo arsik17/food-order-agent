@@ -24,8 +24,10 @@ function toOutputFormat(schema: z.ZodType): Anthropic.JSONOutputFormat {
   return { type: "json_schema", schema: transformJSONSchema(jsonSchema) };
 }
 
-export function createAnthropicProvider(apiKey: string): LlmProvider {
+// the system prompt (rules and menu) is the same for every message of a restaurant, so by default it is cached
+export function createAnthropicProvider(apiKey: string, options: { cacheSystem?: boolean } = {}): LlmProvider {
   const client = new Anthropic({ apiKey });
+  const cacheSystem = options.cacheSystem ?? true;
 
   return {
     name: "anthropic",
@@ -35,7 +37,7 @@ export function createAnthropicProvider(apiKey: string): LlmProvider {
       const response = await client.messages.create({
         model: request.model,
         max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
-        system: request.system,
+        system: cacheSystem ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }] : request.system,
         messages: request.messages,
         ...(request.outputSchema && {
           output_config: { format: toOutputFormat(request.outputSchema) },
@@ -53,6 +55,8 @@ export function createAnthropicProvider(apiKey: string): LlmProvider {
         stopReason: toStopReason(response.stop_reason),
         inputTokens: response.usage.input_tokens,
         outputTokens: response.usage.output_tokens,
+        cacheReadTokens: response.usage.cache_read_input_tokens ?? 0,
+        cacheWriteTokens: response.usage.cache_creation_input_tokens ?? 0,
         latencyMs,
       };
     },

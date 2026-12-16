@@ -14,6 +14,6 @@ for (const model of Object.keys(MODELS) as ModelId[]) {
   console.log(
     `${model}: "${result.text}" | ${result.stopReason} | ` +
       `${result.inputTokens} in / ${result.outputTokens} out | ` +
-      `${result.latencyMs} ms | $${costUsd(model, result.inputTokens, result.outputTokens)}`,
+      `${result.latencyMs} ms | $${costUsd(model, result)}`,
   );
 }

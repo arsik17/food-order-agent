@@ -17,7 +17,7 @@ function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] =
     name: "anthropic",
     complete: async (request) => {
       requests.push(request);
-      return { text, stopReason, inputTokens: 100, outputTokens: 20, latencyMs: 5 };
+      return { text, stopReason, inputTokens: 100, outputTokens: 20, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 5 };
     },
   };
   return Object.assign(provider, { requests });

@@ -17,11 +17,17 @@ export type CompletionRequest = {
 
 export type StopReason = "end" | "max_tokens" | "refusal" | "other";
 
-export type CompletionResult = {
-  text: string;
-  stopReason: StopReason;
+export type TokenUsage = {
+  // input that was not read from the cache
   inputTokens: number;
   outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+};
+
+export type CompletionResult = TokenUsage & {
+  text: string;
+  stopReason: StopReason;
   latencyMs: number;
 };
 
@@ -31,12 +37,10 @@ export interface LlmProvider {
 }
 
 // one paid model call, as it goes to the llm_calls log
-export type LlmCall = {
+export type LlmCall = TokenUsage & {
   provider: ProviderName;
   model: ModelId;
   promptVersion: string;
-  inputTokens: number;
-  outputTokens: number;
   latencyMs: number;
   costUsd: number;
   response: string;
