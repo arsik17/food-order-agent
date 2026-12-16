@@ -8,6 +8,8 @@ import { config } from "./config.ts";
 import { handleMessage, UnknownRestaurantError } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
+// a request stuck on a slow model call should not keep a stopping server alive for long
+const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 const messageBodySchema = z.object({
   restaurant_id: z.string().min(1),
@@ -24,12 +26,14 @@ class HttpError extends Error {
   }
 }
 
-const { deps, updates } = createApp();
+const { db, deps, updates } = createApp();
 const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramClient(config.TELEGRAM_BOT_TOKEN) : null;
 
 const server = createServer(async (req, res) => {
   try {
-    if (req.method === "POST" && req.url === "/message" && config.ENABLE_TEST_ROUTE) {
+    if (req.method === "GET" && req.url === "/health") {
+      await handleHealth(res);
+    } else if (req.method === "POST" && req.url === "/message" && config.ENABLE_TEST_ROUTE) {
       await handleTestMessage(req, res);
     } else if (req.method === "POST" && req.url === "/telegram") {
       await handleTelegramWebhook(req, res);
@@ -53,6 +57,32 @@ const server = createServer(async (req, res) => {
 server.listen(config.PORT, "127.0.0.1", () => {
   console.log(`listening on http://localhost:${config.PORT}`);
 });
+
+// on a stop signal: take no new requests, let the open ones finish, then close the database pool
+function shutdown(signal: string): void {
+  console.log(`${signal} received, finishing open requests`);
+  server.close(() => {
+    db.end().then(() => console.log("stopped"));
+  });
+  server.closeIdleConnections();
+  setTimeout(() => {
+    console.error("requests did not finish in time, exiting");
+    process.exit(1);
+  }, SHUTDOWN_TIMEOUT_MS).unref();
+}
+process.once("SIGTERM", () => shutdown("SIGTERM"));
+process.once("SIGINT", () => shutdown("SIGINT"));
+
+// for the hosting platform: the process answers and the database is reachable
+async function handleHealth(res: ServerResponse): Promise<void> {
+  try {
+    await db.query("select 1");
+    sendJson(res, 200, { ok: true });
+  } catch (error) {
+    console.error(error);
+    sendJson(res, 503, { ok: false });
+  }
+}
 
 // for trying the bot with curl, without a messenger
 async function handleTestMessage(req: IncomingMessage, res: ServerResponse): Promise<void> {
