@@ -1,0 +1,67 @@
+import type { MenuItem } from "../domain/menu.ts";
+import { decideOrder, type Decision } from "../domain/order.ts";
+import { extractOrder } from "../extraction/extract-order.ts";
+import type { ModelId } from "../llm/models.ts";
+import type { LlmCall, LlmProvider } from "../llm/types.ts";
+import type { Fixture } from "./fixture.ts";
+import { score, type Verdict } from "./score.ts";
+
+export type CaseResult = {
+  fixtureId: string;
+  run: number;
+  // "invalid_output" when the answer did not pass the schema, so there is no decision to score
+  verdict: Verdict | "invalid_output";
+  decision: Decision | null;
+  error: string | null;
+  call: LlmCall;
+};
+
+export type EvalOptions = {
+  provider: LlmProvider;
+  model: ModelId;
+  menu: MenuItem[];
+  fixtures: Fixture[];
+  runs: number;
+  concurrency: number;
+  onResult?: (result: CaseResult) => void;
+};
+
+export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
+  const { provider, model, menu, fixtures } = options;
+
+  // the first call with a new schema waits while the api compiles it, which would spoil the latency numbers
+  const [first] = fixtures;
+  if (first) {
+    await extractOrder(provider, model, menu, first.message, first.history);
+  }
+
+  const cases = Array.from({ length: options.runs }, (_, run) => fixtures.map((fixture) => ({ fixture, run: run + 1 }))).flat();
+
+  return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
+    const outcome = await extractOrder(provider, model, menu, fixture.message, fixture.history);
+    let result: CaseResult;
+    if (outcome.ok) {
+      const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
+      const verdict = score(decision, fixture.expected);
+      result = { fixtureId: fixture.id, run, verdict, decision, error: null, call: outcome.call };
+    } else {
+      result = { fixtureId: fixture.id, run, verdict: "invalid_output", decision: null, error: outcome.error, call: outcome.call };
+    }
+    options.onResult?.(result);
+    return result;
+  });
+}
+
+// a few calls at a time: faster than one by one, and still far from the api rate limits
+async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
