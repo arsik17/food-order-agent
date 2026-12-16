@@ -29,7 +29,7 @@ export type OrderNote = {
 export type Decision =
   | { status: "order"; items: RequestedItem[]; notes: OrderNote[] }
   | { status: "clarify"; reason: "ambiguous_item"; candidates: string[] }
-  | { status: "clarify"; reason: "allergen_conflict"; menu_item_id: string; candidates: string[] }
+  | { status: "clarify"; reason: "allergen_conflict"; menu_item_id: string; allergens: Allergen[]; candidates: string[] }
   | { status: "clarify"; reason: "not_in_menu"; absent_items: string[] }
   | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
   | { status: "not_order" }
@@ -56,23 +56,22 @@ export function decideOrder(
   }
 
   const allergies = new Set([...customerAllergies, ...request.allergies]);
-  const isSafe = (item: MenuItem) => !item.allergens.some((allergen) => allergies.has(allergen));
   const menuById = new Map(menu.map((item) => [item.id, item]));
 
   if (request.status === "ambiguous") {
     const candidates = request.candidates.map((id) => findItem(menuById, id));
-    const safe = candidates.filter(isSafe);
+    const safe = candidates.filter((item) => isSafe(item, allergies));
     const [first] = candidates;
     if (safe.length > 0 || !first) {
       return { status: "clarify", reason: "ambiguous_item", candidates: safe.map((item) => item.id) };
     }
-    return allergenConflict(first, menu, isSafe);
+    return allergenConflict(first, menu, allergies);
   }
 
   const requested = request.items.map((item) => findItem(menuById, item.menu_item_id));
-  const unsafe = requested.find((item) => !isSafe(item));
+  const unsafe = requested.find((item) => !isSafe(item, allergies));
   if (unsafe) {
-    return allergenConflict(unsafe, menu, isSafe);
+    return allergenConflict(unsafe, menu, allergies);
   }
 
   const notes: OrderNote[] = [];
@@ -94,6 +93,10 @@ export function decideOrder(
   return { status: "order", items, notes };
 }
 
+function isSafe(item: MenuItem, allergies: Set<Allergen>): boolean {
+  return !item.allergens.some((allergen) => allergies.has(allergen));
+}
+
 function findItem(menuById: Map<string, MenuItem>, id: string): MenuItem {
   const item = menuById.get(id);
   if (!item) {
@@ -103,13 +106,9 @@ function findItem(menuById: Map<string, MenuItem>, id: string): MenuItem {
 }
 
 // offers the safe items of the same category that share the most ingredients with the one we refuse
-function allergenConflict(
-  item: MenuItem,
-  menu: MenuItem[],
-  isSafe: (item: MenuItem) => boolean,
-): Decision {
+function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Allergen>): Decision {
   const options = menu.filter(
-    (other) => other.id !== item.id && other.category === item.category && isSafe(other),
+    (other) => other.id !== item.id && other.category === item.category && isSafe(other, allergies),
   );
   const shared = (other: MenuItem) =>
     other.ingredients.filter((ingredient) => item.ingredients.includes(ingredient)).length;
@@ -120,6 +119,7 @@ function allergenConflict(
     status: "clarify",
     reason: "allergen_conflict",
     menu_item_id: item.id,
+    allergens: item.allergens.filter((allergen) => allergies.has(allergen)),
     candidates: candidates.map((other) => other.id),
   };
 }

@@ -63,6 +63,7 @@ describe("decideOrder", () => {
       status: "clarify",
       reason: "allergen_conflict",
       menu_item_id: "pizza_pesto_chicken",
+      allergens: ["nuts"],
       candidates: ["pizza_chicken_bbq"],
     });
   });
@@ -73,6 +74,7 @@ describe("decideOrder", () => {
       status: "clarify",
       reason: "allergen_conflict",
       menu_item_id: "salad_caesar",
+      allergens: ["fish"],
       candidates: [],
     });
   });

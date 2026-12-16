@@ -1,8 +1,17 @@
-import type { MenuItem } from "../domain/menu.ts";
+import type { Allergen, MenuItem } from "../domain/menu.ts";
 import type { Decision, OrderNote } from "../domain/order.ts";
 
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
 export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
+
+const ALLERGEN_NAMES: Record<Allergen, string> = {
+  gluten: "глютен",
+  milk: "молоко",
+  eggs: "яйца",
+  nuts: "орехи",
+  fish: "рыба",
+  sesame: "кунжут",
+};
 
 export function formatReply(decision: Decision, menu: MenuItem[]): string {
   const item = (id: string) => {
@@ -40,11 +49,11 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     case "ambiguous_item":
       return `Уточните, пожалуйста, какое блюдо: ${orList(decision.candidates.map((id) => item(id).name))}?`;
     case "allergen_conflict": {
-      const name = item(decision.menu_item_id).name;
+      const conflict = `В блюде «${item(decision.menu_item_id).name}» есть ${andList(decision.allergens.map((allergen) => ALLERGEN_NAMES[allergen]))}`;
       if (decision.candidates.length === 0) {
-        return `В блюде «${name}» есть аллерген из вашего списка, и похожей замены в меню нет.`;
+        return `${conflict}, и похожей замены в меню нет.`;
       }
-      return `В блюде «${name}» есть аллерген из вашего списка. Могу предложить: ${orList(decision.candidates.map((id) => item(id).name))}.`;
+      return `${conflict}. Могу предложить: ${orList(decision.candidates.map((id) => item(id).name))}.`;
     }
     case "not_in_menu":
       return `К сожалению, этого нет в меню: ${decision.absent_items.join(", ")}.`;
@@ -61,8 +70,16 @@ function noteText(note: OrderNote, itemName: string): string {
 }
 
 function orList(names: string[]): string {
+  return joinLast(names, "или");
+}
+
+function andList(names: string[]): string {
+  return joinLast(names, "и");
+}
+
+function joinLast(names: string[], word: string): string {
   if (names.length <= 1) {
     return names.join("");
   }
-  return `${names.slice(0, -1).join(", ")} или ${names.at(-1)}`;
+  return `${names.slice(0, -1).join(", ")} ${word} ${names.at(-1)}`;
 }

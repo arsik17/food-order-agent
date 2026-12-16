@@ -40,12 +40,12 @@ describe("formatReply", () => {
     assert.equal(reply, "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?");
   });
 
-  test("says when an allergen has no replacement", () => {
+  test("names the allergen and says when there is no replacement", () => {
     const reply = formatReply(
-      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", candidates: [] },
+      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [] },
       menu,
     );
-    assert.match(reply, /похожей замены в меню нет/);
+    assert.equal(reply, "В блюде «Цезарь с курицей» есть рыба, и похожей замены в меню нет.");
   });
 
   test("throws on an id that is not in the menu", () => {
