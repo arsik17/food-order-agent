@@ -12,6 +12,9 @@
     "status": "clarify",
     "reason": "allergen_conflict",
     "menu_item_id": "salad_caesar",
+    "allergens": [
+      "fish"
+    ],
     "candidates": []
   }
 }

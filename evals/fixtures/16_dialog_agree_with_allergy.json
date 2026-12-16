@@ -23,6 +23,9 @@
     "status": "clarify",
     "reason": "allergen_conflict",
     "menu_item_id": "drink_ayran",
+    "allergens": [
+      "milk"
+    ],
     "candidates": [
       "drink_cola",
       "drink_water"
