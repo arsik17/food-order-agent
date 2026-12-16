@@ -53,7 +53,7 @@ Telegram ──► bot ──► handleMessage ──► model ──► decideO
 3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of seven shapes: order, ambiguous, not in menu, question, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
 4. **Rules** ([src/domain/order.ts](src/domain/order.ts)). Plain TypeScript with unit tests, no model: allergen checks against the profile and anything said in the conversation, a substitute from the same category with the most shared ingredients, which ingredients can actually be removed.
 5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
-6. **Questions** ([src/agent](src/agent)). A question goes to an agent loop: the model can call `get_menu`, `get_restaurant_info` (hours, the local time now, payment, delivery zones) and `get_order_status`, gets the results and answers. Up to 5 model calls per question. A pending order is left alone, so "how long is delivery to my district?" in the middle of an order does not confirm or cancel it.
+6. **Questions and small talk** ([src/agent](src/agent)). A question, a greeting or thanks goes to an agent loop: the model can call `get_menu`, `get_restaurant_info` (hours, the local time now, payment, delivery zones) and `get_order_status`, gets the results and answers. Up to 5 model calls per question. A pending order is left alone, so "how long is delivery to my district?" in the middle of an order does not confirm or cancel it.
 7. **CRM** ([src/crm](src/crm)). Confirming an order and queuing it for the CRM happen in one SQL statement. A worker sends queued orders to the webhook with an idempotency key and an HMAC signature, and retries with backoff (5 s, 10 s, 20 s ... up to an hour, 8 attempts). Several workers can run at once: rows are claimed with `for update skip locked` and a one-minute lease.
 
 Every model call is logged to `llm_calls` with provider, model, prompt version, tokens (including cache reads and writes), latency and cost.
@@ -67,6 +67,7 @@ Every model call is logged to `llm_calls` with provider, model, prompt version, 
 - **A fallback model from another provider.** Every model call times out after 40 s with one retry. If the provider still fails, the same message goes to `FALLBACK_MODEL`. A bad answer is not a failure: it is logged as one and the customer is asked to repeat, it is not sent to another model.
 - **No web framework, no Telegram library.** `node:http` and `fetch` are enough for three routes and two Bot API methods.
 - **Cheap limits before the model.** Messages over 1000 characters and Telegram commands like `/start` are answered without a model call.
+- **Greetings and thanks go to the agent too, not to a fixed text.** A fixed reply said "Здравствуйте" to a "спасибо" at the end of an order. The agent sees the conversation, and the extra call costs about $0.0001.
 
 ## Running it
 
@@ -133,6 +134,7 @@ The first call with a new schema is slow while the API compiles it, so every run
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
+- An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Two messages from the same chat at the same moment are handled in parallel and can both save an order, so the second one cancels the first. Handling one chat at a time needs a lock per chat.
 - No limit on how many messages one chat can send per minute, and every message costs a model call.
 - Logs are plain `console` output, not structured logs with chat and order ids.
