@@ -32,6 +32,12 @@ export function buildExtractionSchema(menuItemIds: string[]) {
     z.object({
       status: z.literal("not_order"),
     }),
+    z.object({
+      status: z.literal("confirm"),
+    }),
+    z.object({
+      status: z.literal("cancel"),
+    }),
   ]) satisfies z.ZodType<CustomerRequest>;
 }
 
