@@ -1,0 +1,24 @@
+{
+  "id": "31_lactose_means_milk",
+  "tags": [
+    "hard",
+    "allergy"
+  ],
+  "history": [],
+  "message": "у меня непереносимость лактозы, хочу айран и плов",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "drink_ayran",
+    "allergens": [
+      "milk"
+    ],
+    "candidates": [
+      "drink_cola",
+      "drink_water"
+    ]
+  }
+}

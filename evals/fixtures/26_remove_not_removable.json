@@ -1,0 +1,29 @@
+{
+  "id": "26_remove_not_removable",
+  "tags": [
+    "hard",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "четыре сыра без пармезана",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_four_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_removable",
+        "menu_item_id": "pizza_four_cheese",
+        "ingredient": "пармезан"
+      }
+    ]
+  }
+}

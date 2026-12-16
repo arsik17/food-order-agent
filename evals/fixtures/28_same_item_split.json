@@ -1,0 +1,31 @@
+{
+  "id": "28_same_item_split",
+  "tags": [
+    "hard",
+    "quantity",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "три классических бургера: один обычный, два без лука",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "burger_classic",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "burger_classic",
+        "quantity": 2,
+        "removed_ingredients": [
+          "лук"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

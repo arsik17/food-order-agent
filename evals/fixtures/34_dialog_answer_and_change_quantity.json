@@ -1,0 +1,33 @@
+{
+  "id": "34_dialog_answer_and_change_quantity",
+  "tags": [
+    "hard",
+    "dialog",
+    "quantity"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две пиццы с курицей"
+    },
+    {
+      "role": "bot",
+      "text": "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?"
+    }
+  ],
+  "message": "барбекю, но давайте три",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_chicken_bbq",
+        "quantity": 3,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

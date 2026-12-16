@@ -1,0 +1,19 @@
+{
+  "id": "30_unknown_allergy_first",
+  "tags": [
+    "hard",
+    "allergy"
+  ],
+  "history": [],
+  "message": "Цезарь, у меня аллергия на клубнику и на рыбу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "unknown_allergy",
+    "allergies": [
+      "клубника"
+    ]
+  }
+}

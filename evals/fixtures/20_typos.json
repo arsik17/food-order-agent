@@ -1,0 +1,31 @@
+{
+  "id": "20_typos",
+  "tags": [
+    "hard",
+    "typos",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "маргорита и цезерь без гринок",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "salad_caesar",
+        "quantity": 1,
+        "removed_ingredients": [
+          "гренки"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

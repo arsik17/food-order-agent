@@ -1,0 +1,28 @@
+{
+  "id": "22_quantity_per_person",
+  "tags": [
+    "hard",
+    "quantity"
+  ],
+  "history": [],
+  "message": "нас трое, каждому по маргарите и по коле",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 3,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

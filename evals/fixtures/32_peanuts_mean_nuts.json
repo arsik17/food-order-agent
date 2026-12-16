@@ -1,0 +1,23 @@
+{
+  "id": "32_peanuts_mean_nuts",
+  "tags": [
+    "hard",
+    "allergy"
+  ],
+  "history": [],
+  "message": "аллергия на арахис. песто с курицей и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "pizza_pesto_chicken",
+    "allergens": [
+      "nuts"
+    ],
+    "candidates": [
+      "pizza_chicken_bbq"
+    ]
+  }
+}

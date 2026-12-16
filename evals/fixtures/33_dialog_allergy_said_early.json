@@ -1,0 +1,41 @@
+{
+  "id": "33_dialog_allergy_said_early",
+  "tags": [
+    "hard",
+    "dialog",
+    "allergy"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "привет, у меня аллергия на кунжут"
+    },
+    {
+      "role": "bot",
+      "text": "Я принимаю заказы еды. Напишите, что хотите заказать."
+    },
+    {
+      "role": "customer",
+      "text": "плов и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x1, 2400 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 3100 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "и еще добавь калифорнию",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "roll_california",
+    "allergens": [
+      "sesame"
+    ],
+    "candidates": [
+      "roll_philadelphia"
+    ]
+  }
+}

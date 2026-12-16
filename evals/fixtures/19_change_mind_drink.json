@@ -1,0 +1,28 @@
+{
+  "id": "19_change_mind_drink",
+  "tags": [
+    "hard",
+    "correction"
+  ],
+  "history": [],
+  "message": "Плов и колу... а хотя давайте лучше айран вместо колы",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

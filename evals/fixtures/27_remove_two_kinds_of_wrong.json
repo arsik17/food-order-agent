@@ -1,0 +1,34 @@
+{
+  "id": "27_remove_two_kinds_of_wrong",
+  "tags": [
+    "hard",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "плов без лука и без изюма",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_removable",
+        "menu_item_id": "plov",
+        "ingredient": "лук"
+      },
+      {
+        "type": "ingredient_not_present",
+        "menu_item_id": "plov",
+        "ingredient": "изюм"
+      }
+    ]
+  }
+}

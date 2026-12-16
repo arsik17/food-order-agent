@@ -1,0 +1,24 @@
+{
+  "id": "37_dialog_question_is_not_confirm",
+  "tags": [
+    "hard",
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "плов и айран"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x1, 2400 тг\nАйран 0.5 x1, 600 тг\nИтого: 3000 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "а у вас доставка до Есика есть?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "not_order"
+  }
+}

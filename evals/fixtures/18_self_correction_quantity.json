@@ -1,0 +1,29 @@
+{
+  "id": "18_self_correction_quantity",
+  "tags": [
+    "hard",
+    "quantity",
+    "correction"
+  ],
+  "history": [],
+  "message": "три пепперони, хотя нет, две. и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

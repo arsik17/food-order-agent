@@ -1,0 +1,19 @@
+{
+  "id": "24_one_item_missing",
+  "tags": [
+    "hard",
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "плов, картошку фри и компот",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "компот"
+    ]
+  }
+}

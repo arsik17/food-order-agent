@@ -1,0 +1,26 @@
+{
+  "id": "21_kazakh_russian_mix",
+  "tags": [
+    "hard",
+    "kazakh",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "маған екі классический бургер, пиязсыз",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "burger_classic",
+        "quantity": 2,
+        "removed_ingredients": [
+          "лук"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

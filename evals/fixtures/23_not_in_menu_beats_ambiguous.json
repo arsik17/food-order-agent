@@ -1,0 +1,20 @@
+{
+  "id": "23_not_in_menu_beats_ambiguous",
+  "tags": [
+    "hard",
+    "not_in_menu",
+    "ambiguous"
+  ],
+  "history": [],
+  "message": "пиццу с курицей и суши с угрем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "суши с угрем"
+    ]
+  }
+}
