@@ -1,20 +1,25 @@
 import { z } from "zod";
 
+// "KEY=" copied from .env.example means the value is not set, not that it is an empty string
+function optional<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+}
+
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   ANTHROPIC_API_KEY: z.string().min(1),
   // only needed when a gemini model is used
-  GEMINI_API_KEY: z.string().min(1).optional(),
+  GEMINI_API_KEY: optional(z.string().min(1)),
   // only needed when an openai model is used
-  OPENAI_API_KEY: z.string().min(1).optional(),
+  OPENAI_API_KEY: optional(z.string().min(1)),
   PORT: z.coerce.number().int().positive().default(3000),
   // POST /message takes any chat id without a check, so it exists only when turned on for local testing
   ENABLE_TEST_ROUTE: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
   // one bot serves one restaurant
-  TELEGRAM_BOT_TOKEN: z.string().min(1).optional(),
+  TELEGRAM_BOT_TOKEN: optional(z.string().min(1)),
   TELEGRAM_RESTAURANT_ID: z.string().min(1).default("demo-almaty"),
   // telegram puts it into a header of every webhook call, so nobody else can post to the webhook
-  TELEGRAM_WEBHOOK_SECRET: z.string().min(32).optional(),
+  TELEGRAM_WEBHOOK_SECRET: optional(z.string().min(32)),
 });
 
 export const config = envSchema.parse(process.env);
