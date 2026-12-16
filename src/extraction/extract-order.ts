@@ -1,8 +1,9 @@
 import { z } from "zod";
+import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { costUsd, type ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
-import { PROMPT_VERSION, buildSystemPrompt } from "./prompt.ts";
+import { PROMPT_VERSION, buildSystemPrompt, buildUserContent } from "./prompt.ts";
 import { buildExtractionSchema, type Extraction } from "./schema.ts";
 
 // a bad answer is still a paid call, so it comes back with its numbers instead of being thrown
@@ -15,13 +16,16 @@ export async function extractOrder(
   model: ModelId,
   menu: MenuItem[],
   message: string,
+  history: DialogMessage[] = [],
 ): Promise<ExtractionOutcome> {
   const schema = buildExtractionSchema(menu.map((item) => item.id));
 
   const result = await provider.complete({
     model,
     system: buildSystemPrompt(menu),
-    messages: [{ role: "user", content: message }],
+    // history goes inside one user turn instead of alternating roles: the bot's replies are plain text,
+    // while this model only answers with json, and some providers require strict role order
+    messages: [{ role: "user", content: buildUserContent(history, message) }],
     outputSchema: schema,
   });
 
