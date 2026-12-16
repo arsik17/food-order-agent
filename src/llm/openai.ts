@@ -5,6 +5,7 @@ import {
   type CompletionResult,
   type LlmProvider,
   MAX_RETRIES,
+  plainText,
   REQUEST_TIMEOUT_MS,
   type StopReason,
 } from "./types.ts";
@@ -52,11 +53,17 @@ export function createOpenAiProvider(apiKey: string): LlmProvider {
     name: "openai",
 
     async complete(request: CompletionRequest): Promise<CompletionResult> {
+      if (request.tools) {
+        throw new Error("tools are not supported by the openai adapter yet");
+      }
       const startedAt = performance.now();
       const response = await client.responses.create({
         model: request.model,
         instructions: request.system,
-        input: request.messages.map((message) => ({ role: message.role, content: message.content })),
+        input: request.messages.map((message) => ({
+          role: message.role === "assistant" ? "assistant" : "user",
+          content: plainText(message),
+        })),
         max_output_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
         ...(request.outputSchema && {
           text: {
@@ -74,6 +81,7 @@ export function createOpenAiProvider(apiKey: string): LlmProvider {
       return {
         text,
         stopReason,
+        toolCalls: [],
         // input count includes the cached part, so it is taken out to match how anthropic reports input
         inputTokens: (usage?.input_tokens ?? 0) - cachedTokens,
         // reasoning tokens are already part of output_tokens

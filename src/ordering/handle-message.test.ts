@@ -25,6 +25,7 @@ function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] =
         cacheReadTokens: 0,
         cacheWriteTokens: 0,
         latencyMs: 5,
+        toolCalls: [],
       };
     },
   };
@@ -145,7 +146,8 @@ describe("handleMessage", () => {
 
     const result = await handleMessage({ store, provider, model: "claude-haiku-5-5" }, { ...message, text: "барбекю" });
 
-    const sent = provider.requests[0]?.messages[0]?.content ?? "";
+    const first = provider.requests[0]?.messages[0];
+    const sent = first?.role === "user" ? first.content : "";
     assert.match(sent, /две пиццы с курицей/);
     assert.match(sent, /барбекю$/);
     assert.deepEqual(messages, [

@@ -5,6 +5,7 @@ import {
   type CompletionResult,
   type LlmProvider,
   MAX_RETRIES,
+  plainText,
   REQUEST_TIMEOUT_MS,
   type StopReason,
 } from "./types.ts";
@@ -43,12 +44,15 @@ export function createGoogleProvider(apiKey: string): LlmProvider {
     name: "google",
 
     async complete(request: CompletionRequest): Promise<CompletionResult> {
+      if (request.tools) {
+        throw new Error("tools are not supported by the gemini adapter yet");
+      }
       const startedAt = performance.now();
       const response = await client.models.generateContent({
         model: request.model,
         contents: request.messages.map((message) => ({
           role: message.role === "assistant" ? "model" : "user",
-          parts: [{ text: message.content }],
+          parts: [{ text: plainText(message) }],
         })),
         config: {
           systemInstruction: request.system,
@@ -68,6 +72,7 @@ export function createGoogleProvider(apiKey: string): LlmProvider {
       return {
         text: response.text ?? "",
         stopReason: toStopReason(response),
+        toolCalls: [],
         // prompt count includes the cached part, so it is taken out to match how anthropic reports input
         inputTokens: promptTokens - cachedTokens,
         // thinking tokens are billed as output
