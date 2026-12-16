@@ -1,6 +1,6 @@
 import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger.ts";
 import { handleMessage, type Deps } from "./ordering/handle-message.ts";
-import { ERROR_REPLY } from "./ordering/reply.ts";
+import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
 
 export type BotDeps = {
   deps: Deps;
@@ -17,6 +17,12 @@ export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void
   }
   const { chatId, text } = update.message;
 
+  // telegram commands like /start are not orders, so they are answered without the model
+  if (text.startsWith("/")) {
+    await send(bot, chatId, WELCOME_REPLY);
+    return;
+  }
+
   let reply: string;
   try {
     const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
@@ -26,8 +32,12 @@ export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void
     reply = ERROR_REPLY;
   }
 
+  await send(bot, chatId, reply);
+}
+
+async function send(bot: BotDeps, chatId: number, text: string): Promise<void> {
   try {
-    await bot.messenger.send(chatId, reply);
+    await bot.messenger.send(chatId, text);
   } catch (error) {
     console.error(error);
   }

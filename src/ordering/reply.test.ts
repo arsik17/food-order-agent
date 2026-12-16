@@ -40,6 +40,21 @@ describe("formatReply", () => {
     assert.equal(reply, "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?");
   });
 
+  test("groups an ambiguous answer by kind of dish", () => {
+    const reply = formatReply(
+      {
+        status: "clarify",
+        reason: "ambiguous_item",
+        candidates: ["roll_california", "roll_philadelphia", "pizza_chicken_bbq", "pizza_pesto_chicken"],
+      },
+      menu,
+    );
+    assert.equal(
+      reply,
+      ["Уточните, пожалуйста, что именно:", "роллы: Калифорния или Филадельфия", "пицца: Барбекю с курицей или Песто с курицей"].join("\n"),
+    );
+  });
+
   test("names the allergen and says when there is no replacement", () => {
     const reply = formatReply(
       { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [] },

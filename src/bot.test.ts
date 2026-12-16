@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { answer, type BotDeps } from "./bot.ts";
 import type { LlmProvider } from "./llm/types.ts";
 import type { OrderStore } from "./ordering/store.ts";
-import { ERROR_REPLY } from "./ordering/reply.ts";
+import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
 
 // the store fails at the first step, so no model is ever called
 const brokenStore = {
@@ -53,6 +53,12 @@ test("handles a resent update only once", async () => {
   await answer(bot, update);
   await answer(bot, update);
   assert.equal(sent.length, 1);
+});
+
+test("answers /start with a welcome and without the model", async () => {
+  const { bot, sent } = fakeBot();
+  await answer(bot, { updateId: 2, message: { chatId: 42, text: "/start" } });
+  assert.deepEqual(sent, [WELCOME_REPLY]);
 });
 
 test("does not throw when the reply cannot be sent", async () => {
