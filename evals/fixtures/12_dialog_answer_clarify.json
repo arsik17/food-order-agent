@@ -1,0 +1,37 @@
+{
+  "id": "12_dialog_answer_clarify",
+  "tags": [
+    "dialog",
+    "clarify"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две пиццы с курицей и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?"
+    }
+  ],
+  "message": "барбекю",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_chicken_bbq",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
