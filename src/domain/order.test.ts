@@ -65,6 +65,7 @@ describe("decideOrder", () => {
       menu_item_id: "pizza_pesto_chicken",
       allergens: ["nuts"],
       candidates: ["pizza_chicken_bbq"],
+      kept_items: [],
     });
   });
 
@@ -76,7 +77,16 @@ describe("decideOrder", () => {
       menu_item_id: "salad_caesar",
       allergens: ["fish"],
       candidates: [],
+      kept_items: [],
     });
+  });
+
+  test("keeps the safe rest of the order", () => {
+    const decision = decideOrder(order([["plov", 1], ["drink_ayran", 1], ["fries", 2]]), menu, ["milk"]);
+    assert.deepEqual(decision.status === "clarify" && decision.reason === "allergen_conflict" && decision.kept_items, [
+      { menu_item_id: "plov", quantity: 1, removed_ingredients: [] },
+      { menu_item_id: "fries", quantity: 2, removed_ingredients: [] },
+    ]);
   });
 
   test("offers every safe item of the category when none share ingredients", () => {

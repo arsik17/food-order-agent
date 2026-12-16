@@ -10,6 +10,7 @@ const ayranConflict: Decision = {
   menu_item_id: "drink_ayran",
   allergens: ["milk"],
   candidates: ["drink_cola", "drink_water"],
+  kept_items: [],
 };
 
 describe("isCritical", () => {

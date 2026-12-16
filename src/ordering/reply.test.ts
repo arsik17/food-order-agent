@@ -55,9 +55,27 @@ describe("formatReply", () => {
     );
   });
 
+  test("says which dishes stay in the order", () => {
+    const reply = formatReply(
+      {
+        status: "clarify",
+        reason: "allergen_conflict",
+        menu_item_id: "drink_ayran",
+        allergens: ["milk"],
+        candidates: ["drink_cola"],
+        kept_items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }],
+      },
+      menu,
+    );
+    assert.equal(
+      reply,
+      "В блюде «Айран 0.5» есть молоко. Могу предложить: Coca-Cola 0.5. Заменить или убрать «Айран 0.5» из заказа?\nОстальное оставляю в заказе: Плов x2.",
+    );
+  });
+
   test("names the allergen and says when there is no replacement", () => {
     const reply = formatReply(
-      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [] },
+      { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [], kept_items: [] },
       menu,
     );
     assert.equal(

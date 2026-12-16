@@ -29,6 +29,7 @@ const decisionSchema = z.union([
     menu_item_id: z.string().min(1),
     allergens: z.array(allergenSchema).min(1),
     candidates: z.array(z.string()),
+    kept_items: z.array(itemSchema),
   }),
   z.object({ status: z.literal("clarify"), reason: z.literal("not_in_menu"), absent_items: z.array(z.string()).min(1) }),
   z.object({ status: z.literal("clarify"), reason: z.literal("unknown_allergy"), allergies: z.array(z.string()).min(1) }),
@@ -85,7 +86,7 @@ function referencedIds(decision: Decision): string[] {
     case "ambiguous_item":
       return decision.candidates;
     case "allergen_conflict":
-      return [decision.menu_item_id, ...decision.candidates];
+      return [decision.menu_item_id, ...decision.candidates, ...decision.kept_items.map((item) => item.menu_item_id)];
     case "not_in_menu":
     case "unknown_allergy":
       return [];

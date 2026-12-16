@@ -81,15 +81,28 @@ describe("score: clarify", () => {
   });
 
   test("allergen conflict on another dish is wrong_items", () => {
-    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "drink_ayran", allergens: ["milk"], candidates: [] };
-    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [] };
+    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "drink_ayran", allergens: ["milk"], candidates: [], kept_items: [] };
+    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [], kept_items: [] };
     assert.equal(score(actual, expected), "wrong_items");
   });
 
   test("allergen conflict for another allergen is wrong_allergens", () => {
-    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [] };
-    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [] };
+    const actual: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["milk"], candidates: [], kept_items: [] };
+    const expected: Decision = { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [], kept_items: [] };
     assert.equal(score(actual, expected), "wrong_allergens");
+  });
+
+  test("a dish lost from what stays is wrong_items", () => {
+    const conflict = (kept: RequestedItem[]): Decision => ({
+      status: "clarify",
+      reason: "allergen_conflict",
+      menu_item_id: "drink_ayran",
+      allergens: ["milk"],
+      candidates: [],
+      kept_items: kept,
+    });
+    assert.equal(score(conflict([]), conflict([line("plov")])), "wrong_items");
+    assert.equal(score(conflict([line("plov")]), conflict([line("plov")])), "ok");
   });
 
   test("absent items are compared by count, not by wording", () => {

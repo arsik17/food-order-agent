@@ -29,7 +29,15 @@ export type OrderNote = {
 export type Decision =
   | { status: "order"; items: RequestedItem[]; notes: OrderNote[] }
   | { status: "clarify"; reason: "ambiguous_item"; candidates: string[] }
-  | { status: "clarify"; reason: "allergen_conflict"; menu_item_id: string; allergens: Allergen[]; candidates: string[] }
+  | {
+      status: "clarify";
+      reason: "allergen_conflict";
+      menu_item_id: string;
+      allergens: Allergen[];
+      candidates: string[];
+      // the rest of the order that is safe and stays, so the customer sees nothing else was lost
+      kept_items: RequestedItem[];
+    }
   | { status: "clarify"; reason: "not_in_menu"; absent_items: string[] }
   | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
   | { status: "not_order" }
@@ -65,13 +73,14 @@ export function decideOrder(
     if (safe.length > 0 || !first) {
       return { status: "clarify", reason: "ambiguous_item", candidates: safe.map((item) => item.id) };
     }
-    return allergenConflict(first, menu, allergies);
+    return allergenConflict(first, menu, allergies, []);
   }
 
   const requested = request.items.map((item) => findItem(menuById, item.menu_item_id));
   const unsafe = requested.find((item) => !isSafe(item, allergies));
   if (unsafe) {
-    return allergenConflict(unsafe, menu, allergies);
+    const kept = request.items.filter((item) => isSafe(findItem(menuById, item.menu_item_id), allergies));
+    return allergenConflict(unsafe, menu, allergies, kept);
   }
 
   const notes: OrderNote[] = [];
@@ -106,7 +115,7 @@ function findItem(menuById: Map<string, MenuItem>, id: string): MenuItem {
 }
 
 // offers the safe items of the same category that share the most ingredients with the one we refuse
-function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Allergen>): Decision {
+function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Allergen>, kept: RequestedItem[]): Decision {
   const options = menu.filter(
     (other) => other.id !== item.id && other.category === item.category && isSafe(other, allergies),
   );
@@ -121,5 +130,6 @@ function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Aller
     menu_item_id: item.id,
     allergens: item.allergens.filter((allergen) => allergies.has(allergen)),
     candidates: candidates.map((other) => other.id),
+    kept_items: kept,
   };
 }
