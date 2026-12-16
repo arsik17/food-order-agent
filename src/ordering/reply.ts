@@ -2,6 +2,7 @@ import type { MenuItem } from "../domain/menu.ts";
 import type { Decision, OrderNote } from "../domain/order.ts";
 
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
+export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
 
 export function formatReply(decision: Decision, menu: MenuItem[]): string {
   const item = (id: string) => {
@@ -16,6 +17,14 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     return "Я принимаю заказы еды. Напишите, что хотите заказать.";
   }
 
+  if (decision.status === "confirm") {
+    return "Спасибо, заказ подтвержден.";
+  }
+
+  if (decision.status === "cancel") {
+    return "Заказ отменен.";
+  }
+
   if (decision.status === "order") {
     const lines = decision.items.map((requested) => {
       const { name, price } = item(requested.menu_item_id);
@@ -24,7 +33,7 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     });
     const total = decision.items.reduce((sum, requested) => sum + item(requested.menu_item_id).price * requested.quantity, 0);
     const notes = decision.notes.map((note) => noteText(note, item(note.menu_item_id).name));
-    return ["Ваш заказ:", ...lines, `Итого: ${total} тг`, ...notes].join("\n");
+    return ["Ваш заказ:", ...lines, `Итого: ${total} тг`, ...notes, "Все верно? Напишите «да», чтобы подтвердить."].join("\n");
   }
 
   switch (decision.reason) {

@@ -16,7 +16,9 @@ export type CustomerRequest =
   | ({ status: "order"; items: RequestedItem[] } & MentionedAllergies)
   | ({ status: "ambiguous"; candidates: string[] } & MentionedAllergies)
   | ({ status: "not_in_menu"; absent_items: string[] } & MentionedAllergies)
-  | { status: "not_order" };
+  | { status: "not_order" }
+  | { status: "confirm" }
+  | { status: "cancel" };
 
 export type OrderNote = {
   type: "ingredient_not_present" | "ingredient_not_removable";
@@ -30,15 +32,18 @@ export type Decision =
   | { status: "clarify"; reason: "allergen_conflict"; menu_item_id: string; candidates: string[] }
   | { status: "clarify"; reason: "not_in_menu"; absent_items: string[] }
   | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
-  | { status: "not_order" };
+  | { status: "not_order" }
+  | { status: "confirm" }
+  | { status: "cancel" };
 
 export function decideOrder(
   request: CustomerRequest,
   menu: MenuItem[],
   customerAllergies: Allergen[],
 ): Decision {
-  if (request.status === "not_order") {
-    return { status: "not_order" };
+  // these carry no items, the service handles them against the pending order
+  if (request.status === "not_order" || request.status === "confirm" || request.status === "cancel") {
+    return { status: request.status };
   }
 
   // we cannot check an allergy we have no code for, so we ask before anything else
