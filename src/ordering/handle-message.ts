@@ -1,3 +1,5 @@
+import type { DialogMessage } from "../domain/dialog.ts";
+import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
@@ -15,6 +17,7 @@ export type Deps = {
   store: OrderStore;
   provider: LlmProvider;
   model: ModelId;
+  fallback?: { provider: LlmProvider; model: ModelId };
 };
 
 export type IncomingMessage = {
@@ -41,7 +44,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const history = await store.loadRecentMessages(scope, { since, limit: HISTORY_LIMIT });
   await store.saveMessage(scope, { role: "customer", text: message.text });
 
-  const outcome = await extractOrder(deps.provider, deps.model, menu, message.text, history);
+  const outcome = await extractWithFallback(deps, menu, message.text, history);
   if (!outcome.ok) {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: outcome.error });
     await store.saveMessage(scope, { role: "bot", text: FAILED_REPLY });
@@ -73,4 +76,18 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   await store.saveMessage(scope, { role: "bot", text: reply });
 
   return { ok: true, decision, orderId, reply };
+}
+
+// only a failed call goes to the fallback: timeouts, network errors, a provider that is down.
+// a bad answer is a normal result that comes back as ok: false and is not retried with another model
+async function extractWithFallback(deps: Deps, menu: MenuItem[], text: string, history: DialogMessage[]) {
+  try {
+    return await extractOrder(deps.provider, deps.model, menu, text, history);
+  } catch (error) {
+    if (!deps.fallback) {
+      throw error;
+    }
+    console.error(`${deps.model} failed, trying ${deps.fallback.model}`, error);
+    return extractOrder(deps.fallback.provider, deps.fallback.model, menu, text, history);
+  }
 }

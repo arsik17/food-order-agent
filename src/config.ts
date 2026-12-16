@@ -1,9 +1,12 @@
 import { z } from "zod";
+import { DEFAULT_MODEL, MODELS, type ModelId } from "./llm/models.ts";
 
 // "KEY=" copied from .env.example means the value is not set, not that it is an empty string
 function optional<T extends z.ZodType>(schema: T) {
   return z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
 }
+
+const modelId = z.enum(Object.keys(MODELS) as [ModelId, ...ModelId[]]);
 
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
@@ -12,6 +15,9 @@ const envSchema = z.object({
   GEMINI_API_KEY: optional(z.string().min(1)),
   // only needed when an openai model is used
   OPENAI_API_KEY: optional(z.string().min(1)),
+  MODEL: modelId.default(DEFAULT_MODEL),
+  // used only when the main model's provider fails or times out, so it should be another provider
+  FALLBACK_MODEL: optional(modelId),
   PORT: z.coerce.number().int().positive().default(3000),
   // POST /message takes any chat id without a check, so it exists only when turned on for local testing
   ENABLE_TEST_ROUTE: z

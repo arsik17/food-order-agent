@@ -2,8 +2,8 @@ import pg from "pg";
 import { createPgStore } from "./adapters/db/pg-store.ts";
 import { createPgUpdateLog } from "./adapters/db/update-log.ts";
 import { config } from "./config.ts";
-import { createAnthropicProvider } from "./llm/anthropic.ts";
-import { DEFAULT_MODEL } from "./llm/models.ts";
+import { MODELS } from "./llm/models.ts";
+import { createProvider } from "./llm/providers.ts";
 import type { UpdateLog } from "./messaging/messenger.ts";
 import type { Deps } from "./ordering/handle-message.ts";
 
@@ -12,8 +12,11 @@ export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog } {
   const db = new pg.Pool({ connectionString: config.DATABASE_URL });
   const deps: Deps = {
     store: createPgStore(db),
-    provider: createAnthropicProvider(config.ANTHROPIC_API_KEY),
-    model: DEFAULT_MODEL,
+    provider: createProvider(MODELS[config.MODEL].provider),
+    model: config.MODEL,
+    ...(config.FALLBACK_MODEL && {
+      fallback: { provider: createProvider(MODELS[config.FALLBACK_MODEL].provider), model: config.FALLBACK_MODEL },
+    }),
   };
   return { db, deps, updates: createPgUpdateLog(db, "telegram") };
 }

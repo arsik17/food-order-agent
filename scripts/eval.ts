@@ -1,15 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { config } from "../src/config.ts";
 import { menuSchema } from "../src/domain/menu.ts";
 import { loadFixtures } from "../src/evals/fixture.ts";
 import { type ModelSummary, summarize, toMarkdown } from "../src/evals/report.ts";
 import { type CaseResult, runEval } from "../src/evals/run.ts";
-import { createAnthropicProvider } from "../src/llm/anthropic.ts";
-import { createGoogleProvider } from "../src/llm/google.ts";
-import { DEFAULT_MODEL, MODELS, type ModelId, type ProviderName } from "../src/llm/models.ts";
-import { createOpenAiProvider } from "../src/llm/openai.ts";
-import type { LlmProvider } from "../src/llm/types.ts";
+import { DEFAULT_MODEL, MODELS, type ModelId } from "../src/llm/models.ts";
+import { createProvider } from "../src/llm/providers.ts";
 
 const { values } = parseArgs({
   options: {
@@ -33,22 +29,6 @@ if (values.cache !== "on" && values.cache !== "off") {
 }
 const cache = values.cache === "on";
 
-const providers: Record<ProviderName, () => LlmProvider> = {
-  anthropic: () => createAnthropicProvider(config.ANTHROPIC_API_KEY, { cacheSystem: cache }),
-  google: () => {
-    if (!config.GEMINI_API_KEY) {
-      throw new Error("GEMINI_API_KEY is not set");
-    }
-    return createGoogleProvider(config.GEMINI_API_KEY);
-  },
-  openai: () => {
-    if (!config.OPENAI_API_KEY) {
-      throw new Error("OPENAI_API_KEY is not set");
-    }
-    return createOpenAiProvider(config.OPENAI_API_KEY);
-  },
-};
-
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
 const fixtures = loadFixtures("evals/fixtures", menu);
 console.log(`${fixtures.length} fixtures x ${runs} runs x ${models.length} models, cache ${values.cache}\n`);
@@ -57,7 +37,7 @@ const summaries: ModelSummary[] = [];
 const allResults: Record<string, CaseResult[]> = {};
 
 for (const model of models as ModelId[]) {
-  const provider = providers[MODELS[model].provider]();
+  const provider = createProvider(MODELS[model].provider, { cacheSystem: cache });
   process.stdout.write(`${model} `);
   const results = await runEval({
     provider,

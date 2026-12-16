@@ -196,6 +196,35 @@ describe("handleMessage", () => {
     assert.equal(result.reply, NO_PENDING_ORDER_REPLY);
   });
 
+  test("asks the fallback model when the main provider fails", async () => {
+    const { store, saved } = fakeStore();
+    const down: LlmProvider = {
+      name: "anthropic",
+      complete: async () => {
+        throw new Error("timeout");
+      },
+    };
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+    });
+
+    const result = await handleMessage(
+      {
+        store,
+        provider: down,
+        model: "claude-haiku-5-5",
+        fallback: { provider: fakeProvider(reply), model: "gemini-3.5-flash-lite" },
+      },
+      message,
+    );
+
+    assert.equal(result.ok, true);
+    assert.equal(saved.length, 1);
+  });
+
   test("rejects a restaurant with no menu", async () => {
     const { store } = fakeStore();
 
