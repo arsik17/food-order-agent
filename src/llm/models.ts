@@ -1,6 +1,6 @@
 import type { TokenUsage } from "./types.ts";
 
-export type ProviderName = "anthropic";
+export type ProviderName = "anthropic" | "google";
 
 type ModelInfo = {
   provider: ProviderName;
@@ -32,6 +32,21 @@ export const MODELS = {
     outputUsdPerMillion: 20,
     cacheReadUsdPerMillion: 0.2,
     cacheWriteUsdPerMillion: 5,
+  },
+  // from the gemini pricing page, december 2026. gemini-3.6-flash prices double on january 1, 2027
+  "gemini-3.5-flash-lite": {
+    provider: "google",
+    inputUsdPerMillion: 0.3,
+    outputUsdPerMillion: 2.5,
+    cacheReadUsdPerMillion: 0.03,
+    cacheWriteUsdPerMillion: 0,
+  },
+  "gemini-3.6-flash": {
+    provider: "google",
+    inputUsdPerMillion: 0.75,
+    outputUsdPerMillion: 3.75,
+    cacheReadUsdPerMillion: 0.075,
+    cacheWriteUsdPerMillion: 0,
   },
 } as const satisfies Record<string, ModelInfo>;
 
