@@ -1,30 +1,47 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
+import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
-import type { CompletionResult, LlmProvider } from "../llm/types.ts";
-import { handleMessage } from "./handle-message.ts";
+import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
+import { UnknownRestaurantError, handleMessage } from "./handle-message.ts";
+import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
 
-// the provider answers with fixed text, so no model is called
-function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] = "end"): LlmProvider {
-  return {
+// the provider answers with fixed text, so no model is called. requests are kept to check what the model was sent
+function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] = "end") {
+  const requests: CompletionRequest[] = [];
+  const provider: LlmProvider = {
     name: "anthropic",
-    complete: async () => ({ text, stopReason, inputTokens: 100, outputTokens: 20, latencyMs: 5 }),
+    complete: async (request) => {
+      requests.push(request);
+      return { text, stopReason, inputTokens: 100, outputTokens: 20, latencyMs: 5 };
+    },
   };
+  return Object.assign(provider, { requests });
 }
 
-function fakeStore(options: { failSave?: boolean } = {}) {
+function fakeStore(options: { failSave?: boolean; history?: DialogMessage[]; pendingOrderId?: string } = {}) {
   const saved: NewOrder[] = [];
   const logs: LlmCallLog[] = [];
+  const messages: DialogMessage[] = [];
+  const resolved: string[] = [];
   const store: OrderStore = {
-    loadMenu: async () => menu,
+    loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? menu : []),
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
-    saveMessage: async () => {},
-    loadRecentMessages: async () => [],
-    resolvePendingOrder: async () => null,
+    saveMessage: async (_scope, message) => {
+      messages.push(message);
+    },
+    loadRecentMessages: async () => options.history ?? [],
+    resolvePendingOrder: async (_scope, status) => {
+      if (!options.pendingOrderId) {
+        return null;
+      }
+      resolved.push(status);
+      return options.pendingOrderId;
+    },
     saveOrder: async (order) => {
       if (options.failSave) {
         throw new Error("db is down");
@@ -36,7 +53,7 @@ function fakeStore(options: { failSave?: boolean } = {}) {
       logs.push(log);
     },
   };
-  return { store, saved, logs };
+  return { store, saved, logs, messages, resolved };
 }
 
 const message = { restaurantId: "demo-almaty", chatId: 42, text: "две маргариты" };
@@ -101,5 +118,64 @@ describe("handleMessage", () => {
       /db is down/,
     );
     assert.equal(logs.length, 1);
+  });
+
+  test("sends the history to the model and saves both sides of the dialog", async () => {
+    const history: DialogMessage[] = [
+      { role: "customer", text: "две пиццы с курицей" },
+      { role: "bot", text: "Уточните, пожалуйста, какое блюдо: Барбекю с курицей или Песто с курицей?" },
+    ];
+    const { store, messages } = fakeStore({ history });
+    const provider = fakeProvider(
+      JSON.stringify({
+        status: "order",
+        items: [{ menu_item_id: "pizza_chicken_bbq", quantity: 2, removed_ingredients: [] }],
+        allergies: [],
+        other_allergies: [],
+      }),
+    );
+
+    const result = await handleMessage({ store, provider, model: "claude-haiku-5-5" }, { ...message, text: "барбекю" });
+
+    const sent = provider.requests[0]?.messages[0]?.content ?? "";
+    assert.match(sent, /две пиццы с курицей/);
+    assert.match(sent, /барбекю$/);
+    assert.deepEqual(messages, [
+      { role: "customer", text: "барбекю" },
+      { role: "bot", text: result.reply },
+    ]);
+  });
+
+  test("confirms the pending order", async () => {
+    const { store, resolved } = fakeStore({ pendingOrderId: "order-7" });
+
+    const result = await handleMessage(
+      { store, provider: fakeProvider(JSON.stringify({ status: "confirm" })), model: "claude-haiku-5-5" },
+      { ...message, text: "да" },
+    );
+
+    assert.deepEqual(resolved, ["confirmed"]);
+    assert.equal(result.ok && result.orderId, "order-7");
+    assert.equal(result.reply, "Спасибо, заказ подтвержден.");
+  });
+
+  test("says so when there is nothing to confirm", async () => {
+    const { store } = fakeStore();
+
+    const result = await handleMessage(
+      { store, provider: fakeProvider(JSON.stringify({ status: "confirm" })), model: "claude-haiku-5-5" },
+      { ...message, text: "да" },
+    );
+
+    assert.equal(result.reply, NO_PENDING_ORDER_REPLY);
+  });
+
+  test("rejects a restaurant with no menu", async () => {
+    const { store } = fakeStore();
+
+    await assert.rejects(
+      handleMessage({ store, provider: fakeProvider("{}"), model: "claude-haiku-5-5" }, { ...message, restaurantId: "nope" }),
+      UnknownRestaurantError,
+    );
   });
 });
