@@ -159,6 +159,24 @@ describe("handleMessage", () => {
     assert.equal(result.reply, "Спасибо, заказ подтвержден.");
   });
 
+  test("cancels the pending order when it has to ask again", async () => {
+    const { store, resolved } = fakeStore({ pendingOrderId: "order-7" });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "drink_ayran", quantity: 1, removed_ingredients: [] }],
+      allergies: ["milk"],
+      other_allergies: [],
+    });
+
+    const result = await handleMessage(
+      { store, provider: fakeProvider(reply), model: "claude-haiku-5-5" },
+      { ...message, text: "у меня аллергия на молоко" },
+    );
+
+    assert.equal(result.ok && result.decision.status, "clarify");
+    assert.deepEqual(resolved, ["cancelled"]);
+  });
+
   test("says so when there is nothing to confirm", async () => {
     const { store } = fakeStore();
 

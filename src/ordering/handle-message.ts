@@ -59,6 +59,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
       orderId = await store.resolvePendingOrder(scope, "confirmed", since);
     } else if (decision.status === "cancel") {
       orderId = await store.resolvePendingOrder(scope, "cancelled", since);
+    } else if (decision.status === "clarify") {
+      // the order shown before no longer matches what the customer wants, for example it has their allergen,
+      // so a later "yes" must not be able to confirm it
+      await store.resolvePendingOrder(scope, "cancelled", since);
     }
   } finally {
     // the call is paid even if saving the order failed
