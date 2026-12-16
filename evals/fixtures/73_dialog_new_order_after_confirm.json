@@ -1,0 +1,40 @@
+{
+  "id": "73_dialog_new_order_after_confirm",
+  "tags": [
+    "dialog",
+    "real_chat"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две маргариты и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nМаргарита x2, 5800 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 6500 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    },
+    {
+      "role": "customer",
+      "text": "да, а сколько ждать доставку в Бостандыкский?"
+    },
+    {
+      "role": "bot",
+      "text": "Спасибо, заказ подтвержден.\n\nДоставка в Бостандыкский район занимает примерно 40 минут, доставка бесплатная."
+    }
+  ],
+  "message": "хочу еще плов",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
