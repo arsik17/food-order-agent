@@ -1,0 +1,127 @@
+# food-order-agent
+
+A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook.
+
+Most of the work went into the eval harness: 51 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
+
+## Results
+
+51 fixtures, 3 runs each, prompt v5, measured on 2026-12-16 with list prices of that day.
+
+| Model | Accuracy | Right in all 3 runs | Critical errors | Cost per 100 messages | Latency p50 |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 100% | 51 / 51 | 0 | $0.011 | 1.2 s |
+| Claude Sonnet 5.5 | 100% | 51 / 51 | 0 | $0.119 | 1.2 s |
+| Claude Opus 5.5 | 100% | 51 / 51 | 0 | $0.253 | 1.5 s |
+| Gemini 3.6 Flash | 100% | 51 / 51 | 0 | $0.245 | 2.8 s |
+| Gemini 3.5 Flash-Lite | 97% | 48 / 51 | 0 | $0.066 | 0.8 s |
+| GPT-5.4 mini | 93% | 47 / 51 | 3 | $0.065 | 2.4 s |
+| GPT-5.4 nano | 89% | 42 / 51 | 2 | $0.016 | 2.3 s |
+
+A critical error is one of two things: the bot confirms or cancels an order the customer did not confirm or cancel, or an order goes through although it contains the customer's allergen. Asking one question too many is a mistake but not a critical one: the customer sees the order summary before confirming anything.
+
+What I take from it:
+
+- For this task the cheapest Claude model is enough. Haiku with prompt caching matches Opus on every fixture at about 1/23 of the cost.
+- Accuracy alone would pick the wrong model. GPT-5.4 mini is more accurate than nano, yet it confirmed an order containing milk for a customer who had just said they were allergic to milk, in all three runs.
+- Prompt caching was one line in the Anthropic adapter. On 49 fixtures it cut the cost per 100 messages from $0.044 to $0.012 on Haiku and from $0.814 to $0.125 on Sonnet, with the same latency. Gemini barely cached anything: its minimum cacheable prompt is 4096 tokens, and the same prompt is about 1500 tokens with its tokenizer.
+- Tuning the prompt for weaker models mostly moves noise. The full run on prompt v3 found critical errors on one fixture (a question about delivery read as "yes, confirm"). Here is what the fix did across versions:
+
+  | Critical errors | v3 | v4 | v5 |
+  |---|---|---|---|
+  | Claude Haiku 5.5 | 0 | 0 | 0 |
+  | Gemini 3.5 Flash-Lite | 3 | 0 | 0 |
+  | GPT-5.4 nano | 2 | 0 | 2 |
+  | GPT-5.4 mini | 2 | 3 | 3 |
+
+  With three runs the difference between versions is about the size of the run-to-run spread, so I stopped there instead of fitting the prompt to models I would not ship.
+
+Raw results are in [evals/results](evals/results).
+
+## How a message is handled
+
+```
+Telegram ──► bot ──► handleMessage ──► model ──► decideOrder ──► Postgres ──► outbox ──► CRM
+```
+
+1. **Bot** ([src/bot.ts](src/bot.ts)). Takes an update from the Telegram webhook (or from long polling in local development). Each update id is stored, so a message Telegram resends is handled once.
+2. **Context** ([src/ordering/handle-message.ts](src/ordering/handle-message.ts)). Loads the menu, the customer and their last 10 messages from the past 30 minutes.
+3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of six shapes: order, ambiguous, not in menu, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
+4. **Rules** ([src/domain/order.ts](src/domain/order.ts)). Plain TypeScript with unit tests, no model: allergen checks against the profile and anything said in the conversation, a substitute from the same category with the most shared ingredients, which ingredients can actually be removed.
+5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
+6. **CRM** ([src/crm](src/crm)). Confirming an order and queuing it for the CRM happen in one SQL statement. A worker sends queued orders to the webhook with an idempotency key and an HMAC signature, and retries with backoff (5 s, 10 s, 20 s ... up to an hour, 8 attempts). Several workers can run at once: rows are claimed with `for update skip locked` and a one-minute lease.
+
+Every model call is logged to `llm_calls` with provider, model, prompt version, tokens (including cache reads and writes), latency and cost.
+
+## Decisions
+
+- **The model reads, the code decides.** The model only turns text into a request. Prices, allergies and substitutes are handled by code that can be tested and does not change between runs.
+- **One thin interface per provider.** `LlmProvider` has one method. Anthropic, Google and OpenAI each have their own small adapter that maps roles, structured output, stop reasons and token counts. Adding Gemini and OpenAI did not change the service or the harness.
+- **The history goes to the model as text in one user turn**, not as alternating roles. The bot's replies are plain Russian text while the model answers in JSON, and some providers reject a history that starts with an assistant turn.
+- **No web framework, no Telegram library.** `node:http` and `fetch` are enough for two routes and two Bot API methods.
+
+## Running it
+
+Needs Node 24, Docker and the Supabase CLI.
+
+```bash
+npm install
+supabase start
+supabase db reset
+cp .env.example .env
+```
+
+Put `ANTHROPIC_API_KEY` into `.env`. Gemini and OpenAI keys are only needed for evals on those models.
+
+```bash
+npm test
+npm run typecheck
+```
+
+Try the whole flow with curl (needs `ENABLE_TEST_ROUTE=true`):
+
+```bash
+npm start
+curl -X POST localhost:3000/message -H 'content-type: application/json' \
+  -d '{"restaurant_id":"demo-almaty","chat_id":1,"text":"две маргариты и колу"}'
+```
+
+Run the Telegram bot locally: create a bot with @BotFather, put `TELEGRAM_BOT_TOKEN` into `.env`, then
+
+```bash
+npm run telegram:poll
+```
+
+Send confirmed orders to a local mock CRM that fails half of the requests on purpose (set `CRM_WEBHOOK_SECRET` to the output of `openssl rand -hex 32` first):
+
+```bash
+FAIL_RATE=0.5 npm run crm:mock
+npm run crm:worker
+```
+
+## Evals
+
+```bash
+npm run eval                                   # Haiku, 1 run, about 1 cent
+npm run eval -- --models claude-haiku-5-5,gpt-5.4-mini --runs 3
+npm run eval -- --cache off                    # without prompt caching
+npm run eval:report -- evals/results/<file>    # rescore a saved run without calling models
+```
+
+Each fixture in [evals/fixtures](evals/fixtures) is a message, an optional conversation history, the customer's allergy profile and the expected decision. Expected decisions were produced by running the domain rules on what an ideal model should return, then checked by hand.
+
+The scorer ([src/evals/score.ts](src/evals/score.ts)) compares the decision with the expected one and names the first thing that differs: status, dishes, quantities, modifiers, candidates, allergens, missing items. Order of lines does not matter. Free text from the customer, like the name of a dish that is not on the menu, is compared by count only, because "шаурму большую" and "шаурма большая" are the same answer.
+
+The first call with a new schema is slow while the API compiles it, so every run starts with a warm-up call that is not counted.
+
+## Limitations
+
+- The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
+- The bot cannot answer questions about the menu, delivery time or payment. It says it only takes orders. These need tools, not a longer prompt.
+- An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
+- The model sees 10 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window.
+- The 51 fixtures were written by me. One mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
+- Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
+- Messages, including allergies, are kept forever. A real deployment needs a retention job.
+- Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
+- Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
