@@ -18,6 +18,7 @@
     "allergies": []
   },
   "expected": {
-    "status": "confirm"
+    "status": "confirm",
+    "has_question": false
   }
 }

@@ -1,0 +1,35 @@
+{
+  "id": "72_dialog_yes_and_question_real_chat",
+  "tags": [
+    "dialog",
+    "confirm",
+    "question",
+    "real_chat"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "сколько стоит пицца барбекю?"
+    },
+    {
+      "role": "bot",
+      "text": "Пицца «Барбекю с курицей» стоит 3600 тенге. В составе: тесто, соус барбекю, моцарелла, курица и красный лук."
+    },
+    {
+      "role": "customer",
+      "text": "можно ее и две колы"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nБарбекю с курицей x1, 3600 тг\nCoca-Cola 0.5 x2, 1400 тг\nИтого: 5000 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "да\nдо скольки доставите в район меги?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "confirm",
+    "has_question": true
+  }
+}
