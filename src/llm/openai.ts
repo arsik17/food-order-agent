@@ -1,6 +1,13 @@
 import OpenAI from "openai";
 import { z } from "zod";
-import type { CompletionRequest, CompletionResult, LlmProvider, StopReason } from "./types.ts";
+import {
+  type CompletionRequest,
+  type CompletionResult,
+  type LlmProvider,
+  MAX_RETRIES,
+  REQUEST_TIMEOUT_MS,
+  type StopReason,
+} from "./types.ts";
 
 const DEFAULT_MAX_TOKENS = 16_000;
 
@@ -39,7 +46,7 @@ function toStopReason(response: OpenAI.Responses.Response): StopReason {
 }
 
 export function createOpenAiProvider(apiKey: string): LlmProvider {
-  const client = new OpenAI({ apiKey });
+  const client = new OpenAI({ apiKey, timeout: REQUEST_TIMEOUT_MS, maxRetries: MAX_RETRIES });
 
   return {
     name: "openai",

@@ -1,6 +1,13 @@
 import { FinishReason, type GenerateContentResponse, GoogleGenAI } from "@google/genai";
 import { z } from "zod";
-import type { CompletionRequest, CompletionResult, LlmProvider, StopReason } from "./types.ts";
+import {
+  type CompletionRequest,
+  type CompletionResult,
+  type LlmProvider,
+  MAX_RETRIES,
+  REQUEST_TIMEOUT_MS,
+  type StopReason,
+} from "./types.ts";
 
 const DEFAULT_MAX_TOKENS = 16_000;
 
@@ -26,7 +33,11 @@ function toStopReason(response: GenerateContentResponse): StopReason {
 
 // gemini caches repeated prompt prefixes by itself, so there is no cache flag and no cache write cost
 export function createGoogleProvider(apiKey: string): LlmProvider {
-  const client = new GoogleGenAI({ apiKey });
+  const client = new GoogleGenAI({
+    apiKey,
+    // attempts counts the first try too
+    httpOptions: { timeout: REQUEST_TIMEOUT_MS, retryOptions: { attempts: MAX_RETRIES + 1 } },
+  });
 
   return {
     name: "google",

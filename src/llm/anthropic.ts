@@ -1,7 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { transformJSONSchema } from "@anthropic-ai/sdk/lib/transform-json-schema";
 import { z } from "zod";
-import type { CompletionRequest, CompletionResult, LlmProvider, StopReason } from "./types.ts";
+import {
+  type CompletionRequest,
+  type CompletionResult,
+  type LlmProvider,
+  MAX_RETRIES,
+  REQUEST_TIMEOUT_MS,
+  type StopReason,
+} from "./types.ts";
 
 const DEFAULT_MAX_TOKENS = 16_000;
 
@@ -26,7 +33,7 @@ function toOutputFormat(schema: z.ZodType): Anthropic.JSONOutputFormat {
 
 // the system prompt (rules and menu) is the same for every message of a restaurant, so by default it is cached
 export function createAnthropicProvider(apiKey: string, options: { cacheSystem?: boolean } = {}): LlmProvider {
-  const client = new Anthropic({ apiKey });
+  const client = new Anthropic({ apiKey, timeout: REQUEST_TIMEOUT_MS, maxRetries: MAX_RETRIES });
   const cacheSystem = options.cacheSystem ?? true;
 
   return {
