@@ -29,7 +29,7 @@ const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramClient(config.TELEGRA
 
 const server = createServer(async (req, res) => {
   try {
-    if (req.method === "POST" && req.url === "/message") {
+    if (req.method === "POST" && req.url === "/message" && config.ENABLE_TEST_ROUTE) {
       await handleTestMessage(req, res);
     } else if (req.method === "POST" && req.url === "/telegram") {
       await handleTelegramWebhook(req, res);
