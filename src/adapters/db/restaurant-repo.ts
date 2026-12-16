@@ -6,7 +6,7 @@ import { loadMenu } from "./menu-repo.ts";
 
 export async function loadRestaurantInfo(db: pg.Pool, restaurantId: string): Promise<RestaurantInfo> {
   const { rows } = await db.query<RestaurantInfo>(
-    `select r.id, r.name, r.timezone,
+    `select r.id, r.name, r.phone, r.timezone,
             to_char(r.opens_at, 'HH24:MI') as opens_at, to_char(r.closes_at, 'HH24:MI') as closes_at,
             r.min_order, r.payment_methods,
             coalesce(json_agg(json_build_object('district', z.district, 'minutes', z.minutes, 'fee', z.fee)

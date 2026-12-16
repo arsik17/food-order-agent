@@ -53,7 +53,7 @@ export function createTools(data: AgentData, scope: DialogScope, now: () => Date
     {
       name: "get_restaurant_info",
       description:
-        "Opening hours, the local time right now, minimum order, payment methods, and the districts " +
+        "The restaurant's phone, opening hours, the local time right now, minimum order, payment methods, and the districts " +
         "the restaurant delivers to with delivery time in minutes and fee in tenge.",
       inputSchema: noInput,
       async run(input) {
