@@ -15,6 +15,8 @@ export type ModelSummary = {
   latencyP95Ms: number;
   avgInputTokens: number;
   avgOutputTokens: number;
+  // share of input tokens read from the prompt cache
+  cacheReadShare: number;
   failures: Record<string, number>;
 };
 
@@ -37,6 +39,7 @@ export function summarize(results: CaseResult[], runs: number): ModelSummary {
 
   const latencies = results.map((result) => result.call.latencyMs).toSorted((a, b) => a - b);
   const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+  const allInput = sum(results.map(({ call }) => call.inputTokens + call.cacheReadTokens + call.cacheWriteTokens));
 
   return {
     model: first.call.model,
@@ -50,16 +53,17 @@ export function summarize(results: CaseResult[], runs: number): ModelSummary {
     costPer100Usd: (sum(results.map((result) => result.call.costUsd)) / results.length) * 100,
     latencyP50Ms: percentile(latencies, 0.5),
     latencyP95Ms: percentile(latencies, 0.95),
-    avgInputTokens: Math.round(sum(results.map((result) => result.call.inputTokens)) / results.length),
+    avgInputTokens: Math.round(allInput / results.length),
     avgOutputTokens: Math.round(sum(results.map((result) => result.call.outputTokens)) / results.length),
+    cacheReadShare: allInput === 0 ? 0 : sum(results.map((result) => result.call.cacheReadTokens)) / allInput,
     failures,
   };
 }
 
 export function toMarkdown(summaries: ModelSummary[]): string {
   const header = [
-    "| Model | Prompt | Accuracy | Stable | Cost per 100 messages | Latency p50 | Latency p95 | Tokens in / out | Failures |",
-    "|---|---|---|---|---|---|---|---|---|",
+    "| Model | Prompt | Accuracy | Stable | Cost per 100 messages | Latency p50 | Latency p95 | Tokens in / out | From cache | Failures |",
+    "|---|---|---|---|---|---|---|---|---|---|",
   ];
   const rows = summaries.map((summary) => {
     const failures = Object.entries(summary.failures)
@@ -74,6 +78,7 @@ export function toMarkdown(summaries: ModelSummary[]): string {
       `${(summary.latencyP50Ms / 1000).toFixed(1)} s`,
       `${(summary.latencyP95Ms / 1000).toFixed(1)} s`,
       `${summary.avgInputTokens} / ${summary.avgOutputTokens}`,
+      `${(summary.cacheReadShare * 100).toFixed(0)}%`,
       failures || "none",
     ].join(" | ");
   });

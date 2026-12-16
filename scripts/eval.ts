@@ -14,6 +14,7 @@ const { values } = parseArgs({
     models: { type: "string", default: DEFAULT_MODEL },
     runs: { type: "string", default: "1" },
     concurrency: { type: "string", default: "4" },
+    cache: { type: "string", default: "on" },
   },
 });
 
@@ -25,14 +26,18 @@ for (const model of models) {
 }
 const runs = Number(values.runs);
 const concurrency = Number(values.concurrency);
+if (values.cache !== "on" && values.cache !== "off") {
+  throw new Error("--cache must be on or off");
+}
+const cache = values.cache === "on";
 
 const providers: Record<ProviderName, () => LlmProvider> = {
-  anthropic: () => createAnthropicProvider(config.ANTHROPIC_API_KEY),
+  anthropic: () => createAnthropicProvider(config.ANTHROPIC_API_KEY, { cacheSystem: cache }),
 };
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
 const fixtures = loadFixtures("evals/fixtures", menu);
-console.log(`${fixtures.length} fixtures x ${runs} runs x ${models.length} models\n`);
+console.log(`${fixtures.length} fixtures x ${runs} runs x ${models.length} models, cache ${values.cache}\n`);
 
 const summaries: ModelSummary[] = [];
 const allResults: Record<string, CaseResult[]> = {};
@@ -67,5 +72,5 @@ console.log(`\n${table}\n`);
 
 mkdirSync("evals/results", { recursive: true });
 const file = `evals/results/${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
-writeFileSync(file, `${JSON.stringify({ fixtures: fixtures.length, runs, summaries, results: allResults }, null, 2)}\n`);
+writeFileSync(file, `${JSON.stringify({ fixtures: fixtures.length, runs, cache, summaries, results: allResults }, null, 2)}\n`);
 console.log(`saved ${file}`);
