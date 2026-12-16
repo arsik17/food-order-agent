@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { costUsd, type ModelId } from "../llm/models.ts";
+import { toLlmCall } from "../llm/call.ts";
+import type { ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
 import { buildSystemPrompt, buildUserContent, PROMPT_VERSION } from "./prompt.ts";
 import { buildExtractionSchema, type Extraction } from "./schema.ts";
@@ -28,18 +29,7 @@ export async function extractOrder(
     outputSchema: schema,
   });
 
-  const call: LlmCall = {
-    provider: provider.name,
-    model,
-    promptVersion: PROMPT_VERSION,
-    inputTokens: result.inputTokens,
-    outputTokens: result.outputTokens,
-    cacheReadTokens: result.cacheReadTokens,
-    cacheWriteTokens: result.cacheWriteTokens,
-    latencyMs: result.latencyMs,
-    costUsd: costUsd(model, result),
-    response: result.text,
-  };
+  const call = toLlmCall(provider, model, PROMPT_VERSION, result);
 
   if (result.stopReason !== "end") {
     return { ok: false, error: `model stopped with ${result.stopReason}`, call };
