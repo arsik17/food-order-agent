@@ -1,8 +1,8 @@
 # food-order-agent
 
-A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook.
+A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook. Questions that are not orders, like opening hours, delivery time or "where is my order", go to an agent with read-only tools.
 
-Most of the work went into the eval harness: 65 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
+Most of the work went into the eval harness: 71 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
 
 ## Results
 
@@ -18,7 +18,7 @@ Most of the work went into the eval harness: 65 test conversations that every mo
 | GPT-5.4 mini          | 93%      | 47 / 51             | 3               | $0.065                | 2.4 s       |
 | GPT-5.4 nano          | 89%      | 42 / 51             | 2               | $0.016                | 2.3 s       |
 
-Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before.
+Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before. After questions got their own status for the agent (prompt v6) and 6 routing fixtures were added, Haiku got 71 / 71.
 
 A critical error is one of two things: the bot confirms or cancels an order the customer did not confirm or cancel, or an order goes through although it contains the customer's allergen. Asking one question too many is a mistake but not a critical one: the customer sees the order summary before confirming anything.
 
@@ -44,20 +44,24 @@ Raw results are in [evals/results](evals/results).
 
 ```
 Telegram ──► bot ──► handleMessage ──► model ──► decideOrder ──► Postgres ──► outbox ──► CRM
+                                          │
+                                          └─ question ──► agent ──► read-only tools
 ```
 
 1. **Bot** ([src/bot.ts](src/bot.ts)). Takes an update from the Telegram webhook (or from long polling in local development). Each update id is stored, so a message Telegram resends is handled once.
 2. **Context** ([src/ordering/handle-message.ts](src/ordering/handle-message.ts)). Loads the menu, the customer and their last 10 messages from the past 30 minutes.
-3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of six shapes: order, ambiguous, not in menu, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
+3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of seven shapes: order, ambiguous, not in menu, question, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
 4. **Rules** ([src/domain/order.ts](src/domain/order.ts)). Plain TypeScript with unit tests, no model: allergen checks against the profile and anything said in the conversation, a substitute from the same category with the most shared ingredients, which ingredients can actually be removed.
 5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
-6. **CRM** ([src/crm](src/crm)). Confirming an order and queuing it for the CRM happen in one SQL statement. A worker sends queued orders to the webhook with an idempotency key and an HMAC signature, and retries with backoff (5 s, 10 s, 20 s ... up to an hour, 8 attempts). Several workers can run at once: rows are claimed with `for update skip locked` and a one-minute lease.
+6. **Questions** ([src/agent](src/agent)). A question goes to an agent loop: the model can call `get_menu`, `get_restaurant_info` (hours, the local time now, payment, delivery zones) and `get_order_status`, gets the results and answers. Up to 5 model calls per question. A pending order is left alone, so "how long is delivery to my district?" in the middle of an order does not confirm or cancel it.
+7. **CRM** ([src/crm](src/crm)). Confirming an order and queuing it for the CRM happen in one SQL statement. A worker sends queued orders to the webhook with an idempotency key and an HMAC signature, and retries with backoff (5 s, 10 s, 20 s ... up to an hour, 8 attempts). Several workers can run at once: rows are claimed with `for update skip locked` and a one-minute lease.
 
 Every model call is logged to `llm_calls` with provider, model, prompt version, tokens (including cache reads and writes), latency and cost.
 
 ## Decisions
 
 - **The model reads, the code decides.** The model only turns text into a request. Prices, allergies and substitutes are handled by code that can be tested and does not change between runs.
+- **The agent only reads.** It answers questions with three read-only tools. Taking, changing and confirming orders stays in the order flow, where a confirmation needs the customer's "yes" and every order goes through the allergen checks. A tool's input comes from the model, so each tool checks it with its own schema, and a failed tool goes back to the model as an error instead of breaking the reply.
 - **One thin interface per provider.** `LlmProvider` has one method. Anthropic, Google and OpenAI each have their own small adapter that maps roles, structured output, stop reasons and token counts. Adding Gemini and OpenAI did not change the service or the harness.
 - **The history goes to the model as text in one user turn**, not as alternating roles. The bot's replies are plain Russian text while the model answers in JSON, and some providers reject a history that starts with an assistant turn.
 - **A fallback model from another provider.** Every model call times out after 40 s with one retry. If the provider still fails, the same message goes to `FALLBACK_MODEL`. A bad answer is not a failure: it is logged as one and the customer is asked to repeat, it is not sent to another model.
@@ -122,10 +126,10 @@ The first call with a new schema is slow while the API compiles it, so every run
 ## Limitations
 
 - The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
-- The bot cannot answer questions about the menu, delivery time or payment. It says it only takes orders. These need tools, not a longer prompt.
+- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and in manual testing it once added a detail that is not in the data ("payment is chosen when ordering"). Tool calls work only with the Anthropic adapter for now.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
 - The model sees 10 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window.
-- The 51 fixtures were written by me. One mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
+- The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
