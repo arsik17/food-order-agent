@@ -1,5 +1,5 @@
 {
-  "name": "order-agent",
+  "name": "food-order-agent",
   "version": "1.0.0",
   "scripts": {
     "typecheck": "tsc",
