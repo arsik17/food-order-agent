@@ -3,12 +3,14 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
+import { restaurantInfoSchema } from "../domain/restaurant.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("evals/restaurant.json", "utf8")));
 
 // the provider answers with fixed text, so no model is called. requests are kept to check what the model was sent
 function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] = "end") {
@@ -39,6 +41,8 @@ function fakeStore(options: { failSave?: boolean; history?: DialogMessage[]; pen
   const resolved: string[] = [];
   const store: OrderStore = {
     loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? menu : []),
+    loadRestaurantInfo: async () => restaurant,
+    latestOrder: async () => null,
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
     saveMessage: async (_scope, message) => {
       messages.push(message);
@@ -241,6 +245,44 @@ describe("handleMessage", () => {
     assert.equal(result.ok, false);
     assert.equal(provider.requests.length, 0);
     assert.equal(logs.length, 0);
+  });
+
+  test("hands a question to the agent and leaves the pending order alone", async () => {
+    const { store, saved, logs, resolved, messages } = fakeStore({ pendingOrderId: "order-7" });
+    const answers: Partial<CompletionResult>[] = [
+      { text: JSON.stringify({ status: "question" }) },
+      { stopReason: "tool_use", toolCalls: [{ id: "c1", name: "get_restaurant_info", input: {} }] },
+      { text: "В Медеуский район около 45 минут." },
+    ];
+    let callCount = 0;
+    const provider: LlmProvider = {
+      name: "anthropic",
+      complete: async () => ({
+        text: "",
+        stopReason: "end",
+        toolCalls: [],
+        inputTokens: 100,
+        outputTokens: 10,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: 5,
+        ...answers[callCount++],
+      }),
+    };
+
+    const result = await handleMessage(
+      { store, provider, model: "claude-haiku-5-5" },
+      { ...message, text: "сколько ждать доставку в Медеуский?" },
+    );
+
+    assert.equal(result.reply, "В Медеуский район около 45 минут.");
+    assert.equal(saved.length, 0);
+    assert.deepEqual(resolved, []);
+    assert.deepEqual(
+      logs.map((log) => log.purpose),
+      ["extract_order", "answer_question", "answer_question"],
+    );
+    assert.equal(messages.at(-1)?.text, "В Медеуский район около 45 минут.");
   });
 
   test("rejects a restaurant with no menu", async () => {

@@ -5,6 +5,7 @@ import { logLlmCall } from "./llm-call-repo.ts";
 import { loadMenu } from "./menu-repo.ts";
 import { loadRecentMessages, saveMessage } from "./message-repo.ts";
 import { resolvePendingOrder, saveOrder } from "./order-repo.ts";
+import { latestOrder, loadRestaurantInfo } from "./restaurant-repo.ts";
 
 export function createPgStore(db: pg.Pool): OrderStore {
   return {
@@ -15,5 +16,7 @@ export function createPgStore(db: pg.Pool): OrderStore {
     saveOrder: (order) => saveOrder(db, order),
     resolvePendingOrder: (scope, status, since) => resolvePendingOrder(db, scope, status, since),
     logLlmCall: (log) => logLlmCall(db, log),
+    loadRestaurantInfo: (restaurantId) => loadRestaurantInfo(db, restaurantId),
+    latestOrder: (scope) => latestOrder(db, scope),
   };
 }

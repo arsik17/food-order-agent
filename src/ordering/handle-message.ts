@@ -1,3 +1,6 @@
+import { buildAgentSystem } from "../agent/prompt.ts";
+import { runAgent } from "../agent/run-agent.ts";
+import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder } from "../domain/order.ts";
@@ -8,6 +11,8 @@ import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY } fro
 import type { DialogScope, OrderStore } from "./store.ts";
 
 const HISTORY_LIMIT = 10;
+// a question needs one or two tools, so five model calls leave room without letting a stuck agent run on
+const AGENT_MAX_STEPS = 5;
 // a real order fits in a few hundred characters. a longer text costs money and gives a prompt injection more room
 export const MAX_MESSAGE_LENGTH = 1000;
 // a customer who comes back later starts a new dialog, and an old pending order can no longer be confirmed
@@ -59,6 +64,14 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   const decision = decideOrder(outcome.extraction, menu, customer.allergies);
 
+  // a question changes nothing in the order: the pending one keeps waiting for its "yes"
+  if (decision.status === "question") {
+    await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+    const reply = await answerQuestion(deps, scope, history, message.text);
+    await store.saveMessage(scope, { role: "bot", text: reply });
+    return { ok: true, decision, orderId: null, reply };
+  }
+
   let orderId: string | null = null;
   try {
     if (decision.status === "order") {
@@ -96,4 +109,21 @@ async function extractWithFallback(deps: Deps, menu: MenuItem[], text: string, h
     console.error(`${deps.model} failed, trying ${deps.fallback.model}`, error);
     return extractOrder(deps.fallback.provider, deps.fallback.model, menu, text, history);
   }
+}
+
+async function answerQuestion(deps: Deps, scope: DialogScope, history: DialogMessage[], text: string): Promise<string> {
+  const info = await deps.store.loadRestaurantInfo(scope.restaurantId);
+  const run = await runAgent({
+    provider: deps.provider,
+    model: deps.model,
+    system: buildAgentSystem(info.name),
+    history,
+    question: text,
+    tools: createTools(deps.store, scope),
+    maxSteps: AGENT_MAX_STEPS,
+  });
+  for (const call of run.calls) {
+    await deps.store.logLlmCall({ call, purpose: "answer_question", orderId: null, error: null });
+  }
+  return run.reply;
 }

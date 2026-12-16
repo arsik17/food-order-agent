@@ -1,3 +1,4 @@
+import type { AgentData } from "../agent/tools.ts";
 import type { Customer } from "../domain/customer.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
@@ -24,14 +25,15 @@ export type NewOrder = {
 
 export type LlmCallLog = {
   call: LlmCall;
-  purpose: "extract_order";
+  purpose: "extract_order" | "answer_question";
   // null when the call did not end in a saved order
   orderId: string | null;
   error: string | null;
 };
 
 // what the ordering service needs from storage. postgres is one way to provide it
-export interface OrderStore {
+// the agent's read-only methods come from AgentData, so its tools read the same store as the order flow
+export interface OrderStore extends AgentData {
   loadMenu(restaurantId: string): Promise<MenuItem[]>;
   findOrCreateCustomer(telegramChatId: number): Promise<Customer>;
   saveMessage(scope: DialogScope, message: DialogMessage): Promise<void>;
