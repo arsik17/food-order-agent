@@ -1,0 +1,27 @@
+{
+  "id": "45_voice_split_name",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "фила дельфия две штуки и одну каппу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "roll_philadelphia",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "roll_kappa",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

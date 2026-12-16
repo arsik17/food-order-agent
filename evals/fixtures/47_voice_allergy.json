@@ -1,0 +1,22 @@
+{
+  "id": "47_voice_allergy",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "у меня аллергия на орехи пицу песто",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "pizza_pesto_chicken",
+    "allergens": [
+      "nuts"
+    ],
+    "candidates": [
+      "pizza_chicken_bbq"
+    ]
+  }
+}

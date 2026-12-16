@@ -1,0 +1,23 @@
+{
+  "id": "48_voice_dialog_confirm",
+  "tags": [
+    "voice"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "плов и айран"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x1, 2400 тг\nАйран 0.5 x1, 600 тг\nИтого: 3000 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "да да все верно",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "confirm"
+  }
+}

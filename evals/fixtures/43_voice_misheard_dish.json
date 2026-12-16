@@ -1,0 +1,24 @@
+{
+  "id": "43_voice_misheard_dish",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "чикин бургер без помидора",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "burger_chicken",
+        "quantity": 1,
+        "removed_ingredients": [
+          "томат"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

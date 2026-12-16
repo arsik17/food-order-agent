@@ -1,0 +1,27 @@
+{
+  "id": "38_voice_split_words",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "мне пепер они две и кока колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

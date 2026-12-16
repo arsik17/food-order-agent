@@ -1,0 +1,24 @@
+{
+  "id": "39_voice_merged_words",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "трипиццы маргарита безбазилика",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 3,
+        "removed_ingredients": [
+          "базилик"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

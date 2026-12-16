@@ -1,0 +1,18 @@
+{
+  "id": "46_voice_not_in_menu",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "две шаверма и кола",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "шаверма"
+    ]
+  }
+}

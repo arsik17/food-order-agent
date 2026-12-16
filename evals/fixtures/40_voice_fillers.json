@@ -1,0 +1,27 @@
+{
+  "id": "40_voice_fillers",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "э-э ну короче мне это самое плоф один и ну айрон",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

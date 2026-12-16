@@ -1,0 +1,27 @@
+{
+  "id": "42_voice_spoken_correction",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "калифорнию два нет три и воды без газа",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "roll_california",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_water",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

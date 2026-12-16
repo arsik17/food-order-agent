@@ -1,0 +1,24 @@
+{
+  "id": "44_voice_synonym_ingredient",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "кесарь салат с курицей без сухариков",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "salad_caesar",
+        "quantity": 1,
+        "removed_ingredients": [
+          "гренки"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

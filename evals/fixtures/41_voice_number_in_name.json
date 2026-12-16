@@ -1,0 +1,27 @@
+{
+  "id": "41_voice_number_in_name",
+  "tags": [
+    "voice"
+  ],
+  "history": [],
+  "message": "две четыре сыра и одну колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_four_cheese",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
