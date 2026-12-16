@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
-import { handleMessage, UnknownRestaurantError } from "./handle-message.ts";
+import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
@@ -223,6 +223,20 @@ describe("handleMessage", () => {
 
     assert.equal(result.ok, true);
     assert.equal(saved.length, 1);
+  });
+
+  test("answers a too long message without calling the model", async () => {
+    const { store, logs } = fakeStore();
+    const provider = fakeProvider("{}");
+
+    const result = await handleMessage(
+      { store, provider, model: "claude-haiku-5-5" },
+      { ...message, text: "плов ".repeat(MAX_MESSAGE_LENGTH) },
+    );
+
+    assert.equal(result.ok, false);
+    assert.equal(provider.requests.length, 0);
+    assert.equal(logs.length, 0);
   });
 
   test("rejects a restaurant with no menu", async () => {

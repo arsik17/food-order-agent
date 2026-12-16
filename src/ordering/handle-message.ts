@@ -4,10 +4,12 @@ import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
-import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY } from "./reply.ts";
+import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY } from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
 const HISTORY_LIMIT = 10;
+// a real order fits in a few hundred characters. a longer text costs money and gives a prompt injection more room
+export const MAX_MESSAGE_LENGTH = 1000;
 // a customer who comes back later starts a new dialog, and an old pending order can no longer be confirmed
 const DIALOG_WINDOW_MS = 30 * 60 * 1000;
 
@@ -31,6 +33,10 @@ export type MessageResult =
 
 export async function handleMessage(deps: Deps, message: IncomingMessage): Promise<MessageResult> {
   const { store } = deps;
+
+  if (message.text.length > MAX_MESSAGE_LENGTH) {
+    return { ok: false, error: "message is too long", reply: TOO_LONG_REPLY };
+  }
 
   const menu = await store.loadMenu(message.restaurantId);
   if (menu.length === 0) {

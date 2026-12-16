@@ -12,7 +12,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 const messageBodySchema = z.object({
   restaurant_id: z.string().min(1),
   chat_id: z.number().int(),
-  text: z.string().trim().min(1).max(2000),
+  text: z.string().trim().min(1),
 });
 
 class HttpError extends Error {
