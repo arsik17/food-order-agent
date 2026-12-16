@@ -2,7 +2,7 @@
 
 A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook.
 
-Most of the work went into the eval harness: 51 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
+Most of the work went into the eval harness: 65 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
 
 ## Results
 
@@ -17,6 +17,8 @@ Most of the work went into the eval harness: 51 test conversations that every mo
 | Gemini 3.5 Flash-Lite | 97% | 48 / 51 | 0 | $0.066 | 0.8 s |
 | GPT-5.4 mini | 93% | 47 / 51 | 3 | $0.065 | 2.4 s |
 | GPT-5.4 nano | 89% | 42 / 51 | 2 | $0.016 | 2.3 s |
+
+Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before.
 
 A critical error is one of two things: the bot confirms or cancels an order the customer did not confirm or cancel, or an order goes through although it contains the customer's allergen. Asking one question too many is a mistake but not a critical one: the customer sees the order summary before confirming anything.
 
