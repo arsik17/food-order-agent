@@ -7,6 +7,7 @@ import { summarize, toMarkdown, type ModelSummary } from "../src/evals/report.ts
 import { runEval, type CaseResult } from "../src/evals/run.ts";
 import { createAnthropicProvider } from "../src/llm/anthropic.ts";
 import { createGoogleProvider } from "../src/llm/google.ts";
+import { createOpenAiProvider } from "../src/llm/openai.ts";
 import { DEFAULT_MODEL, MODELS, type ModelId, type ProviderName } from "../src/llm/models.ts";
 import type { LlmProvider } from "../src/llm/types.ts";
 
@@ -39,6 +40,12 @@ const providers: Record<ProviderName, () => LlmProvider> = {
       throw new Error("GEMINI_API_KEY is not set");
     }
     return createGoogleProvider(config.GEMINI_API_KEY);
+  },
+  openai: () => {
+    if (!config.OPENAI_API_KEY) {
+      throw new Error("OPENAI_API_KEY is not set");
+    }
+    return createOpenAiProvider(config.OPENAI_API_KEY);
   },
 };
 
