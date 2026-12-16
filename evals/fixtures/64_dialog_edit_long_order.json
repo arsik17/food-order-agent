@@ -1,0 +1,38 @@
+{
+  "id": "64_dialog_edit_long_order",
+  "tags": [
+    "hard",
+    "dialog",
+    "correction"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две маргариты, фри и три колы"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nМаргарита x2, 5800 тг\nКартофель фри x1, 1100 тг\nCoca-Cola 0.5 x3, 2100 тг\nИтого: 9000 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "колу одну оставь, а фри убери",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

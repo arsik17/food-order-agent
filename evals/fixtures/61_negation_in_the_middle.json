@@ -1,0 +1,28 @@
+{
+  "id": "61_negation_in_the_middle",
+  "tags": [
+    "hard",
+    "correction"
+  ],
+  "history": [],
+  "message": "пиццу маргариту, но не колу, а воду",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_water",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

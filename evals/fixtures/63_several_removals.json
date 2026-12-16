@@ -1,0 +1,33 @@
+{
+  "id": "63_several_removals",
+  "tags": [
+    "hard",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "чикен бургер без салата и без томата, и цезарь без пармезана",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "burger_chicken",
+        "quantity": 1,
+        "removed_ingredients": [
+          "салат",
+          "томат"
+        ]
+      },
+      {
+        "menu_item_id": "salad_caesar",
+        "quantity": 1,
+        "removed_ingredients": [
+          "пармезан"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

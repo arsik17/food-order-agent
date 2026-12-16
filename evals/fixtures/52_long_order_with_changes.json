@@ -1,0 +1,54 @@
+{
+  "id": "52_long_order_with_changes",
+  "tags": [
+    "hard",
+    "quantity",
+    "modifiers",
+    "correction"
+  ],
+  "history": [],
+  "message": "значит так: две пепперони без халапеньо, одну четыре сыра, три колы, хотя колы давайте две, фри две порции, плов один без нута и воду",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 2,
+        "removed_ingredients": [
+          "халапеньо"
+        ]
+      },
+      {
+        "menu_item_id": "pizza_four_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "fries",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": [
+          "нут"
+        ]
+      },
+      {
+        "menu_item_id": "drink_water",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "59_like_last_time",
+  "tags": [
+    "hard"
+  ],
+  "history": [],
+  "message": "как в прошлый раз",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "not_order"
+  }
+}

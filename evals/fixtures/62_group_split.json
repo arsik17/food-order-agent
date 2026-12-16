@@ -1,0 +1,33 @@
+{
+  "id": "62_group_split",
+  "tags": [
+    "hard",
+    "quantity"
+  ],
+  "history": [],
+  "message": "нас пятеро: каждому по плову, двоим айран, остальным колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 5,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 3,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

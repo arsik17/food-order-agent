@@ -1,0 +1,28 @@
+{
+  "id": "58_emoji",
+  "tags": [
+    "hard",
+    "emoji"
+  ],
+  "history": [],
+  "message": "две 🍕 пепперони и 🥤 айран",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "54_translit",
+  "tags": [
+    "hard",
+    "translit"
+  ],
+  "history": [],
+  "message": "margarita i kola",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

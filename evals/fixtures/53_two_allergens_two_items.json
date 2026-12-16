@@ -1,0 +1,30 @@
+{
+  "id": "53_two_allergens_two_items",
+  "tags": [
+    "hard",
+    "allergy"
+  ],
+  "history": [],
+  "message": "калифорнию, классический бургер и айран. аллергия на кунжут и на яйца",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "roll_california",
+    "allergens": [
+      "sesame"
+    ],
+    "candidates": [
+      "roll_philadelphia"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ]
+  }
+}

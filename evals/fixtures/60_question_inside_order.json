@@ -1,0 +1,25 @@
+{
+  "id": "60_question_inside_order",
+  "tags": [
+    "hard",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "а пепперони острая? если да, то без халапеньо, одну",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_pepperoni",
+        "quantity": 1,
+        "removed_ingredients": [
+          "халапеньо"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

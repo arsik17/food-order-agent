@@ -1,0 +1,29 @@
+{
+  "id": "56_kazakh_numbers",
+  "tags": [
+    "hard",
+    "kazakh",
+    "quantity"
+  ],
+  "history": [],
+  "message": "үш классический бургер және екі кола",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "burger_classic",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "55_translit_modifier",
+  "tags": [
+    "hard",
+    "translit",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "plov bez luka",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_removable",
+        "menu_item_id": "plov",
+        "ingredient": "лук"
+      }
+    ]
+  }
+}

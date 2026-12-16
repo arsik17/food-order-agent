@@ -1,0 +1,28 @@
+{
+  "id": "57_digits_and_words",
+  "tags": [
+    "hard",
+    "quantity"
+  ],
+  "history": [],
+  "message": "2 маргариты и еще три колы",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 3,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
