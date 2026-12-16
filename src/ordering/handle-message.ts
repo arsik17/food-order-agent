@@ -65,8 +65,9 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   const decision = decideOrder(outcome.extraction, menu, customer.allergies);
 
-  // a question changes nothing in the order: the pending one keeps waiting for its "yes"
-  if (decision.status === "question") {
+  // a question, a greeting or thanks changes nothing in the order: the pending one keeps waiting for its "yes".
+  // the agent answers them, because it sees the conversation and a fixed text cannot fit every moment of it
+  if (decision.status === "question" || decision.status === "not_order") {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
     const reply = await answerQuestion(deps, scope, history, message.text);
     await store.saveMessage(scope, { role: "bot", text: reply });

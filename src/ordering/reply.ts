@@ -37,13 +37,8 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     return found;
   };
 
-  if (decision.status === "question") {
-    throw new Error("a question is answered by the agent, not by a fixed reply");
-  }
-
-  if (decision.status === "not_order") {
-    // greetings, thanks and anything unrelated get the same friendly start as /start
-    return WELCOME_REPLY;
+  if (decision.status === "question" || decision.status === "not_order") {
+    throw new Error(`${decision.status} is answered by the agent, not by a fixed reply`);
   }
 
   if (decision.status === "confirm") {
@@ -92,8 +87,8 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
       const conflict = `В блюде «${name}» есть ${andList(decision.allergens.map((allergen) => ALLERGEN_NAMES[allergen]))}`;
       const question =
         decision.candidates.length === 0
-          ? `${conflict}, и похожей замены в меню нет. Убрать «${name}» из заказа или выбрать другое блюдо?`
-          : `${conflict}. Могу предложить: ${orList(decision.candidates.map((id) => item(id).name))}. Заменить или убрать «${name}» из заказа?`;
+          ? `${conflict}, и похожей замены в меню нет. Убрать «${name}» из заказа? Или напишите, что взять вместо него.`
+          : `${conflict}. Убрать «${name}» из заказа? Или напишите, на что заменить, например: ${orList(decision.candidates.map((id) => item(id).name))}.`;
       if (decision.kept_items.length === 0) {
         return question;
       }

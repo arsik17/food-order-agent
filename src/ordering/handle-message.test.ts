@@ -328,6 +328,37 @@ describe("handleMessage", () => {
     assert.equal(messages.at(-1)?.text, "В Медеуский район около 45 минут.");
   });
 
+  test("lets the agent answer thanks instead of a fixed text", async () => {
+    const { store, logs } = fakeStore();
+    const answers: Partial<CompletionResult>[] = [
+      { text: JSON.stringify({ status: "not_order" }) },
+      { text: "Пожалуйста!" },
+    ];
+    let callCount = 0;
+    const provider: LlmProvider = {
+      name: "anthropic",
+      complete: async () => ({
+        text: "",
+        stopReason: "end",
+        toolCalls: [],
+        inputTokens: 100,
+        outputTokens: 10,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: 5,
+        ...answers[callCount++],
+      }),
+    };
+
+    const result = await handleMessage({ store, provider, model: "claude-haiku-5-5" }, { ...message, text: "спасибо" });
+
+    assert.equal(result.reply, "Пожалуйста!");
+    assert.deepEqual(
+      logs.map((log) => log.purpose),
+      ["extract_order", "answer_question"],
+    );
+  });
+
   test("rejects a restaurant with no menu", async () => {
     const { store } = fakeStore();
 
