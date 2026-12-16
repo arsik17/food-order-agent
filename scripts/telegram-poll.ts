@@ -10,7 +10,7 @@ if (!config.TELEGRAM_BOT_TOKEN) {
 }
 
 const telegram = createTelegramClient(config.TELEGRAM_BOT_TOKEN);
-const { deps } = createApp();
+const { deps, updates: seen } = createApp();
 console.log(`polling telegram for ${config.TELEGRAM_RESTAURANT_ID}, ctrl+c to stop`);
 
 let offset = 0;
@@ -22,7 +22,7 @@ for (;;) {
     offset = update.updateId + 1;
     if (update.message) {
       console.log(`${update.message.chatId}: ${update.message.text}`);
-      await answer(deps, telegram, config.TELEGRAM_RESTAURANT_ID, update.message);
     }
+    await answer({ deps, messenger: telegram, updates: seen, restaurantId: config.TELEGRAM_RESTAURANT_ID }, update);
   }
 }

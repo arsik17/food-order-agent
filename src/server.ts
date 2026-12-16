@@ -24,7 +24,7 @@ class HttpError extends Error {
   }
 }
 
-const { deps } = createApp();
+const { deps, updates } = createApp();
 const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramClient(config.TELEGRAM_BOT_TOKEN) : null;
 
 const server = createServer(async (req, res) => {
@@ -75,9 +75,7 @@ async function handleTelegramWebhook(req: IncomingMessage, res: ServerResponse):
     throw new HttpError(401, "unauthorized");
   }
   const update = parseUpdate(await readJson(req));
-  if (update.message) {
-    await answer(deps, telegram, config.TELEGRAM_RESTAURANT_ID, update.message);
-  }
+  await answer({ deps, messenger: telegram, updates, restaurantId: config.TELEGRAM_RESTAURANT_ID }, update);
   sendJson(res, 200, { ok: true });
 }
 

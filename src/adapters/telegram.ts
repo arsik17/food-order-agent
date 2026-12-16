@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { IncomingText, Messenger } from "../messaging/messenger.ts";
+import type { IncomingUpdate, Messenger } from "../messaging/messenger.ts";
 
 // only the fields we use. stickers, photos and edited messages come without text and are skipped
 const updateSchema = z.object({
@@ -18,12 +18,7 @@ const apiResponseSchema = z.object({
   result: z.unknown().optional(),
 });
 
-export type ParsedUpdate = {
-  updateId: number;
-  message: IncomingText | null;
-};
-
-export function parseUpdate(body: unknown): ParsedUpdate {
+export function parseUpdate(body: unknown): IncomingUpdate {
   const update = updateSchema.parse(body);
   const text = update.message?.text?.trim();
   return {
@@ -33,7 +28,7 @@ export function parseUpdate(body: unknown): ParsedUpdate {
 }
 
 export type TelegramClient = Messenger & {
-  getUpdates(offset: number, timeoutSeconds: number): Promise<ParsedUpdate[]>;
+  getUpdates(offset: number, timeoutSeconds: number): Promise<IncomingUpdate[]>;
 };
 
 export function createTelegramClient(token: string, fetchFn: typeof fetch = fetch): TelegramClient {

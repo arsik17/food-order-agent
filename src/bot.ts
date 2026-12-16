@@ -1,17 +1,34 @@
-import type { IncomingText, Messenger } from "./messaging/messenger.ts";
+import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger.ts";
 import { handleMessage, type Deps } from "./ordering/handle-message.ts";
 import { ERROR_REPLY } from "./ordering/reply.ts";
 
-// the customer always gets an answer. an error is logged here instead of being thrown further,
-// because telegram resends a webhook that failed, and the same message would be handled twice
-export async function answer(deps: Deps, messenger: Messenger, restaurantId: string, message: IncomingText): Promise<void> {
+export type BotDeps = {
+  deps: Deps;
+  messenger: Messenger;
+  updates: UpdateLog;
+  restaurantId: string;
+};
+
+// never throws: a failed webhook is resent by telegram, and the same order would be handled twice.
+// errors are logged, and the customer gets a short apology instead of silence
+export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void> {
+  if (!(await bot.updates.markSeen(update.updateId)) || !update.message) {
+    return;
+  }
+  const { chatId, text } = update.message;
+
   let reply: string;
   try {
-    const result = await handleMessage(deps, { restaurantId, chatId: message.chatId, text: message.text });
+    const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
     reply = result.reply;
   } catch (error) {
     console.error(error);
     reply = ERROR_REPLY;
   }
-  await messenger.send(message.chatId, reply);
+
+  try {
+    await bot.messenger.send(chatId, reply);
+  } catch (error) {
+    console.error(error);
+  }
 }
