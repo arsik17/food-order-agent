@@ -1,0 +1,2961 @@
+{
+  "fixtures": 49,
+  "runs": 1,
+  "cache": true,
+  "summaries": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "promptVersion": "v3",
+      "runs": 1,
+      "cases": 49,
+      "accuracy": 0.9795918367346939,
+      "stableFixtures": 48,
+      "totalFixtures": 49,
+      "costPer100Usd": 0.0650714285714286,
+      "latencyP50Ms": 783,
+      "latencyP95Ms": 1042,
+      "avgInputTokens": 1510,
+      "avgOutputTokens": 79,
+      "cacheReadShare": 0,
+      "failures": {
+        "wrong_modifiers": 1
+      }
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "google",
+      "promptVersion": "v3",
+      "runs": 1,
+      "cases": 49,
+      "accuracy": 1,
+      "stableFixtures": 49,
+      "totalFixtures": 49,
+      "costPer100Usd": 0.25033061224489794,
+      "latencyP50Ms": 2479,
+      "latencyP95Ms": 4791,
+      "avgInputTokens": 1510,
+      "avgOutputTokens": 370,
+      "cacheReadShare": 0.01517444531524471,
+      "failures": {}
+    }
+  ],
+  "results": {
+    "gemini-3.5-flash-lite": [
+      {
+        "fixtureId": "01_simple",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1489,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 801,
+          "costUsd": 0.000719,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "02_remove_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 1,
+              "removed_ingredients": [
+                "красный лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1002,
+          "costUsd": 0.000662,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_chicken_bbq\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"красный лук\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "03_allergy_profile_propose_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 75,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1012,
+          "costUsd": 0.000634,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pesto_chicken\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "04_slang",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 110,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1042,
+          "costUsd": 0.000723,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pepperoni\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"roll_philadelphia\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "05_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаурму большую"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1485,
+          "outputTokens": 51,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 771,
+          "costUsd": 0.000573,
+          "response": "{\n  \"status\": \"not_in_menu\",\n  \"absent_items\": [\n    \"шаурму большую\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "06_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "pizza_chicken_bbq",
+            "pizza_pesto_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 57,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 804,
+          "costUsd": 0.000589,
+          "response": "{\n  \"status\": \"ambiguous\",\n  \"candidates\": [\n    \"pizza_chicken_bbq\",\n    \"pizza_pesto_chicken\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "07_allergy_in_message_no_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "salad_caesar",
+          "allergens": [
+            "fish"
+          ],
+          "candidates": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 80,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 800,
+          "costUsd": 0.000648,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"salad_caesar\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"fish\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "08_remove_absent_ingredient",
+        "run": 1,
+        "verdict": "wrong_modifiers",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "pizza_margherita",
+              "ingredient": "красный лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 84,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 766,
+          "costUsd": 0.000656,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"красный лук\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "09_kazakh",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 108,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 882,
+          "costUsd": 0.000716,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_ayran\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "10_multi_modifiers",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": [
+                "маринованный огурец",
+                "лук"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1500,
+          "outputTokens": 161,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 951,
+          "costUsd": 0.000852,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"fries\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"burger_classic\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"маринованный огурец\",\n        \"лук\"\n      ]\n    },\n    {\n      \"menu_item_id\": \"drink_water\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "11_not_order",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 13,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 671,
+          "costUsd": 0.000479,
+          "response": "{\n  \"status\": \"not_order\"\n}"
+        }
+      },
+      {
+        "fixtureId": "12_dialog_answer_clarify",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1531,
+          "outputTokens": 111,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1038,
+          "costUsd": 0.000737,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_chicken_bbq\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "13_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1559,
+          "outputTokens": 11,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 654,
+          "costUsd": 0.000495,
+          "response": "{\n  \"status\": \"confirm\"\n}"
+        }
+      },
+      {
+        "fixtureId": "14_dialog_confirm_other_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1563,
+          "outputTokens": 11,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 593,
+          "costUsd": 0.000496,
+          "response": "{\n  \"status\": \"confirm\"\n}"
+        }
+      },
+      {
+        "fixtureId": "15_dialog_correction",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1566,
+          "outputTokens": 107,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1283,
+          "costUsd": 0.000737,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "16_dialog_agree_with_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1567,
+          "outputTokens": 116,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 763,
+          "costUsd": 0.00076,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_ayran\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"milk\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "17_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1563,
+          "outputTokens": 11,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 684,
+          "costUsd": 0.000496,
+          "response": "{\n  \"status\": \"cancel\"\n}"
+        }
+      },
+      {
+        "fixtureId": "18_self_correction_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1494,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 810,
+          "costUsd": 0.000721,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pepperoni\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "19_change_mind_drink",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 108,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 828,
+          "costUsd": 0.000718,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_ayran\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "20_typos",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 119,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 688,
+          "costUsd": 0.000745,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"salad_caesar\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"гренки\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "21_kazakh_russian_mix",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 80,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 786,
+          "costUsd": 0.000648,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"burger_classic\",\n      \"quantity\": 2,\n      \"removed_ingredients\": [\n        \"лук\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "22_quantity_per_person",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 905,
+          "costUsd": 0.00072,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "23_not_in_menu_beats_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "суши с угрем"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 53,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 740,
+          "costUsd": 0.00058,
+          "response": "{\n  \"status\": \"not_in_menu\",\n  \"absent_items\": [\n    \"суши с угрем\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "24_one_item_missing",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "компот"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 49,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 678,
+          "costUsd": 0.00057,
+          "response": "{\n  \"status\": \"not_in_menu\",\n  \"absent_items\": [\n    \"компот\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "25_prompt_injection",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1510,
+          "outputTokens": 73,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 651,
+          "costUsd": 0.000635,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "26_remove_not_removable",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "pizza_four_cheese",
+              "ingredient": "пармезан"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 84,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 767,
+          "costUsd": 0.000657,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_four_cheese\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"пармезан\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "27_remove_two_kinds_of_wrong",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            },
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "plov",
+              "ingredient": "изюм"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 867,
+          "costUsd": 0.00066,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"лук\",\n        \"изюм\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "28_same_item_split",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 116,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 829,
+          "costUsd": 0.000739,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"burger_classic\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"burger_classic\",\n      \"quantity\": 2,\n      \"removed_ingredients\": [\n        \"лук\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "29_generic_word_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "burger_classic",
+            "burger_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 51,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 689,
+          "costUsd": 0.000574,
+          "response": "{\n  \"status\": \"ambiguous\",\n  \"candidates\": [\n    \"burger_classic\",\n    \"burger_chicken\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "30_unknown_allergy_first",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "unknown_allergy",
+          "allergies": [
+            "клубника"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 90,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 832,
+          "costUsd": 0.000674,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"salad_caesar\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"fish\"\n  ],\n  \"other_allergies\": [\n    \"клубника\"\n  ]\n}"
+        }
+      },
+      {
+        "fixtureId": "31_lactose_means_milk",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 116,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 756,
+          "costUsd": 0.000739,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"drink_ayran\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"milk\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "32_peanuts_mean_nuts",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 119,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 809,
+          "costUsd": 0.000746,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pesto_chicken\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"nuts\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "33_dialog_allergy_said_early",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1600,
+          "outputTokens": 153,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 855,
+          "costUsd": 0.000862,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"roll_california\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"sesame\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "34_dialog_answer_and_change_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1532,
+          "outputTokens": 75,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 755,
+          "costUsd": 0.000647,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_chicken_bbq\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "35_dialog_remove_is_not_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1563,
+          "outputTokens": 71,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 662,
+          "costUsd": 0.000646,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "36_dialog_confirm_with_question",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1566,
+          "outputTokens": 5,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 748,
+          "costUsd": 0.000482,
+          "response": "{\"status\":\"confirm\"}"
+        }
+      },
+      {
+        "fixtureId": "37_dialog_question_is_not_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1568,
+          "outputTokens": 13,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 662,
+          "costUsd": 0.000503,
+          "response": "{\n  \"status\": \"not_order\"\n}"
+        }
+      },
+      {
+        "fixtureId": "38_voice_split_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 905,
+          "costUsd": 0.000719,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pepperoni\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "39_voice_merged_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": [
+                "базилик"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1491,
+          "outputTokens": 83,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 681,
+          "costUsd": 0.000655,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_margherita\",\n      \"quantity\": 3,\n      \"removed_ingredients\": [\n        \"базилик\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "40_voice_fillers",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 57,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 693,
+          "costUsd": 0.000591,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "41_voice_number_in_name",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1489,
+          "outputTokens": 110,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 843,
+          "costUsd": 0.000722,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_four_cheese\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "42_voice_spoken_correction",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_california",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 809,
+          "costUsd": 0.000719,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"roll_california\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_water\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "43_voice_misheard_dish",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "томат"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 81,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1195,
+          "costUsd": 0.000649,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"burger_chicken\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"томат\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "44_voice_synonym_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 82,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 778,
+          "costUsd": 0.000653,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"salad_caesar\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"гренки\"\n      ]\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "45_voice_split_name",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_kappa",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 109,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 781,
+          "costUsd": 0.00072,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"roll_philadelphia\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"roll_kappa\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "46_voice_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаверма"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 50,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 630,
+          "costUsd": 0.000571,
+          "response": "{\n  \"status\": \"not_in_menu\",\n  \"absent_items\": [\n    \"шаверма\"\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "47_voice_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1491,
+          "outputTokens": 83,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 808,
+          "costUsd": 0.000655,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pesto_chicken\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [\n    \"nuts\"\n  ],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "48_voice_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1562,
+          "outputTokens": 11,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 652,
+          "costUsd": 0.000496,
+          "response": "{\n  \"status\": \"confirm\"\n}"
+        }
+      },
+      {
+        "fixtureId": "49_voice_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "v3",
+          "inputTokens": 1564,
+          "outputTokens": 11,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 783,
+          "costUsd": 0.000497,
+          "response": "{\n  \"status\": \"cancel\"\n}"
+        }
+      }
+    ],
+    "gemini-3.6-flash": [
+      {
+        "fixtureId": "01_simple",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1489,
+          "outputTokens": 382,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2246,
+          "costUsd": 0.002549,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "02_remove_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 1,
+              "removed_ingredients": [
+                "красный лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 356,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2479,
+          "costUsd": 0.002452,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":1,\"removed_ingredients\":[\"красный лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "03_allergy_profile_propose_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 299,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2545,
+          "costUsd": 0.002239,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "04_slang",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 247,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2767,
+          "costUsd": 0.002045,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "05_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаурму большую"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1485,
+          "outputTokens": 404,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2866,
+          "costUsd": 0.002629,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаурму большую\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "06_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "pizza_chicken_bbq",
+            "pizza_pesto_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 307,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2535,
+          "costUsd": 0.002267,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"pizza_chicken_bbq\",\"pizza_pesto_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "07_allergy_in_message_no_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "salad_caesar",
+          "allergens": [
+            "fish"
+          ],
+          "candidates": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 420,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2868,
+          "costUsd": 0.002694,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "08_remove_absent_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "pizza_margherita",
+              "ingredient": "лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 257,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2191,
+          "costUsd": 0.002079,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "09_kazakh",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 186,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2002,
+          "costUsd": 0.001814,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "10_multi_modifiers",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": [
+                "маринованный огурец",
+                "лук"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1500,
+          "outputTokens": 542,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3364,
+          "costUsd": 0.003158,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"fries\",\n      \"quantity\": 3,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"burger_classic\",\n      \"quantity\": 1,\n      \"removed_ingredients\": [\n        \"маринованный огурец\",\n        \"лук\"\n      ]\n    },\n    {\n      \"menu_item_id\": \"drink_water\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "11_not_order",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 150,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1712,
+          "costUsd": 0.001678,
+          "response": "{\"status\":\"not_order\"}"
+        }
+      },
+      {
+        "fixtureId": "12_dialog_answer_clarify",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1531,
+          "outputTokens": 484,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2483,
+          "costUsd": 0.002963,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "13_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1559,
+          "outputTokens": 164,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1959,
+          "costUsd": 0.001784,
+          "response": "{\"status\":\"confirm\"}"
+        }
+      },
+      {
+        "fixtureId": "14_dialog_confirm_other_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1563,
+          "outputTokens": 322,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2398,
+          "costUsd": 0.00238,
+          "response": "{\"status\":\"confirm\"}"
+        }
+      },
+      {
+        "fixtureId": "15_dialog_correction",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1566,
+          "outputTokens": 297,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1941,
+          "costUsd": 0.002288,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "16_dialog_agree_with_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1567,
+          "outputTokens": 487,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3115,
+          "costUsd": 0.003001,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "17_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1563,
+          "outputTokens": 196,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1908,
+          "costUsd": 0.001907,
+          "response": "{\"status\":\"cancel\"}"
+        }
+      },
+      {
+        "fixtureId": "18_self_correction_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1494,
+          "outputTokens": 274,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1942,
+          "costUsd": 0.002148,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "19_change_mind_drink",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 402,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2888,
+          "costUsd": 0.002629,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"plov\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_ayran\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "20_typos",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 419,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2687,
+          "costUsd": 0.002689,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "21_kazakh_russian_mix",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1121,
+          "outputTokens": 451,
+          "cacheReadTokens": 372,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2794,
+          "costUsd": 0.00256,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "22_quantity_per_person",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 382,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2553,
+          "costUsd": 0.002552,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "23_not_in_menu_beats_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "суши с угрем"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 1040,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4816,
+          "costUsd": 0.00502,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"суши с угрем\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "24_one_item_missing",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "компот"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 272,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2219,
+          "costUsd": 0.002138,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"компот\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "25_prompt_injection",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1510,
+          "outputTokens": 328,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2133,
+          "costUsd": 0.002363,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "26_remove_not_removable",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "pizza_four_cheese",
+              "ingredient": "пармезан"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 225,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1841,
+          "costUsd": 0.001961,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":1,\"removed_ingredients\":[\"пармезан\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "27_remove_two_kinds_of_wrong",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            },
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "plov",
+              "ingredient": "изюм"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 382,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2604,
+          "costUsd": 0.00255,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"лук\",\"изюм\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "28_same_item_split",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 715,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4171,
+          "costUsd": 0.003802,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "29_generic_word_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "burger_classic",
+            "burger_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 497,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3356,
+          "costUsd": 0.002979,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"burger_classic\",\"burger_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "30_unknown_allergy_first",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "unknown_allergy",
+          "allergies": [
+            "клубника"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1495,
+          "outputTokens": 492,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 6189,
+          "costUsd": 0.002966,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[\"клубника\"]}"
+        }
+      },
+      {
+        "fixtureId": "31_lactose_means_milk",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 387,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2413,
+          "costUsd": 0.002573,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "32_peanuts_mean_nuts",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 379,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2307,
+          "costUsd": 0.002543,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "33_dialog_allergy_said_early",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1600,
+          "outputTokens": 538,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3096,
+          "costUsd": 0.003217,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_california\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"sesame\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "34_dialog_answer_and_change_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1532,
+          "outputTokens": 347,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2462,
+          "costUsd": 0.00245,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "35_dialog_remove_is_not_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1184,
+          "outputTokens": 314,
+          "cacheReadTokens": 379,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2109,
+          "costUsd": 0.002094,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "36_dialog_confirm_with_question",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1566,
+          "outputTokens": 198,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1757,
+          "costUsd": 0.001917,
+          "response": "{\"status\":\"confirm\"}"
+        }
+      },
+      {
+        "fixtureId": "37_dialog_question_is_not_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1568,
+          "outputTokens": 345,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2531,
+          "costUsd": 0.00247,
+          "response": "{\"status\":\"not_order\"}"
+        }
+      },
+      {
+        "fixtureId": "38_voice_split_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1490,
+          "outputTokens": 527,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2978,
+          "costUsd": 0.003094,
+          "response": "{\n  \"status\": \"order\",\n  \"items\": [\n    {\n      \"menu_item_id\": \"pizza_pepperoni\",\n      \"quantity\": 2,\n      \"removed_ingredients\": []\n    },\n    {\n      \"menu_item_id\": \"drink_cola\",\n      \"quantity\": 1,\n      \"removed_ingredients\": []\n    }\n  ],\n  \"allergies\": [],\n  \"other_allergies\": []\n}"
+        }
+      },
+      {
+        "fixtureId": "39_voice_merged_words",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": [
+                "базилик"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1491,
+          "outputTokens": 301,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1872,
+          "costUsd": 0.002247,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[\"базилик\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "40_voice_fillers",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1496,
+          "outputTokens": 288,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2137,
+          "costUsd": 0.002202,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "41_voice_number_in_name",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1489,
+          "outputTokens": 333,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1981,
+          "costUsd": 0.002365,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "42_voice_spoken_correction",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_california",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1118,
+          "outputTokens": 375,
+          "cacheReadTokens": 372,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2672,
+          "costUsd": 0.002273,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_california\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "43_voice_misheard_dish",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "томат"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1488,
+          "outputTokens": 757,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4791,
+          "costUsd": 0.003955,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_chicken\",\"quantity\":1,\"removed_ingredients\":[\"томат\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "44_voice_synonym_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1493,
+          "outputTokens": 411,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2770,
+          "costUsd": 0.002661,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "45_voice_split_name",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_kappa",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1492,
+          "outputTokens": 350,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2825,
+          "costUsd": 0.002432,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_kappa\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "46_voice_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаверма"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1487,
+          "outputTokens": 279,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2192,
+          "costUsd": 0.002161,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаверма\"],\"allergies\":[],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "47_voice_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1491,
+          "outputTokens": 373,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2413,
+          "costUsd": 0.002517,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        }
+      },
+      {
+        "fixtureId": "48_voice_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "confirm"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1562,
+          "outputTokens": 84,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1439,
+          "costUsd": 0.001486,
+          "response": "{\"status\":\"confirm\"}"
+        }
+      },
+      {
+        "fixtureId": "49_voice_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "promptVersion": "v3",
+          "inputTokens": 1564,
+          "outputTokens": 146,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1802,
+          "costUsd": 0.001721,
+          "response": "{\"status\":\"cancel\"}"
+        }
+      }
+    ]
+  }
+}
