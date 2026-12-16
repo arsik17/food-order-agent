@@ -6,6 +6,7 @@ import { loadFixtures } from "../src/evals/fixture.ts";
 import { summarize, toMarkdown, type ModelSummary } from "../src/evals/report.ts";
 import { runEval, type CaseResult } from "../src/evals/run.ts";
 import { createAnthropicProvider } from "../src/llm/anthropic.ts";
+import { createGoogleProvider } from "../src/llm/google.ts";
 import { DEFAULT_MODEL, MODELS, type ModelId, type ProviderName } from "../src/llm/models.ts";
 import type { LlmProvider } from "../src/llm/types.ts";
 
@@ -33,6 +34,12 @@ const cache = values.cache === "on";
 
 const providers: Record<ProviderName, () => LlmProvider> = {
   anthropic: () => createAnthropicProvider(config.ANTHROPIC_API_KEY, { cacheSystem: cache }),
+  google: () => {
+    if (!config.GEMINI_API_KEY) {
+      throw new Error("GEMINI_API_KEY is not set");
+    }
+    return createGoogleProvider(config.GEMINI_API_KEY);
+  },
 };
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
