@@ -20,6 +20,9 @@ const envSchema = z.object({
   TELEGRAM_RESTAURANT_ID: z.string().min(1).default("demo-almaty"),
   // telegram puts it into a header of every webhook call, so nobody else can post to the webhook
   TELEGRAM_WEBHOOK_SECRET: optional(z.string().min(32)),
+  // where confirmed orders go, and the key that signs them so the crm can check they come from us
+  CRM_WEBHOOK_URL: optional(z.url()),
+  CRM_WEBHOOK_SECRET: optional(z.string().min(32)),
 });
 
 export const config = envSchema.parse(process.env);

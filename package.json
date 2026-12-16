@@ -11,7 +11,9 @@
     "start": "node --env-file=.env src/server.ts",
     "eval": "node --env-file=.env scripts/eval.ts",
     "eval:report": "node scripts/eval-report.ts",
-    "telegram:poll": "node --env-file=.env scripts/telegram-poll.ts"
+    "telegram:poll": "node --env-file=.env scripts/telegram-poll.ts",
+    "crm:worker": "node --env-file=.env scripts/crm-worker.ts",
+    "crm:mock": "node --env-file=.env scripts/mock-crm.ts"
   },
   "type": "module",
   "private": true,
