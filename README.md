@@ -60,7 +60,9 @@ Every model call is logged to `llm_calls` with provider, model, prompt version, 
 - **The model reads, the code decides.** The model only turns text into a request. Prices, allergies and substitutes are handled by code that can be tested and does not change between runs.
 - **One thin interface per provider.** `LlmProvider` has one method. Anthropic, Google and OpenAI each have their own small adapter that maps roles, structured output, stop reasons and token counts. Adding Gemini and OpenAI did not change the service or the harness.
 - **The history goes to the model as text in one user turn**, not as alternating roles. The bot's replies are plain Russian text while the model answers in JSON, and some providers reject a history that starts with an assistant turn.
-- **No web framework, no Telegram library.** `node:http` and `fetch` are enough for two routes and two Bot API methods.
+- **A fallback model from another provider.** Every model call times out after 40 s with one retry. If the provider still fails, the same message goes to `FALLBACK_MODEL`. A bad answer is not a failure: it is logged as one and the customer is asked to repeat, it is not sent to another model.
+- **No web framework, no Telegram library.** `node:http` and `fetch` are enough for three routes and two Bot API methods.
+- **Cheap limits before the model.** Messages over 1000 characters and Telegram commands like `/start` are answered without a model call.
 
 ## Running it
 
@@ -78,6 +80,7 @@ Put `ANTHROPIC_API_KEY` into `.env`. Gemini and OpenAI keys are only needed for 
 ```bash
 npm test
 npm run typecheck
+npm run lint
 ```
 
 Try the whole flow with curl (needs `ENABLE_TEST_ROUTE=true`):
@@ -126,4 +129,8 @@ The first call with a new schema is slow while the API compiles it, so every run
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
+- Two messages from the same chat at the same moment are handled in parallel and can both save an order, so the second one cancels the first. Handling one chat at a time needs a lock per chat.
+- No limit on how many messages one chat can send per minute, and every message costs a model call.
+- Logs are plain `console` output, not structured logs with chat and order ids.
+- The SQL in the repositories was checked by hand against a local database, there are no automated integration tests for it yet.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
