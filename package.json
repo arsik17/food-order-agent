@@ -9,7 +9,8 @@
     "extract": "node --env-file=.env scripts/extract.ts",
     "test": "node --test",
     "start": "node --env-file=.env src/server.ts",
-    "eval": "node --env-file=.env scripts/eval.ts"
+    "eval": "node --env-file=.env scripts/eval.ts",
+    "eval:report": "node scripts/eval-report.ts"
   },
   "type": "module",
   "private": true,
