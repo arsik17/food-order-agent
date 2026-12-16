@@ -1,5 +1,5 @@
 import type { MenuItem } from "../domain/menu.ts";
-import { decideOrder, type Decision } from "../domain/order.ts";
+import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
@@ -37,17 +37,34 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
     await extractOrder(provider, model, menu, first.message, first.history);
   }
 
-  const cases = Array.from({ length: options.runs }, (_, run) => fixtures.map((fixture) => ({ fixture, run: run + 1 }))).flat();
+  const cases = Array.from({ length: options.runs }, (_, run) =>
+    fixtures.map((fixture) => ({ fixture, run: run + 1 })),
+  ).flat();
 
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
     const outcome = await extractOrder(provider, model, menu, fixture.message, fixture.history);
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
-      result = { fixtureId: fixture.id, run, ...assess(decision, fixture.expected), decision, error: null, call: outcome.call };
+      result = {
+        fixtureId: fixture.id,
+        run,
+        ...assess(decision, fixture.expected),
+        decision,
+        error: null,
+        call: outcome.call,
+      };
     } else {
       // the bot answers "could not understand" here, which is annoying but not dangerous
-      result = { fixtureId: fixture.id, run, verdict: "invalid_output", critical: false, decision: null, error: outcome.error, call: outcome.call };
+      result = {
+        fixtureId: fixture.id,
+        run,
+        verdict: "invalid_output",
+        critical: false,
+        decision: null,
+        error: outcome.error,
+        call: outcome.call,
+      };
     }
     options.onResult?.(result);
     return result;
@@ -61,11 +78,11 @@ export function assess(decision: Decision, expected: Decision): { verdict: Verdi
 // a few calls at a time: faster than one by one, and still far from the api rate limits
 async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array(items.length);
-  let next = 0;
+  // all workers pull from one iterator, so each item is taken exactly once
+  const queue = items.entries();
   const worker = async () => {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await fn(items[index]!);
+    for (const [index, item] of queue) {
+      results[index] = await fn(item);
     }
   };
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
