@@ -71,11 +71,12 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
       return ["Уточните, пожалуйста, что именно:", ...lines].join("\n");
     }
     case "allergen_conflict": {
-      const conflict = `В блюде «${item(decision.menu_item_id).name}» есть ${andList(decision.allergens.map((allergen) => ALLERGEN_NAMES[allergen]))}`;
+      const name = item(decision.menu_item_id).name;
+      const conflict = `В блюде «${name}» есть ${andList(decision.allergens.map((allergen) => ALLERGEN_NAMES[allergen]))}`;
       if (decision.candidates.length === 0) {
-        return `${conflict}, и похожей замены в меню нет.`;
+        return `${conflict}, и похожей замены в меню нет. Убрать «${name}» из заказа или выбрать другое блюдо?`;
       }
-      return `${conflict}. Могу предложить: ${orList(decision.candidates.map((id) => item(id).name))}.`;
+      return `${conflict}. Могу предложить: ${orList(decision.candidates.map((id) => item(id).name))}. Заменить или убрать «${name}» из заказа?`;
     }
     case "not_in_menu":
       return `К сожалению, этого нет в меню: ${decision.absent_items.join(", ")}.`;

@@ -60,7 +60,10 @@ describe("formatReply", () => {
       { status: "clarify", reason: "allergen_conflict", menu_item_id: "salad_caesar", allergens: ["fish"], candidates: [] },
       menu,
     );
-    assert.equal(reply, "В блюде «Цезарь с курицей» есть рыба, и похожей замены в меню нет.");
+    assert.equal(
+      reply,
+      "В блюде «Цезарь с курицей» есть рыба, и похожей замены в меню нет. Убрать «Цезарь с курицей» из заказа или выбрать другое блюдо?",
+    );
   });
 
   test("throws on an id that is not in the menu", () => {
