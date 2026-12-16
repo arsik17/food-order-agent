@@ -55,10 +55,17 @@ export async function resolvePendingOrder(
   status: "confirmed" | "cancelled",
   since: Date,
 ): Promise<string | null> {
+  // one statement: the status change and the crm queue entry are saved together or not at all
   const { rows } = await db.query<{ id: string }>(
-    `update orders set status = $3
-     where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $4
-     returning id`,
+    `with resolved as (
+       update orders set status = $3
+       where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $4
+       returning id
+     ), queued as (
+       insert into crm_outbox (order_id)
+       select id from resolved where $3 = 'confirmed'
+     )
+     select id from resolved`,
     [scope.customerId, scope.restaurantId, status, since],
   );
   return rows[0]?.id ?? null;
