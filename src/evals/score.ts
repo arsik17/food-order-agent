@@ -8,18 +8,18 @@ export type Verdict =
   | "wrong_modifiers"
   | "wrong_candidates"
   | "wrong_allergens"
-  | "wrong_absent_items";
+  | "wrong_absent_items"
+  | "missed_question";
 
 export function score(actual: Decision, expected: Decision): Verdict {
   if (expected.status !== actual.status) return "wrong_status";
 
-  if (
-    actual.status === "confirm" ||
-    actual.status === "cancel" ||
-    actual.status === "not_order" ||
-    actual.status === "question"
-  )
-    return "ok";
+  if (actual.status === "confirm") {
+    if (expected.status !== "confirm") return "wrong_status";
+    return actual.has_question === expected.has_question ? "ok" : "missed_question";
+  }
+
+  if (actual.status === "cancel" || actual.status === "not_order" || actual.status === "question") return "ok";
 
   // each check adds one field to the previous one, so the first check that fails names what went wrong
   if (actual.status === "order") {

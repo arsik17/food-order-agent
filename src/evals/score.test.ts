@@ -18,13 +18,20 @@ describe("score: status", () => {
   });
 
   test("statuses without data are ok when they match", () => {
-    assert.equal(score({ status: "confirm" }, { status: "confirm" }), "ok");
+    assert.equal(score({ status: "confirm", has_question: false }, { status: "confirm", has_question: false }), "ok");
     assert.equal(score({ status: "not_order" }, { status: "not_order" }), "ok");
+  });
+
+  test("a confirm that loses the question is missed_question", () => {
+    assert.equal(
+      score({ status: "confirm", has_question: false }, { status: "confirm", has_question: true }),
+      "missed_question",
+    );
   });
 
   test("different status is wrong_status", () => {
     assert.equal(score({ status: "not_order" }, order([line("plov")])), "wrong_status");
-    assert.equal(score({ status: "confirm" }, { status: "cancel" }), "wrong_status");
+    assert.equal(score({ status: "confirm", has_question: false }, { status: "cancel" }), "wrong_status");
   });
 
   test("clarify with a different reason is wrong_status", () => {

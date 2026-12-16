@@ -164,7 +164,11 @@ describe("handleMessage", () => {
     const { store, resolved } = fakeStore({ pendingOrderId: "order-7" });
 
     const result = await handleMessage(
-      { store, provider: fakeProvider(JSON.stringify({ status: "confirm" })), model: "claude-haiku-5-5" },
+      {
+        store,
+        provider: fakeProvider(JSON.stringify({ status: "confirm", has_question: false })),
+        model: "claude-haiku-5-5",
+      },
       { ...message, text: "да" },
     );
 
@@ -191,11 +195,50 @@ describe("handleMessage", () => {
     assert.deepEqual(resolved, ["cancelled"]);
   });
 
+  test("confirms first and then answers the question in the same reply", async () => {
+    const { store, resolved, logs } = fakeStore({ pendingOrderId: "order-7" });
+    const answers: Partial<CompletionResult>[] = [
+      { text: JSON.stringify({ status: "confirm", has_question: true }) },
+      { text: "Около 40 минут." },
+    ];
+    let callCount = 0;
+    const provider: LlmProvider = {
+      name: "anthropic",
+      complete: async () => ({
+        text: "",
+        stopReason: "end",
+        toolCalls: [],
+        inputTokens: 100,
+        outputTokens: 10,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: 5,
+        ...answers[callCount++],
+      }),
+    };
+
+    const result = await handleMessage(
+      { store, provider, model: "claude-haiku-5-5" },
+      { ...message, text: "да, а сколько ждать доставку?" },
+    );
+
+    assert.deepEqual(resolved, ["confirmed"]);
+    assert.equal(result.reply, "Спасибо, заказ подтвержден.\n\nОколо 40 минут.");
+    assert.deepEqual(
+      logs.map((log) => log.purpose),
+      ["extract_order", "answer_question"],
+    );
+  });
+
   test("says so when there is nothing to confirm", async () => {
     const { store } = fakeStore();
 
     const result = await handleMessage(
-      { store, provider: fakeProvider(JSON.stringify({ status: "confirm" })), model: "claude-haiku-5-5" },
+      {
+        store,
+        provider: fakeProvider(JSON.stringify({ status: "confirm", has_question: false })),
+        model: "claude-haiku-5-5",
+      },
       { ...message, text: "да" },
     );
 

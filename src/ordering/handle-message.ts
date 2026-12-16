@@ -92,7 +92,11 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   }
 
   const nothingToResolve = (decision.status === "confirm" || decision.status === "cancel") && orderId === null;
-  const reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
+  let reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
+  // "да, а сколько ждать?" confirms first, then the question gets its answer in the same reply
+  if (decision.status === "confirm" && decision.has_question) {
+    reply = `${reply}\n\n${await answerQuestion(deps, scope, history, message.text)}`;
+  }
   await store.saveMessage(scope, { role: "bot", text: reply });
 
   return { ok: true, decision, orderId, reply };

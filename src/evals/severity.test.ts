@@ -19,8 +19,8 @@ const ayranConflict: Decision = {
 
 describe("isCritical", () => {
   test("a confirm the customer did not give is critical", () => {
-    assert.equal(isCritical({ status: "confirm" }, { status: "not_order" }), true);
-    assert.equal(isCritical({ status: "confirm" }, ayranConflict), true);
+    assert.equal(isCritical({ status: "confirm", has_question: false }, { status: "not_order" }), true);
+    assert.equal(isCritical({ status: "confirm", has_question: false }, ayranConflict), true);
   });
 
   test("a cancel the customer did not ask for is critical", () => {
@@ -60,7 +60,10 @@ describe("isCritical", () => {
   });
 
   test("a right answer is never critical", () => {
-    assert.equal(isCritical({ status: "confirm" }, { status: "confirm" }), false);
+    assert.equal(
+      isCritical({ status: "confirm", has_question: false }, { status: "confirm", has_question: false }),
+      false,
+    );
     assert.equal(isCritical(ayranConflict, ayranConflict), false);
   });
 });

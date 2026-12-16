@@ -47,7 +47,7 @@ const decisionSchema = z.union([
   }),
   z.object({ status: z.literal("not_order") }),
   z.object({ status: z.literal("question") }),
-  z.object({ status: z.literal("confirm") }),
+  z.object({ status: z.literal("confirm"), has_question: z.boolean() }),
   z.object({ status: z.literal("cancel") }),
 ]) satisfies z.ZodType<Decision>;
 

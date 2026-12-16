@@ -18,7 +18,8 @@ export type CustomerRequest =
   | ({ status: "not_in_menu"; absent_items: string[] } & MentionedAllergies)
   | { status: "not_order" }
   | { status: "question" }
-  | { status: "confirm" }
+  // has_question: the "yes" comes with a question, like "да, а сколько ждать?", which is answered after confirming
+  | { status: "confirm"; has_question: boolean }
   | { status: "cancel" };
 
 export type OrderNote = {
@@ -43,17 +44,15 @@ export type Decision =
   | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
   | { status: "not_order" }
   | { status: "question" }
-  | { status: "confirm" }
+  | { status: "confirm"; has_question: boolean }
   | { status: "cancel" };
 
 export function decideOrder(request: CustomerRequest, menu: MenuItem[], customerAllergies: Allergen[]): Decision {
   // these carry no items: the service handles them against the pending order or hands them to the agent
-  if (
-    request.status === "not_order" ||
-    request.status === "question" ||
-    request.status === "confirm" ||
-    request.status === "cancel"
-  ) {
+  if (request.status === "confirm") {
+    return { status: "confirm", has_question: request.has_question };
+  }
+  if (request.status === "not_order" || request.status === "question" || request.status === "cancel") {
     return { status: request.status };
   }
 
