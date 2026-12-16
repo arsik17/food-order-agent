@@ -5,6 +5,8 @@ const envSchema = z.object({
   ANTHROPIC_API_KEY: z.string().min(1),
   // only needed when a gemini model is used
   GEMINI_API_KEY: z.string().min(1).optional(),
+  // only needed when an openai model is used
+  OPENAI_API_KEY: z.string().min(1).optional(),
   PORT: z.coerce.number().int().positive().default(3000),
 });
 

@@ -1,6 +1,6 @@
 import type { TokenUsage } from "./types.ts";
 
-export type ProviderName = "anthropic" | "google";
+export type ProviderName = "anthropic" | "google" | "openai";
 
 type ModelInfo = {
   provider: ProviderName;
@@ -45,6 +45,21 @@ export const MODELS = {
     provider: "google",
     inputUsdPerMillion: 0.75,
     outputUsdPerMillion: 3.75,
+    cacheReadUsdPerMillion: 0.075,
+    cacheWriteUsdPerMillion: 0,
+  },
+  // from the openai pricing page, december 2026. openai caches repeated prefixes by itself
+  "gpt-5.4-nano": {
+    provider: "openai",
+    inputUsdPerMillion: 0.2,
+    outputUsdPerMillion: 1.25,
+    cacheReadUsdPerMillion: 0.02,
+    cacheWriteUsdPerMillion: 0,
+  },
+  "gpt-5.4-mini": {
+    provider: "openai",
+    inputUsdPerMillion: 0.75,
+    outputUsdPerMillion: 4.5,
     cacheReadUsdPerMillion: 0.075,
     cacheWriteUsdPerMillion: 0,
   },
