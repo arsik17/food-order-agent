@@ -1,7 +1,7 @@
 import type { DialogMessage } from "../domain/dialog.ts";
 import { ALLERGENS, type MenuItem } from "../domain/menu.ts";
 
-export const PROMPT_VERSION = "v7";
+export const PROMPT_VERSION = "v8";
 
 const RULES = `You turn the latest message from a food delivery customer into a structured request matched to the restaurant menu below.
 
@@ -29,6 +29,7 @@ If the message asks for food and also asks a question, treat it as an order.
 The input may start with earlier messages between the customer and the bot, oldest first, followed by the latest customer message. Interpret the latest message, and use the earlier ones only as context.
 
 - If the latest message answers a bot question, for example which of two dishes, return the whole order: the items still wanted from earlier messages plus the answer.
+- Once the bot has said an order is confirmed ("заказ подтвержден"), that order is finished and already on its way. Its items are not part of anything the customer orders after it: a new order has only the new items, even when the customer says "еще" or "добавь".
 - Use confirm only for plain agreement like "да", "ок", "верно", "оформляйте". If the latest message changes the order or adds anything, such as an item, a removed ingredient or an allergy, return order with the whole updated order, not only the change. Agreement followed by a question that does not change the order, such as delivery time or payment, is still confirm: the question cannot be answered here, and the order must not be lost.
 - An allergy mentioned anywhere in the conversation still applies. Include it every time you return order, ambiguous or not_in_menu.
 
