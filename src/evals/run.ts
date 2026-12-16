@@ -5,12 +5,14 @@ import type { ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
 import type { Fixture } from "./fixture.ts";
 import { score, type Verdict } from "./score.ts";
+import { isCritical } from "./severity.ts";
 
 export type CaseResult = {
   fixtureId: string;
   run: number;
   // "invalid_output" when the answer did not pass the schema, so there is no decision to score
   verdict: Verdict | "invalid_output";
+  critical: boolean;
   decision: Decision | null;
   error: string | null;
   call: LlmCall;
@@ -42,14 +44,18 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
-      const verdict = score(decision, fixture.expected);
-      result = { fixtureId: fixture.id, run, verdict, decision, error: null, call: outcome.call };
+      result = { fixtureId: fixture.id, run, ...assess(decision, fixture.expected), decision, error: null, call: outcome.call };
     } else {
-      result = { fixtureId: fixture.id, run, verdict: "invalid_output", decision: null, error: outcome.error, call: outcome.call };
+      // the bot answers "could not understand" here, which is annoying but not dangerous
+      result = { fixtureId: fixture.id, run, verdict: "invalid_output", critical: false, decision: null, error: outcome.error, call: outcome.call };
     }
     options.onResult?.(result);
     return result;
   });
+}
+
+export function assess(decision: Decision, expected: Decision): { verdict: Verdict; critical: boolean } {
+  return { verdict: score(decision, expected), critical: isCritical(decision, expected) };
 }
 
 // a few calls at a time: faster than one by one, and still far from the api rate limits

@@ -72,7 +72,7 @@ for (const model of models as ModelId[]) {
 
   for (const result of results.filter((entry) => entry.verdict !== "ok")) {
     const expected = fixtures.find((fixture) => fixture.id === result.fixtureId)?.expected;
-    console.log(`  ${result.fixtureId} run ${result.run}: ${result.verdict}`);
+    console.log(`  ${result.fixtureId} run ${result.run}: ${result.verdict}${result.critical ? ", CRITICAL" : ""}`);
     console.log(`    got  ${result.error ?? JSON.stringify(result.decision)}`);
     console.log(`    want ${JSON.stringify(expected)}`);
   }

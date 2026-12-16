@@ -10,6 +10,7 @@ export type ModelSummary = {
   // fixtures answered right in every run: a bot that is right only sometimes is worse than its average
   stableFixtures: number;
   totalFixtures: number;
+  criticalFailures: number;
   costPer100Usd: number;
   latencyP50Ms: number;
   latencyP95Ms: number;
@@ -50,6 +51,7 @@ export function summarize(results: CaseResult[], runs: number): ModelSummary {
     accuracy: passed.length / results.length,
     stableFixtures: stable.length,
     totalFixtures: byFixture.size,
+    criticalFailures: results.filter((result) => result.critical).length,
     costPer100Usd: (sum(results.map((result) => result.call.costUsd)) / results.length) * 100,
     latencyP50Ms: percentile(latencies, 0.5),
     latencyP95Ms: percentile(latencies, 0.95),
@@ -62,8 +64,8 @@ export function summarize(results: CaseResult[], runs: number): ModelSummary {
 
 export function toMarkdown(summaries: ModelSummary[]): string {
   const header = [
-    "| Model | Prompt | Accuracy | Stable | Cost per 100 messages | Latency p50 | Latency p95 | Tokens in / out | From cache | Failures |",
-    "|---|---|---|---|---|---|---|---|---|---|",
+    "| Model | Prompt | Accuracy | Stable | Critical | Cost per 100 messages | Latency p50 | Latency p95 | Tokens in / out | From cache | Failures |",
+    "|---|---|---|---|---|---|---|---|---|---|---|",
   ];
   const rows = summaries.map((summary) => {
     const failures = Object.entries(summary.failures)
@@ -74,6 +76,7 @@ export function toMarkdown(summaries: ModelSummary[]): string {
       summary.promptVersion,
       `${(summary.accuracy * 100).toFixed(0)}%`,
       `${summary.stableFixtures}/${summary.totalFixtures}`,
+      `${summary.criticalFailures}`,
       `$${summary.costPer100Usd.toFixed(3)}`,
       `${(summary.latencyP50Ms / 1000).toFixed(1)} s`,
       `${(summary.latencyP95Ms / 1000).toFixed(1)} s`,
