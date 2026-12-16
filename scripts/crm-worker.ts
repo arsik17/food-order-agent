@@ -15,10 +15,22 @@ const outbox = createPgOutbox(db);
 const crm = createWebhookCrm(config.CRM_WEBHOOK_URL, config.CRM_WEBHOOK_SECRET);
 console.log(`sending confirmed orders to ${config.CRM_WEBHOOK_URL}, ctrl+c to stop`);
 
-for (;;) {
+// a stop signal lets the current batch finish, then the loop ends
+let stopping = false;
+process.once("SIGTERM", () => {
+  stopping = true;
+});
+process.once("SIGINT", () => {
+  stopping = true;
+});
+
+while (!stopping) {
   const { sent, failed } = await deliverDue(outbox, crm);
   if (sent + failed > 0) {
     console.log(`sent ${sent}, failed ${failed}`);
   }
   await new Promise((resolve) => setTimeout(resolve, INTERVAL_MS));
 }
+
+await db.end();
+console.log("stopped");

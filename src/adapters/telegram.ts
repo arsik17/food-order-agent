@@ -28,15 +28,16 @@ export function parseUpdate(body: unknown): IncomingUpdate {
 }
 
 export type TelegramClient = Messenger & {
-  getUpdates(offset: number, timeoutSeconds: number): Promise<IncomingUpdate[]>;
+  getUpdates(offset: number, timeoutSeconds: number, signal?: AbortSignal): Promise<IncomingUpdate[]>;
 };
 
 export function createTelegramClient(token: string, fetchFn: typeof fetch = fetch): TelegramClient {
-  async function call(method: string, params: Record<string, unknown>): Promise<unknown> {
+  async function call(method: string, params: Record<string, unknown>, signal?: AbortSignal): Promise<unknown> {
     const response = await fetchFn(`https://api.telegram.org/bot${token}/${method}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(params),
+      signal,
     });
     const body = apiResponseSchema.parse(await response.json());
     if (!body.ok) {
@@ -49,8 +50,12 @@ export function createTelegramClient(token: string, fetchFn: typeof fetch = fetc
     async send(chatId, text) {
       await call("sendMessage", { chat_id: chatId, text });
     },
-    async getUpdates(offset, timeoutSeconds) {
-      const result = await call("getUpdates", { offset, timeout: timeoutSeconds, allowed_updates: ["message"] });
+    async getUpdates(offset, timeoutSeconds, signal) {
+      const result = await call(
+        "getUpdates",
+        { offset, timeout: timeoutSeconds, allowed_updates: ["message"] },
+        signal,
+      );
       return z.array(z.unknown()).parse(result).map(parseUpdate);
     },
   };
