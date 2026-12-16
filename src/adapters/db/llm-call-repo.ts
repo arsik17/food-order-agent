@@ -6,8 +6,9 @@ export async function logLlmCall(db: pg.Pool, log: LlmCallLog): Promise<void> {
   await db.query(
     `insert into llm_calls
        (order_id, purpose, provider, model, prompt_version,
-        input_tokens, output_tokens, latency_ms, cost_usd, status, error, response)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+        input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
+        latency_ms, cost_usd, status, error, response)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
     [
       log.orderId,
       log.purpose,
@@ -16,6 +17,8 @@ export async function logLlmCall(db: pg.Pool, log: LlmCallLog): Promise<void> {
       call.promptVersion,
       call.inputTokens,
       call.outputTokens,
+      call.cacheReadTokens,
+      call.cacheWriteTokens,
       call.latencyMs,
       call.costUsd,
       log.error === null ? "ok" : "error",
