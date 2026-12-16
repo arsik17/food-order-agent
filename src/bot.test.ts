@@ -61,6 +61,13 @@ test("answers /start with a welcome and without the model", async () => {
   assert.deepEqual(sent, [WELCOME_REPLY]);
 });
 
+test("treats text that only starts with a slash as a normal message", async () => {
+  const { bot, sent } = fakeBot();
+  await answer(bot, { updateId: 3, message: { chatId: 42, text: "/2 пиццы" } });
+  // the broken store shows the message went to the order flow instead of the welcome
+  assert.deepEqual(sent, [ERROR_REPLY]);
+});
+
 test("does not throw when the reply cannot be sent", async () => {
   const { bot } = fakeBot({ failSend: true });
   await assert.doesNotReject(answer(bot, update));

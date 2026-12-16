@@ -2,6 +2,9 @@ import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger
 import { handleMessage, type Deps } from "./ordering/handle-message.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
 
+// the whole message is one command, like "/start" or "/help@some_bot". "/2 пиццы" is an order, not a command
+const COMMAND = /^\/[a-z0-9_]+(@\w+)?$/i;
+
 export type BotDeps = {
   deps: Deps;
   messenger: Messenger;
@@ -17,8 +20,8 @@ export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void
   }
   const { chatId, text } = update.message;
 
-  // telegram commands like /start are not orders, so they are answered without the model
-  if (text.startsWith("/")) {
+  // telegram commands are not orders, so they are answered without the model
+  if (COMMAND.test(text)) {
     await send(bot, chatId, WELCOME_REPLY);
     return;
   }
