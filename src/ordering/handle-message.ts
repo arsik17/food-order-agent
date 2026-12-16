@@ -10,7 +10,8 @@ import type { LlmProvider } from "../llm/types.ts";
 import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY } from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
-const HISTORY_LIMIT = 10;
+// questions and agent answers share the history with the order, so it has room for a few of them
+const HISTORY_LIMIT = 20;
 // a question needs one or two tools, so five model calls leave room without letting a stuck agent run on
 const AGENT_MAX_STEPS = 5;
 // a real order fits in a few hundred characters. a longer text costs money and gives a prompt injection more room

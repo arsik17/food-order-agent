@@ -49,7 +49,7 @@ Telegram ──► bot ──► handleMessage ──► model ──► decideO
 ```
 
 1. **Bot** ([src/bot.ts](src/bot.ts)). Takes an update from the Telegram webhook (or from long polling in local development). Each update id is stored, so a message Telegram resends is handled once.
-2. **Context** ([src/ordering/handle-message.ts](src/ordering/handle-message.ts)). Loads the menu, the customer and their last 10 messages from the past 30 minutes.
+2. **Context** ([src/ordering/handle-message.ts](src/ordering/handle-message.ts)). Loads the menu, the customer and their last 20 messages from the past 30 minutes.
 3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of seven shapes: order, ambiguous, not in menu, question, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
 4. **Rules** ([src/domain/order.ts](src/domain/order.ts)). Plain TypeScript with unit tests, no model: allergen checks against the profile and anything said in the conversation, a substitute from the same category with the most shared ingredients, which ingredients can actually be removed.
 5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
@@ -128,7 +128,7 @@ The first call with a new schema is slow while the API compiles it, so every run
 - The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
 - The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and in manual testing it once added a detail that is not in the data ("payment is chosen when ordering"). Tool calls work only with the Anthropic adapter for now.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
-- The model sees 10 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window.
+- The model sees 20 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window. Taking everything since the last finished order would fix that.
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
