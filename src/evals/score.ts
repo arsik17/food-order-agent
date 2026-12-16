@@ -1,0 +1,67 @@
+import type { Decision, OrderNote, RequestedItem } from "../domain/order.ts";
+
+export type Verdict =
+  | "ok"
+  | "wrong_status"
+  | "wrong_items"
+  | "wrong_quantity"
+  | "wrong_modifiers"
+  | "wrong_candidates"
+  | "wrong_allergens"
+  | "wrong_absent_items";
+
+export function score(actual: Decision, expected: Decision): Verdict {
+  if (expected.status !== actual.status) return "wrong_status";
+
+  if (actual.status === "confirm" || actual.status === "cancel" || actual.status === "not_order") return "ok";
+
+  // each check adds one field to the previous one, so the first check that fails names what went wrong
+  if (actual.status === "order") {
+    if (expected.status !== "order") return "wrong_status";
+    if (!sameLists(expected.items.map(dish), actual.items.map(dish))) return "wrong_items";
+    if (!sameLists(expected.items.map(dishWithQuantity), actual.items.map(dishWithQuantity))) return "wrong_quantity";
+    if (!sameLists(expected.items.map(fullLine), actual.items.map(fullLine))) return "wrong_modifiers";
+    if (!sameLists(expected.notes.map(note), actual.notes.map(note))) return "wrong_modifiers";
+    return "ok";
+  }
+
+  if (expected.status !== "clarify" || expected.reason !== actual.reason) return "wrong_status";
+
+  switch (actual.reason) {
+    case "ambiguous_item":
+      if (expected.reason !== "ambiguous_item") return "wrong_status";
+      return sameLists(expected.candidates, actual.candidates) ? "ok" : "wrong_candidates";
+    case "allergen_conflict":
+      if (expected.reason !== "allergen_conflict") return "wrong_status";
+      if (expected.menu_item_id !== actual.menu_item_id) return "wrong_items";
+      if (!sameLists(expected.allergens, actual.allergens)) return "wrong_allergens";
+      return sameLists(expected.candidates, actual.candidates) ? "ok" : "wrong_candidates";
+    // free text from the customer, so only the count is compared: "шаурму" and "шаурма" are the same answer
+    case "not_in_menu":
+      if (expected.reason !== "not_in_menu") return "wrong_status";
+      return expected.absent_items.length === actual.absent_items.length ? "ok" : "wrong_absent_items";
+    case "unknown_allergy":
+      if (expected.reason !== "unknown_allergy") return "wrong_status";
+      return expected.allergies.length === actual.allergies.length ? "ok" : "wrong_allergens";
+  }
+}
+
+function dish(item: RequestedItem): string {
+  return item.menu_item_id;
+}
+
+function dishWithQuantity(item: RequestedItem): string {
+  return `${item.menu_item_id}:${item.quantity}`;
+}
+
+function fullLine(item: RequestedItem): string {
+  return `${item.menu_item_id}:${item.quantity}:${item.removed_ingredients.toSorted().join("+")}`;
+}
+
+function note(entry: OrderNote): string {
+  return `${entry.type}:${entry.menu_item_id}:${entry.ingredient}`;
+}
+
+function sameLists(expected: string[], actual: string[]): boolean {
+  return expected.toSorted().join(",") === actual.toSorted().join(",");
+}
