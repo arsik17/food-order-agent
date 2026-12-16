@@ -5,7 +5,7 @@ import { createPgStore } from "./adapters/db/pg-store.ts";
 import { config } from "./config.ts";
 import { createAnthropicProvider } from "./llm/anthropic.ts";
 import { DEFAULT_MODEL } from "./llm/models.ts";
-import { handleMessage, type Deps } from "./ordering/handle-message.ts";
+import { UnknownRestaurantError, handleMessage, type Deps } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -59,6 +59,10 @@ const server = createServer(async (req, res) => {
   } catch (error) {
     if (error instanceof HttpError) {
       sendJson(res, error.status, { error: error.message });
+      return;
+    }
+    if (error instanceof UnknownRestaurantError) {
+      sendJson(res, 404, { error: error.message });
       return;
     }
     console.error(error);
