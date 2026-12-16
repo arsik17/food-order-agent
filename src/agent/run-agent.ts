@@ -1,0 +1,80 @@
+import type { DialogMessage } from "../domain/dialog.ts";
+import { buildUserContent } from "../extraction/prompt.ts";
+import { toLlmCall } from "../llm/call.ts";
+import type { ModelId } from "../llm/models.ts";
+import type { ChatMessage, LlmCall, LlmProvider, ToolResult } from "../llm/types.ts";
+import { AGENT_PROMPT_VERSION } from "./prompt.ts";
+import type { AgentTool } from "./tools.ts";
+
+export const AGENT_GAVE_UP_REPLY = "Не получилось найти ответ. Попробуйте, пожалуйста, спросить по-другому.";
+
+export type AgentOptions = {
+  provider: LlmProvider;
+  model: ModelId;
+  system: string;
+  history: DialogMessage[];
+  question: string;
+  tools: AgentTool[];
+  // the most model calls one question may take, so a model stuck in a loop cannot spend money forever
+  maxSteps: number;
+};
+
+export type AgentRun = {
+  reply: string;
+  // every model call of this question, for the llm_calls log
+  calls: LlmCall[];
+  // every tool the model asked for, in order, for logs and evals
+  toolCalls: { name: string; isError: boolean }[];
+};
+
+export async function runAgent(options: AgentOptions): Promise<AgentRun> {
+  const messages: ChatMessage[] = [{ role: "user", content: buildUserContent(options.history, options.question) }];
+  const calls: LlmCall[] = [];
+  const toolCalls: AgentRun["toolCalls"] = [];
+
+  for (let step = 0; step < options.maxSteps; step++) {
+    const result = await options.provider.complete({
+      model: options.model,
+      system: options.system,
+      messages,
+      tools: options.tools,
+    });
+
+    calls.push(toLlmCall(options.provider, options.model, AGENT_PROMPT_VERSION, result));
+
+    if (result.stopReason === "end") {
+      return { reply: result.text, calls, toolCalls };
+    }
+
+    if (result.stopReason !== "tool_use") return { reply: AGENT_GAVE_UP_REPLY, calls, toolCalls };
+
+    messages.push({
+      role: "assistant",
+      content: result.text,
+      toolCalls: result.toolCalls,
+      providerData: result.providerData,
+    });
+
+    const results: ToolResult[] = [];
+    for (const call of result.toolCalls) {
+      const tool = options.tools.find((candidate) => candidate.name === call.name);
+      if (!tool) {
+        toolCalls.push({ name: call.name, isError: true });
+        results.push({ callId: call.id, content: `unknown tool ${call.name}`, isError: true });
+        continue;
+      }
+      try {
+        const content = await tool.run(call.input);
+        toolCalls.push({ name: tool.name, isError: false });
+        results.push({ callId: call.id, content });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        toolCalls.push({ name: tool.name, isError: true });
+        results.push({ callId: call.id, content: message, isError: true });
+      }
+    }
+    messages.push({ role: "tool", results });
+  }
+
+  return { reply: AGENT_GAVE_UP_REPLY, calls, toolCalls };
+}
