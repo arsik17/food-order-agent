@@ -17,6 +17,7 @@ export type CustomerRequest =
   | ({ status: "ambiguous"; candidates: string[] } & MentionedAllergies)
   | ({ status: "not_in_menu"; absent_items: string[] } & MentionedAllergies)
   | { status: "not_order" }
+  | { status: "question" }
   | { status: "confirm" }
   | { status: "cancel" };
 
@@ -41,12 +42,18 @@ export type Decision =
   | { status: "clarify"; reason: "not_in_menu"; absent_items: string[] }
   | { status: "clarify"; reason: "unknown_allergy"; allergies: string[] }
   | { status: "not_order" }
+  | { status: "question" }
   | { status: "confirm" }
   | { status: "cancel" };
 
 export function decideOrder(request: CustomerRequest, menu: MenuItem[], customerAllergies: Allergen[]): Decision {
-  // these carry no items, the service handles them against the pending order
-  if (request.status === "not_order" || request.status === "confirm" || request.status === "cancel") {
+  // these carry no items: the service handles them against the pending order or hands them to the agent
+  if (
+    request.status === "not_order" ||
+    request.status === "question" ||
+    request.status === "confirm" ||
+    request.status === "cancel"
+  ) {
     return { status: request.status };
   }
 

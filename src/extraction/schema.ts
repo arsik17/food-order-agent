@@ -33,6 +33,9 @@ export function buildExtractionSchema(menuItemIds: string[]) {
       status: z.literal("not_order"),
     }),
     z.object({
+      status: z.literal("question"),
+    }),
+    z.object({
       status: z.literal("confirm"),
     }),
     z.object({

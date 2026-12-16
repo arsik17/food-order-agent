@@ -37,6 +37,10 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     return found;
   };
 
+  if (decision.status === "question") {
+    throw new Error("a question is answered by the agent, not by a fixed reply");
+  }
+
   if (decision.status === "not_order") {
     return "Я принимаю заказы еды. Напишите, что хотите заказать.";
   }

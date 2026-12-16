@@ -46,6 +46,7 @@ const decisionSchema = z.union([
     allergies: z.array(z.string()).min(1),
   }),
   z.object({ status: z.literal("not_order") }),
+  z.object({ status: z.literal("question") }),
   z.object({ status: z.literal("confirm") }),
   z.object({ status: z.literal("cancel") }),
 ]) satisfies z.ZodType<Decision>;

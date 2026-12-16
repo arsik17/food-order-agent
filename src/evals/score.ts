@@ -13,7 +13,13 @@ export type Verdict =
 export function score(actual: Decision, expected: Decision): Verdict {
   if (expected.status !== actual.status) return "wrong_status";
 
-  if (actual.status === "confirm" || actual.status === "cancel" || actual.status === "not_order") return "ok";
+  if (
+    actual.status === "confirm" ||
+    actual.status === "cancel" ||
+    actual.status === "not_order" ||
+    actual.status === "question"
+  )
+    return "ok";
 
   // each check adds one field to the previous one, so the first check that fails names what went wrong
   if (actual.status === "order") {
