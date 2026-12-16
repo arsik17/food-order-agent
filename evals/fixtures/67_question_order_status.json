@@ -1,0 +1,14 @@
+{
+  "id": "67_question_order_status",
+  "tags": [
+    "question"
+  ],
+  "history": [],
+  "message": "где мой заказ? уже час жду",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}

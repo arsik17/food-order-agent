@@ -1,0 +1,14 @@
+{
+  "id": "66_question_price",
+  "tags": [
+    "question"
+  ],
+  "history": [],
+  "message": "сколько стоит пепперони?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}

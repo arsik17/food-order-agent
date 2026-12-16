@@ -1,0 +1,14 @@
+{
+  "id": "70_thanks_is_not_question",
+  "tags": [
+    "not_order"
+  ],
+  "history": [],
+  "message": "спасибо, все вкусно было!",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "not_order"
+  }
+}

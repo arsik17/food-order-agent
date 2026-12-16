@@ -1,7 +1,8 @@
 {
   "id": "59_like_last_time",
   "tags": [
-    "hard"
+    "hard",
+    "question"
   ],
   "history": [],
   "message": "как в прошлый раз",
@@ -9,6 +10,6 @@
     "allergies": []
   },
   "expected": {
-    "status": "not_order"
+    "status": "question"
   }
 }

@@ -1,8 +1,9 @@
 {
   "id": "37_dialog_question_is_not_confirm",
   "tags": [
+    "dialog",
     "hard",
-    "dialog"
+    "question"
   ],
   "history": [
     {
@@ -19,6 +20,6 @@
     "allergies": []
   },
   "expected": {
-    "status": "not_order"
+    "status": "question"
   }
 }

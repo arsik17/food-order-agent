@@ -1,0 +1,24 @@
+{
+  "id": "71_dialog_question_keeps_order_waiting",
+  "tags": [
+    "question",
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две маргариты"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nМаргарита x2, 5800 тг\nИтого: 5800 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "а сколько ждать в Медеуский?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}

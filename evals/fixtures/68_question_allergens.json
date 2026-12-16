@@ -1,0 +1,14 @@
+{
+  "id": "68_question_allergens",
+  "tags": [
+    "question"
+  ],
+  "history": [],
+  "message": "а у вас есть что-нибудь без глютена?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}
