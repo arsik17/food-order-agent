@@ -1,0 +1,45 @@
+{
+  "id": "51_dialog_take_offered_replacement",
+  "tags": [
+    "dialog",
+    "allergy"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "плов и айран"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x1, 2400 тг\nАйран 0.5 x1, 600 тг\nИтого: 3000 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    },
+    {
+      "role": "customer",
+      "text": "у меня аллергия на молоко"
+    },
+    {
+      "role": "bot",
+      "text": "В блюде «Айран 0.5» есть молоко. Могу предложить: Coca-Cola 0.5 или Вода без газа 0.5. Заменить или убрать «Айран 0.5» из заказа?"
+    }
+  ],
+  "message": "давай колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
