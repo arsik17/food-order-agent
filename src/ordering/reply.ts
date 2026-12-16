@@ -2,6 +2,7 @@ import type { Allergen, MenuItem } from "../domain/menu.ts";
 import type { Decision, OrderNote } from "../domain/order.ts";
 
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
+export const ERROR_REPLY = "Что-то пошло не так. Попробуйте, пожалуйста, еще раз чуть позже.";
 export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
 
 const ALLERGEN_NAMES: Record<Allergen, string> = {

@@ -1,11 +1,11 @@
+import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import pg from "pg";
 import { z } from "zod";
-import { createPgStore } from "./adapters/db/pg-store.ts";
+import { createTelegramClient, parseUpdate } from "./adapters/telegram.ts";
+import { createApp } from "./app.ts";
+import { answer } from "./bot.ts";
 import { config } from "./config.ts";
-import { createAnthropicProvider } from "./llm/anthropic.ts";
-import { DEFAULT_MODEL } from "./llm/models.ts";
-import { UnknownRestaurantError, handleMessage, type Deps } from "./ordering/handle-message.ts";
+import { UnknownRestaurantError, handleMessage } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -24,38 +24,18 @@ class HttpError extends Error {
   }
 }
 
-const db = new pg.Pool({ connectionString: config.DATABASE_URL });
-const deps: Deps = {
-  store: createPgStore(db),
-  provider: createAnthropicProvider(config.ANTHROPIC_API_KEY),
-  model: DEFAULT_MODEL,
-};
+const { deps } = createApp();
+const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramClient(config.TELEGRAM_BOT_TOKEN) : null;
 
 const server = createServer(async (req, res) => {
   try {
-    if (req.method !== "POST" || req.url !== "/message") {
+    if (req.method === "POST" && req.url === "/message") {
+      await handleTestMessage(req, res);
+    } else if (req.method === "POST" && req.url === "/telegram") {
+      await handleTelegramWebhook(req, res);
+    } else {
       throw new HttpError(404, "not found");
     }
-
-    const raw = await readBody(req);
-    let body: unknown;
-    try {
-      body = JSON.parse(raw);
-    } catch {
-      throw new HttpError(400, "body is not valid json");
-    }
-
-    const parsed = messageBodySchema.safeParse(body);
-    if (!parsed.success) {
-      throw new HttpError(400, z.prettifyError(parsed.error));
-    }
-
-    const { restaurant_id, chat_id, text } = parsed.data;
-    const result = await handleMessage(deps, { restaurantId: restaurant_id, chatId: chat_id, text });
-
-    sendJson(res, 200, result.ok
-      ? { ok: true, reply: result.reply, decision: result.decision, order_id: result.orderId }
-      : { ok: false, reply: result.reply, error: result.error });
   } catch (error) {
     if (error instanceof HttpError) {
       sendJson(res, error.status, { error: error.message });
@@ -73,6 +53,52 @@ const server = createServer(async (req, res) => {
 server.listen(config.PORT, "127.0.0.1", () => {
   console.log(`listening on http://localhost:${config.PORT}`);
 });
+
+// for trying the bot with curl, without a messenger
+async function handleTestMessage(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const parsed = messageBodySchema.safeParse(await readJson(req));
+  if (!parsed.success) {
+    throw new HttpError(400, z.prettifyError(parsed.error));
+  }
+  const { restaurant_id, chat_id, text } = parsed.data;
+  const result = await handleMessage(deps, { restaurantId: restaurant_id, chatId: chat_id, text });
+  sendJson(res, 200, result.ok
+    ? { ok: true, reply: result.reply, decision: result.decision, order_id: result.orderId }
+    : { ok: false, reply: result.reply, error: result.error });
+}
+
+async function handleTelegramWebhook(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!telegram || !config.TELEGRAM_WEBHOOK_SECRET) {
+    throw new HttpError(404, "not found");
+  }
+  if (!sameSecret(req.headers["x-telegram-bot-api-secret-token"], config.TELEGRAM_WEBHOOK_SECRET)) {
+    throw new HttpError(401, "unauthorized");
+  }
+  const update = parseUpdate(await readJson(req));
+  if (update.message) {
+    await answer(deps, telegram, config.TELEGRAM_RESTAURANT_ID, update.message);
+  }
+  sendJson(res, 200, { ok: true });
+}
+
+// compares in constant time, so the answer time does not hint how much of the secret was right
+function sameSecret(received: string | string[] | undefined, expected: string): boolean {
+  if (typeof received !== "string") {
+    return false;
+  }
+  const a = Buffer.from(received);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+async function readJson(req: IncomingMessage): Promise<unknown> {
+  const raw = await readBody(req);
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new HttpError(400, "body is not valid json");
+  }
+}
 
 async function readBody(req: IncomingMessage): Promise<string> {
   const chunks: Buffer[] = [];
