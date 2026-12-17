@@ -11,21 +11,31 @@ import { buildExtractionSchema, type Extraction } from "./schema.ts";
 export type ExtractionOutcome =
   { ok: true; extraction: Extraction; call: LlmCall } | { ok: false; error: string; call: LlmCall };
 
+export type ExtractionRequest = {
+  // the whole menu: every dish id in it is a valid answer
+  menu: MenuItem[];
+  message: string;
+  history?: DialogMessage[];
+  // for a large menu: only these dishes are shown to the model, sent with the message
+  foundDishes?: MenuItem[];
+};
+
 export async function extractOrder(
   provider: LlmProvider,
   model: ModelId,
-  menu: MenuItem[],
-  message: string,
-  history: DialogMessage[] = [],
+  request: ExtractionRequest,
 ): Promise<ExtractionOutcome> {
+  const { menu, message, history = [], foundDishes } = request;
+  // built from the whole menu even when only found dishes are shown: the schema is part of the cached prompt,
+  // so a schema that changed with every search would turn the cache off
   const schema = buildExtractionSchema(menu.map((item) => item.id));
 
   const result = await provider.complete({
     model,
-    system: buildSystemPrompt(menu),
+    system: foundDishes ? buildSystemPrompt(menu, "message") : buildSystemPrompt(menu, "system"),
     // history goes inside one user turn instead of alternating roles: the bot's replies are plain text,
     // while this model only answers with json, and some providers require strict role order
-    messages: [{ role: "user", content: buildUserContent(history, message) }],
+    messages: [{ role: "user", content: buildUserContent(history, message, foundDishes ?? null) }],
     outputSchema: schema,
   });
 

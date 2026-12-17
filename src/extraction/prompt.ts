@@ -1,9 +1,9 @@
 import type { DialogMessage } from "../domain/dialog.ts";
 import { ALLERGENS, type MenuItem } from "../domain/menu.ts";
 
-export const PROMPT_VERSION = "v8";
+export const PROMPT_VERSION = "v9";
 
-const RULES = `You turn the latest message from a food delivery customer into a structured request matched to the restaurant menu below.
+const RULES = `You turn the latest message from a food delivery customer into a structured request matched to the restaurant menu.
 
 You only interpret the message. Prices, availability, allergy checks and substitutions are handled by the system after you, so do not do them yourself. Precision matters more than helpfulness: a wrong dish in an order is worse than asking the customer to clarify.
 
@@ -59,19 +59,38 @@ The input may start with earlier messages between the customer and the bot, olde
 - If an allergy does not fit any code, put it in other_allergies in the customer's words.
 - Do not change the order because of an allergy. Report it, and the system will check the dishes.
 
-## Menu
+## Menu`;
 
-One item per line: id | name | category | ingredients`;
+const FULL_MENU = "The whole menu, one item per line: id | name | category | ingredients";
 
-export function buildSystemPrompt(items: MenuItem[]): string {
-  const lines = items.map((item) => `${item.id} | ${item.name} | ${item.category} | ${item.ingredients.join(", ")}`);
-  return `${RULES}\n${lines.join("\n")}`;
+// a large menu does not fit, so the dishes found for this message come with it, and the rules above stay
+// the same for every message and can be cached
+const FOUND_DISHES =
+  "The menu is large, so each message comes with the dishes found for it, one per line: " +
+  "id | name | category | ingredients. Treat that list as the menu: a dish that is not in it is not on the menu.";
+
+function menuLines(items: MenuItem[]): string {
+  return items
+    .map((item) => `${item.id} | ${item.name} | ${item.category} | ${item.ingredients.join(", ")}`)
+    .join("\n");
 }
 
-export function buildUserContent(history: DialogMessage[], message: string): string {
+// "system" puts the whole menu into the cached system prompt, "message" sends found dishes with the message
+export type MenuPlacement = "system" | "message";
+
+export function buildSystemPrompt(items: MenuItem[], placement: MenuPlacement = "system"): string {
+  return placement === "system" ? `${RULES}\n\n${FULL_MENU}\n${menuLines(items)}` : `${RULES}\n\n${FOUND_DISHES}`;
+}
+
+export function buildUserContent(
+  history: DialogMessage[],
+  message: string,
+  foundDishes: MenuItem[] | null = null,
+): string {
+  const menu = foundDishes ? `Dishes found for this message:\n${menuLines(foundDishes)}\n\n` : "";
   if (history.length === 0) {
-    return message;
+    return foundDishes ? `${menu}Latest customer message:\n${message}` : message;
   }
   const earlier = history.map((entry) => `${entry.role}: ${entry.text}`).join("\n");
-  return `Earlier messages:\n${earlier}\n\nLatest customer message:\n${message}`;
+  return `${menu}Earlier messages:\n${earlier}\n\nLatest customer message:\n${message}`;
 }

@@ -16,5 +16,5 @@ if (!(model in MODELS)) {
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8")));
 const provider = createAnthropicProvider(config.ANTHROPIC_API_KEY);
 
-const outcome = await extractOrder(provider, model as ModelId, menu.items, message);
+const outcome = await extractOrder(provider, model as ModelId, { menu: menu.items, message });
 console.log(JSON.stringify(outcome, null, 2));

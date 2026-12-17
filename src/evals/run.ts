@@ -34,7 +34,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
   // the first call with a new schema waits while the api compiles it, which would spoil the latency numbers
   const [first] = fixtures;
   if (first) {
-    await extractOrder(provider, model, menu, first.message, first.history);
+    await extractOrder(provider, model, { menu, message: first.message, history: first.history });
   }
 
   const cases = Array.from({ length: options.runs }, (_, run) =>
@@ -42,7 +42,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
   ).flat();
 
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
-    const outcome = await extractOrder(provider, model, menu, fixture.message, fixture.history);
+    const outcome = await extractOrder(provider, model, { menu, message: fixture.message, history: fixture.history });
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
