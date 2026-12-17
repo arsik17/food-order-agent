@@ -41,6 +41,7 @@ function restaurantSql(paths: { menu: string; restaurant: string }): string {
       textArray(item.removable),
       textArray(item.allergens),
       quote(JSON.stringify(embeddings.vectors[item.id])),
+      quote(embeddings.model),
     ].join(", "),
   );
 
@@ -59,7 +60,7 @@ function restaurantSql(paths: { menu: string; restaurant: string }): string {
 insert into delivery_zones (restaurant_id, district, minutes, fee) values
 ${zones.join(",\n")};
 
-insert into menu_items (id, restaurant_id, name, category, price, ingredients, removable, allergens, embedding) values
+insert into menu_items (id, restaurant_id, name, category, price, ingredients, removable, allergens, embedding, embedding_model) values
 ${rows.map((row) => `  (${row})`).join(",\n")};
 `;
 }

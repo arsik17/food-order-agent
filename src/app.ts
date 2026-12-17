@@ -3,6 +3,7 @@ import { createPgMenuIndex } from "./adapters/db/menu-repo.ts";
 import { createPgStore } from "./adapters/db/pg-store.ts";
 import { createPgUpdateLog } from "./adapters/db/update-log.ts";
 import { config } from "./config.ts";
+import { EMBEDDING_MODEL } from "./llm/embeddings.ts";
 import { MODELS } from "./llm/models.ts";
 import { createOpenAiEmbedder } from "./llm/openai-embedder.ts";
 import { createProvider } from "./llm/providers.ts";
@@ -27,7 +28,7 @@ export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chat
     ...(config.OPENAI_API_KEY && {
       menuSearch: {
         embedder: createOpenAiEmbedder(config.OPENAI_API_KEY),
-        index: createPgMenuIndex(db),
+        index: createPgMenuIndex(db, EMBEDDING_MODEL),
         ...MENU_SEARCH,
       },
     }),
