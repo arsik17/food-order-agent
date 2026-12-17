@@ -1,0 +1,47 @@
+{
+  "id": "L80_add_dish_with_allergen",
+  "tags": [
+    "live_chat",
+    "allergy",
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две пепперони острые и колу, аллергия на орехи"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПепперони острая x2, 7000 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 7700 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "добавь еще пахлаву",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_dessert_baklava",
+    "allergens": [
+      "nuts"
+    ],
+    "candidates": [
+      "big_dessert_napoleon",
+      "big_dessert_medovik",
+      "big_dessert_chak_chak"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_spicy",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ]
+  }
+}

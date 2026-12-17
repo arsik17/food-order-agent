@@ -1,0 +1,31 @@
+{
+  "id": "L79_vague_nut_dish",
+  "tags": [
+    "live_chat",
+    "ambiguous"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "две пепперони острые и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПепперони острая x2, 7000 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 7700 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "добавь еще блюдо с орехами",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "big_pizza_pesto_chicken",
+      "big_hot_pasta_pesto",
+      "big_dessert_brownie",
+      "big_dessert_baklava"
+    ]
+  }
+}

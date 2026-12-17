@@ -1,0 +1,28 @@
+{
+  "id": "L78_order_with_question",
+  "tags": [
+    "live_chat",
+    "question"
+  ],
+  "history": [],
+  "message": "две пепперони острые и колу, и через сколько привезете в Медеуский?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_spicy",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
