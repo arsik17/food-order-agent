@@ -518,6 +518,27 @@ describe("handleMessage", () => {
     assert.match(result.reply, /Coca-Cola 0\.5 x1, 700 тг/);
   });
 
+  test("cancels the order shown before when the changed one falls under the minimum", async () => {
+    const { store, resolved } = fakeStore({
+      restaurant: { ...restaurant, opens_at: "00:00", closes_at: "00:00" },
+      pendingOrderId: "order-7",
+    });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+
+    await handleMessage(
+      { store, provider: fakeProvider(reply), model: "claude-haiku-5-5" },
+      { ...message, text: "убери один плов" },
+    );
+
+    assert.deepEqual(resolved, ["cancelled"]);
+  });
+
   test("does not save an order while the restaurant is closed", async () => {
     const { store, saved, messages } = fakeStore({ restaurant });
     const reply = JSON.stringify({

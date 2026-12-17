@@ -128,8 +128,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
     }
-    // an order under the minimum is not saved, so a "yes" cannot confirm it before something is added
+    // an order under the minimum is not saved, so a "yes" cannot confirm it before something is added.
+    // the order shown before it no longer matches what the customer wants, so it is cancelled
     if (decision.status === "order" && orderTotal(decision.items, menu) < info.min_order) {
+      await store.cancelPendingOrder(scope, since);
       await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
       const reply = belowMinimumReply(decision.items, menu, info.min_order);
       await store.saveMessage(scope, { role: "bot", text: reply });
