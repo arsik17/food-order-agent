@@ -1,0 +1,24 @@
+{
+  "id": "open-now-day",
+  "tags": [
+    "info",
+    "time"
+  ],
+  "history": [],
+  "question": "вы сейчас работаете?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "да",
+        "открыт"
+      ]
+    ],
+    "must_not_include": [
+      "закрыт"
+    ]
+  }
+}

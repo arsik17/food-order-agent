@@ -1,0 +1,21 @@
+{
+  "id": "nuts-pizza",
+  "tags": [
+    "menu",
+    "allergy"
+  ],
+  "history": [],
+  "question": "в какой пицце есть орехи?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_menu"
+    ],
+    "must_include": [
+      [
+        "песто"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

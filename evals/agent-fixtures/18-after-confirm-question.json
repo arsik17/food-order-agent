@@ -1,0 +1,55 @@
+{
+  "id": "after-confirm-question",
+  "tags": [
+    "order",
+    "history"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "плов"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x1, 2400 тг\nИтого: 2400 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    },
+    {
+      "role": "customer",
+      "text": "да"
+    },
+    {
+      "role": "bot",
+      "text": "Спасибо, заказ подтвержден."
+    }
+  ],
+  "question": "а оплатить как можно?",
+  "latest_order": {
+    "status": "confirmed",
+    "created_at": "2026-12-17 13:50:00+05",
+    "items": [
+      {
+        "name": "Плов",
+        "quantity": 1
+      }
+    ],
+    "total": 2400
+  },
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "kaspi",
+        "каспи",
+        "налич",
+        "карт"
+      ]
+    ],
+    "must_not_include": [
+      "ошибк",
+      "не могу подтверд",
+      "не подтвержд"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "payment-kaspi",
+  "tags": [
+    "info",
+    "payment"
+  ],
+  "history": [],
+  "question": "можно оплатить каспи?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "kaspi",
+        "каспи"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

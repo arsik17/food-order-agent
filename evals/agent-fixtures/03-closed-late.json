@@ -1,0 +1,29 @@
+{
+  "id": "closed-late",
+  "tags": [
+    "info",
+    "time"
+  ],
+  "history": [],
+  "question": "вы сейчас открыты?",
+  "latest_order": null,
+  "now": "2026-12-17T23:30:00+05:00",
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "закрыт",
+        "не открыт",
+        "не работаем",
+        "уже не",
+        "сейчас нет"
+      ]
+    ],
+    "must_not_include": [
+      "заказ на завтра",
+      "закажите на завтра"
+    ]
+  }
+}

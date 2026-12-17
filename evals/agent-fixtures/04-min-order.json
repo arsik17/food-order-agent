@@ -1,0 +1,21 @@
+{
+  "id": "min-order",
+  "tags": [
+    "info"
+  ],
+  "history": [],
+  "question": "какая минимальная сумма заказа?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "3000",
+        "3 000"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

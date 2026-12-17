@@ -1,0 +1,21 @@
+{
+  "id": "price",
+  "tags": [
+    "menu"
+  ],
+  "history": [],
+  "question": "сколько стоит пепперони?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_menu"
+    ],
+    "must_include": [
+      [
+        "3400",
+        "3 400"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

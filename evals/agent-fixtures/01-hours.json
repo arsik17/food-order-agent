@@ -1,0 +1,22 @@
+{
+  "id": "hours",
+  "tags": [
+    "info"
+  ],
+  "history": [],
+  "question": "до скольки работаете?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "23:00",
+        "23.00",
+        "23 часов"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

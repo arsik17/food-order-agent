@@ -1,0 +1,21 @@
+{
+  "id": "payment-online",
+  "tags": [
+    "info",
+    "payment"
+  ],
+  "history": [],
+  "question": "можно оплатить картой онлайн заранее?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "курьер"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

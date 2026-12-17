@@ -1,0 +1,26 @@
+{
+  "id": "two-facts",
+  "tags": [
+    "menu",
+    "delivery"
+  ],
+  "history": [],
+  "question": "сколько стоит плов и сколько ждать доставку в Бостандыкский?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_menu",
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "2400",
+        "2 400"
+      ],
+      [
+        "40"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

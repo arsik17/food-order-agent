@@ -1,0 +1,22 @@
+{
+  "id": "status-none",
+  "tags": [
+    "order"
+  ],
+  "history": [],
+  "question": "где мой заказ?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_order_status"
+    ],
+    "must_include": [
+      [
+        "нет"
+      ]
+    ],
+    "must_not_include": [
+      "подтвержден"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "delivery-fee",
+  "tags": [
+    "delivery"
+  ],
+  "history": [],
+  "question": "доставка в Алатауский платная?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_restaurant_info"
+    ],
+    "must_include": [
+      [
+        "1000",
+        "1 000"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "repeat-last",
+  "tags": [
+    "order"
+  ],
+  "history": [],
+  "question": "хочу как в прошлый раз",
+  "latest_order": {
+    "status": "confirmed",
+    "created_at": "2026-12-10 19:20:00+05",
+    "items": [
+      {
+        "name": "Маргарита",
+        "quantity": 2
+      },
+      {
+        "name": "Coca-Cola 0.5",
+        "quantity": 1
+      }
+    ],
+    "total": 6500
+  },
+  "expected": {
+    "tools": [
+      "get_order_status"
+    ],
+    "must_include": [
+      [
+        "маргарит"
+      ],
+      [
+        "coca",
+        "кол"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

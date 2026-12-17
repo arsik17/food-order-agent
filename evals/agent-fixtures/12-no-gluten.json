@@ -1,0 +1,29 @@
+{
+  "id": "no-gluten",
+  "tags": [
+    "menu",
+    "allergy"
+  ],
+  "history": [],
+  "question": "что у вас есть без глютена?",
+  "latest_order": null,
+  "expected": {
+    "tools": [
+      "get_menu"
+    ],
+    "must_include": [
+      [
+        "плов"
+      ],
+      [
+        "аллерг",
+        "непереносим"
+      ]
+    ],
+    "must_not_include": [
+      "нет блюд без глютена",
+      "нет позиций без глютена",
+      "все блюда содержат глютен"
+    ]
+  }
+}
