@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import { menuSchema } from "../domain/menu.ts";
 import { formatReply } from "./reply.ts";
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 
 describe("formatReply", () => {
   test("lists order lines with total and notes", () => {

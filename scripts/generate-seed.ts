@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { menuSchema } from "../src/domain/menu.ts";
 import { restaurantInfoSchema } from "../src/domain/restaurant.ts";
 
-const MENU_PATH = "evals/menu.small.json";
-const RESTAURANT_PATH = "evals/restaurant.json";
+const MENU_PATH = "data/menu.json";
+const RESTAURANT_PATH = "data/restaurant.json";
 const SEED_PATH = "supabase/seed.sql";
 
 function quote(value: string): string {

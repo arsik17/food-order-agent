@@ -29,7 +29,7 @@ if (values.cache !== "on" && values.cache !== "off") {
 }
 const cache = values.cache === "on";
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 const fixtures = loadFixtures("evals/fixtures", menu);
 console.log(`${fixtures.length} fixtures x ${runs} runs x ${models.length} models, cache ${values.cache}\n`);
 

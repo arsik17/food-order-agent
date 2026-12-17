@@ -10,7 +10,7 @@ if (files.length === 0) {
   throw new Error("usage: npm run eval:report -- evals/results/<file>.json [...]");
 }
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 const fixtures = new Map(loadFixtures("evals/fixtures", menu).map((fixture) => [fixture.id, fixture]));
 
 type SavedRun = { runs: number; results: Record<string, CaseResult[]> };

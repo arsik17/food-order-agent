@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import { type Allergen, menuSchema } from "./menu.ts";
 import { type CustomerRequest, decideOrder } from "./order.ts";
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 
 function order(
   items: [id: string, quantity: number, removed?: string[]][],

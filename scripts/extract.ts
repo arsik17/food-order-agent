@@ -13,7 +13,7 @@ if (!(model in MODELS)) {
   throw new Error(`unknown model ${model}, expected one of: ${Object.keys(MODELS).join(", ")}`);
 }
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8")));
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8")));
 const provider = createAnthropicProvider(config.ANTHROPIC_API_KEY);
 
 const outcome = await extractOrder(provider, model as ModelId, menu.items, message);

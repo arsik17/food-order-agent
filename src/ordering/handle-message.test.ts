@@ -9,8 +9,8 @@ import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./han
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("evals/menu.small.json", "utf8"))).items;
-const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("evals/restaurant.json", "utf8")));
+const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
+const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("data/restaurant.json", "utf8")));
 
 // the provider answers with fixed text, so no model is called. requests are kept to check what the model was sent
 function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] = "end") {
