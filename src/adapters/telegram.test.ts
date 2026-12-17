@@ -40,6 +40,23 @@ describe("telegram client", () => {
     ]);
   });
 
+  test("sets the webhook with its secret and only message updates", async () => {
+    const calls: { url: string; body: unknown }[] = [];
+    const fakeFetch = (async (url: string, init: RequestInit) => {
+      calls.push({ url, body: JSON.parse(String(init.body)) });
+      return new Response(JSON.stringify({ ok: true, result: true }));
+    }) as typeof fetch;
+
+    await createTelegramClient("TOKEN", fakeFetch).setWebhook("https://bot.example/telegram", "s".repeat(32));
+
+    assert.deepEqual(calls, [
+      {
+        url: "https://api.telegram.org/botTOKEN/setWebhook",
+        body: { url: "https://bot.example/telegram", secret_token: "s".repeat(32), allowed_updates: ["message"] },
+      },
+    ]);
+  });
+
   test("throws when telegram says the call failed", async () => {
     const fakeFetch = (async () =>
       new Response(JSON.stringify({ ok: false, description: "chat not found" }))) as typeof fetch;

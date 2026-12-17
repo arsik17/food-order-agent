@@ -29,6 +29,10 @@ export function parseUpdate(body: unknown): IncomingUpdate {
 
 export type TelegramClient = Messenger & {
   getUpdates(offset: number, timeoutSeconds: number, signal?: AbortSignal): Promise<IncomingUpdate[]>;
+  // telegram sends the secret in a header of every webhook call, so the server can drop calls from anyone else
+  setWebhook(url: string, secret: string): Promise<void>;
+  // needed before long polling again: telegram refuses getUpdates while a webhook is set
+  deleteWebhook(): Promise<void>;
 };
 
 export function createTelegramClient(token: string, fetchFn: typeof fetch = fetch): TelegramClient {
@@ -57,6 +61,12 @@ export function createTelegramClient(token: string, fetchFn: typeof fetch = fetc
         signal,
       );
       return z.array(z.unknown()).parse(result).map(parseUpdate);
+    },
+    async setWebhook(url, secret) {
+      await call("setWebhook", { url, secret_token: secret, allowed_updates: ["message"] });
+    },
+    async deleteWebhook() {
+      await call("deleteWebhook", {});
     },
   };
 }

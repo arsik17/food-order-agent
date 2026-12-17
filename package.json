@@ -20,7 +20,8 @@
     "menu:embed": "node --env-file=.env scripts/embed-menu.ts",
     "eval:search": "node --env-file=.env scripts/eval-search.ts",
     "eval:embeddings": "node --env-file=.env scripts/eval-embeddings.ts",
-    "test:db": "node --env-file-if-exists=.env --test --test-concurrency=1 'src/**/*.integration.ts'"
+    "test:db": "node --env-file-if-exists=.env --test --test-concurrency=1 'src/**/*.integration.ts'",
+    "telegram:webhook": "node --env-file-if-exists=.env scripts/telegram-webhook.ts"
   },
   "type": "module",
   "private": true,
