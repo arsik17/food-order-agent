@@ -46,9 +46,9 @@ The demo restaurant has 16 dishes. To see what changes with a real menu, there i
 
 A menu above 100 dishes is searched before the model call:
 
-1. Every dish is embedded once from its name, category and ingredients with `text-embedding-3-large`, 256 numbers per dish, and stored in a pgvector column. `npm run menu:embed` does it after a menu change.
+1. Every dish is embedded once from its name, category, ingredients and allergens with `text-embedding-3-large`, 256 numbers per dish, and stored in a pgvector column. After a menu change `npm run menu:embed` makes the vectors and `npm run menu:upload` writes them into the database `DATABASE_URL` points at.
 2. The message is embedded together with the bot's last message, so "да" or "острые" still finds the dishes being talked about. Every word and pair of words of the customer's messages is embedded too, all in one API call.
-3. One SQL statement finds the 20 dishes closest to the whole message and the 5 closest to each word window. On average the model sees 29 dishes instead of 262. The JSON schema of the answer is still built from the whole menu, and the order is checked against the whole menu.
+3. One SQL statement finds the 20 dishes closest to the whole message and the 5 closest to each word window. On average the model sees 30 dishes instead of 262. The JSON schema of the answer is still built from the whole menu, and the order is checked against the whole menu.
 
 What I measured, with Haiku and prompt v10:
 
@@ -72,12 +72,12 @@ How to build the queries, measured with `npm run eval:search` on the search alon
 
 | Queries                                 | Recall | Fixtures with a missed dish | Dishes shown |
 | --------------------------------------- | ------ | --------------------------- | ------------ |
-| the whole message                       | 89.7%  | 13                          | 20           |
-| split by commas and "и"                 | 97.9%  | 3                           | 22           |
-| split, plus Kazakh "мен", "пен", "және" | 98.7%  | 2                           | 23           |
-| word windows, 5 dishes each (the bot)   | 100%   | 0                           | 29           |
+| the whole message                       | 88.5%  | 15                          | 20           |
+| split by commas and "и"                 | 98.0%  | 3                           | 23           |
+| split, plus Kazakh "мен", "пен", "және" | 98.8%  | 2                           | 23           |
+| word windows, 5 dishes each (the bot)   | 100%   | 0                           | 30           |
 
-One query for "пепперони острые и колу" finds pizzas and loses the cola. Splitting by commas and conjunctions helped, but voice text has neither, and "три чизбургера две колы" still lost the cola. Searching every word and pair of words needs no punctuation and works the same for Kazakh.
+One query for "пепперони острые и колу" finds pizzas and loses the cola. Splitting by commas and conjunctions helped, but voice text has neither, and "три чизбургера две колы" still lost the cola. Searching every word and pair of words needs no punctuation and works the same for Kazakh. The allergens went into the dish text after a live chat: "добавь блюдо с орехами" found baklava and brownie but not the pesto pizza, because "соус песто" alone does not say nuts. Now the search finds the pesto dishes too, yet the model still offers only the desserts: the menu lines in its prompt have no allergens on purpose, so that allergy decisions stay in code.
 
 Embedding models on the same search, `npm run eval:embeddings`:
 
@@ -210,7 +210,7 @@ npm run eval:embeddings                        # embedding models on the search 
 
 Each fixture in [evals/fixtures](evals/fixtures) and [evals/fixtures-large](evals/fixtures-large) is a message, an optional conversation history, the customer's allergy profile and the expected decision. Expected decisions were produced by running the domain rules on what an ideal model should return, then checked by hand.
 
-The scorer ([src/evals/score.ts](src/evals/score.ts)) compares the decision with the expected one and names the first thing that differs: status, dishes, quantities, modifiers, candidates, allergens, missing items. Order of lines does not matter. Free text from the customer, like the name of a dish that is not on the menu, is compared by count only, because "шаурму большую" and "шаурма большая" are the same answer.
+The scorer ([src/evals/score.ts](src/evals/score.ts)) compares the decision with the expected one and names the first thing that differs: status, dishes, quantities, modifiers, candidates, allergens, missing items. Order of lines does not matter. For an order that also asks a question, a fixture can say whether the model should notice it; a right order that drops the question counts as `missed_question`. Free text from the customer, like the name of a dish that is not on the menu, is compared by count only, because "шаурму большую" and "шаурма большая" are the same answer.
 
 The first call with a new schema is slow while the API compiles it, so every run starts with a warm-up call that is not counted.
 
@@ -233,6 +233,8 @@ The agent's answers are free text, so they are checked by rules ([src/evals/agen
 - Gemini and GPT-5.4 nano both said there are no dishes without gluten. Plov, fries and drinks have none. The check reported it as a missing fact, because the false claim was worded differently each time and no rule could list every wording.
 - GPT-5.4 nano offered to take an order for tomorrow when the restaurant was closed. The bot cannot do that. This one was caught as critical, because the fixture forbids it.
 - In an earlier run GPT-5.4 nano called `get_menu` five times in a row and hit the step limit, so the customer got the fallback reply instead of an answer.
+
+On the 262-dish menu, with `npm run eval:agent -- --menu large`, Haiku answered 7 of 7 menu questions in both runs. It used `search_menu` for "что у вас есть острое с курицей?" and prices, and `get_menu` with a category for "какие у вас супы?".
 
 Rules are cheap and give the same result every time, but they miss a wrong claim in new words and sometimes fail a right answer worded in an unexpected way. Two fixtures had to be widened after the first runs for that reason. A judge model that compares the reply with the tool results would catch the gluten case; it is not built yet.
 
