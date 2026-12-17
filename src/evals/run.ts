@@ -67,7 +67,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
 
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
     const { shown, outcome } = await extract(fixture);
-    const searched = { shownDishes: shown.length, recall: search ? recall(fixture.expected, shown) : null };
+    const searched = { shownDishes: shown.length, recall: search ? searchRecall(fixture.expected, shown) : null };
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
@@ -118,7 +118,7 @@ function neededDishes(expected: Decision): string[] {
   }
 }
 
-function recall(expected: Decision, shown: MenuItem[]): number | null {
+export function searchRecall(expected: Decision, shown: MenuItem[]): number | null {
   const needed = [...new Set(neededDishes(expected))];
   if (needed.length === 0) {
     return null;
