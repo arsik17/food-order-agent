@@ -1,0 +1,37 @@
+{
+  "id": "demo-almaty-large",
+  "name": "Demo Almaty Large",
+  "phone": "+7 700 000 00 00",
+  "timezone": "Asia/Almaty",
+  "opens_at": "10:00",
+  "closes_at": "23:00",
+  "min_order": 3000,
+  "payment_methods": ["наличными курьеру", "картой курьеру", "переводом Kaspi"],
+  "delivery_zones": [
+    {
+      "district": "Алмалинский",
+      "minutes": 35,
+      "fee": 0
+    },
+    {
+      "district": "Бостандыкский",
+      "minutes": 40,
+      "fee": 0
+    },
+    {
+      "district": "Медеуский",
+      "minutes": 45,
+      "fee": 500
+    },
+    {
+      "district": "Ауэзовский",
+      "minutes": 50,
+      "fee": 500
+    },
+    {
+      "district": "Алатауский",
+      "minutes": 70,
+      "fee": 1000
+    }
+  ]
+}

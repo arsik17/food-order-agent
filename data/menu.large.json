@@ -1,0 +1,2396 @@
+{
+  "restaurant": "demo-almaty-large",
+  "currency": "KZT",
+  "items": [
+    {
+      "id": "big_pizza_margherita",
+      "name": "Маргарита",
+      "category": "pizza",
+      "price": 2900,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "базилик"],
+      "removable": ["томатный соус", "моцарелла", "базилик"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_margherita_double",
+      "name": "Маргарита двойной сыр",
+      "category": "pizza",
+      "price": 3300,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пармезан", "базилик"],
+      "removable": ["томатный соус", "моцарелла", "пармезан"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_pepperoni",
+      "name": "Пепперони",
+      "category": "pizza",
+      "price": 3400,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони"],
+      "removable": ["томатный соус", "моцарелла"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_pepperoni_spicy",
+      "name": "Пепперони острая",
+      "category": "pizza",
+      "price": 3500,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони", "халапеньо", "перец чили"],
+      "removable": ["томатный соус", "моцарелла", "халапеньо"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_pepperoni_double",
+      "name": "Двойная пепперони",
+      "category": "pizza",
+      "price": 3900,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони", "пепперони"],
+      "removable": ["томатный соус", "моцарелла"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_pepperoni_mushroom",
+      "name": "Пепперони с грибами",
+      "category": "pizza",
+      "price": 3600,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони", "шампиньоны"],
+      "removable": ["томатный соус", "моцарелла", "шампиньоны"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_four_cheese",
+      "name": "Четыре сыра",
+      "category": "pizza",
+      "price": 3700,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "пармезан", "чеддер", "дор блю"],
+      "removable": ["сливочный соус", "моцарелла", "пармезан"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_cheese_chicken",
+      "name": "Сырный цыпленок",
+      "category": "pizza",
+      "price": 3600,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "курица", "чеддер"],
+      "removable": ["сливочный соус", "моцарелла", "чеддер"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_bbq_chicken",
+      "name": "Барбекю с курицей",
+      "category": "pizza",
+      "price": 3600,
+      "ingredients": ["тесто", "соус барбекю", "моцарелла", "курица", "красный лук"],
+      "removable": ["соус барбекю", "моцарелла", "красный лук"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_pesto_chicken",
+      "name": "Песто с курицей",
+      "category": "pizza",
+      "price": 3800,
+      "ingredients": ["тесто", "соус песто", "моцарелла", "курица", "томаты черри"],
+      "removable": ["соус песто", "моцарелла", "томаты черри"],
+      "allergens": ["gluten", "milk", "nuts"]
+    },
+    {
+      "id": "big_pizza_teriyaki_chicken",
+      "name": "Цыпленок терияки",
+      "category": "pizza",
+      "price": 3700,
+      "ingredients": ["тесто", "соус терияки", "моцарелла", "курица", "кунжут", "зеленый лук"],
+      "removable": ["соус терияки", "моцарелла", "кунжут"],
+      "allergens": ["gluten", "milk", "sesame"]
+    },
+    {
+      "id": "big_pizza_chicken_ranch",
+      "name": "Цыпленок ранч",
+      "category": "pizza",
+      "price": 3600,
+      "ingredients": ["тесто", "соус ранч", "моцарелла", "курица", "томаты", "бекон"],
+      "removable": ["соус ранч", "моцарелла", "томаты"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_chicken_mushroom",
+      "name": "Курица с грибами",
+      "category": "pizza",
+      "price": 3500,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "курица", "шампиньоны"],
+      "removable": ["сливочный соус", "моцарелла", "шампиньоны"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_hawaiian",
+      "name": "Гавайская",
+      "category": "pizza",
+      "price": 3400,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "ветчина", "ананас"],
+      "removable": ["томатный соус", "моцарелла", "ананас"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_ham_mushroom",
+      "name": "Ветчина и грибы",
+      "category": "pizza",
+      "price": 3400,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "ветчина", "шампиньоны"],
+      "removable": ["томатный соус", "моцарелла", "шампиньоны"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_carbonara",
+      "name": "Карбонара",
+      "category": "pizza",
+      "price": 3800,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "бекон", "пармезан", "яйцо"],
+      "removable": ["сливочный соус", "моцарелла", "бекон"],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_pizza_meat",
+      "name": "Мясная",
+      "category": "pizza",
+      "price": 4100,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пепперони", "ветчина", "бекон", "говядина"],
+      "removable": ["томатный соус", "моцарелла", "бекон"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_meat_bbq",
+      "name": "Мясное барбекю",
+      "category": "pizza",
+      "price": 4200,
+      "ingredients": ["тесто", "соус барбекю", "моцарелла", "говядина", "бекон", "красный лук"],
+      "removable": ["соус барбекю", "моцарелла", "бекон"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_beef_spicy",
+      "name": "Острая с говядиной",
+      "category": "pizza",
+      "price": 3900,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "говядина", "халапеньо", "перец чили"],
+      "removable": ["томатный соус", "моцарелла", "халапеньо"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_kazy",
+      "name": "Пицца с казы",
+      "category": "pizza",
+      "price": 4300,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "казы", "красный лук"],
+      "removable": ["томатный соус", "моцарелла", "красный лук"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_vegetarian",
+      "name": "Вегетарианская",
+      "category": "pizza",
+      "price": 3200,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "болгарский перец", "томаты", "маслины", "шампиньоны"],
+      "removable": ["томатный соус", "моцарелла", "болгарский перец"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_mushroom",
+      "name": "Грибная",
+      "category": "pizza",
+      "price": 3300,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "шампиньоны", "вешенки"],
+      "removable": ["сливочный соус", "моцарелла", "шампиньоны"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_tuna",
+      "name": "Пицца с тунцом",
+      "category": "pizza",
+      "price": 3900,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "тунец", "красный лук", "маслины"],
+      "removable": ["томатный соус", "моцарелла", "красный лук"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_pizza_salmon",
+      "name": "Пицца с лососем",
+      "category": "pizza",
+      "price": 4500,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "лосось", "каперсы"],
+      "removable": ["сливочный соус", "моцарелла", "каперсы"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_pizza_diablo",
+      "name": "Дьябло",
+      "category": "pizza",
+      "price": 3700,
+      "ingredients": ["тесто", "томатный соус", "моцарелла", "пикантная колбаса", "халапеньо", "перец чили"],
+      "removable": ["томатный соус", "моцарелла", "пикантная колбаса"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_country",
+      "name": "Деревенская",
+      "category": "pizza",
+      "price": 3500,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "картофель", "бекон", "соленые огурцы"],
+      "removable": ["сливочный соус", "моцарелла", "картофель"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_julienne",
+      "name": "Жюльен",
+      "category": "pizza",
+      "price": 3600,
+      "ingredients": ["тесто", "сливочный соус", "моцарелла", "курица", "шампиньоны", "пармезан"],
+      "removable": ["сливочный соус", "моцарелла", "шампиньоны"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_caesar",
+      "name": "Пицца Цезарь",
+      "category": "pizza",
+      "price": 3700,
+      "ingredients": ["тесто", "соус цезарь", "моцарелла", "курица", "салат романо", "пармезан"],
+      "removable": ["соус цезарь", "моцарелла", "салат романо"],
+      "allergens": ["gluten", "milk", "eggs", "fish"]
+    },
+    {
+      "id": "big_pizza_sweet_chili",
+      "name": "Сладкий чили",
+      "category": "pizza",
+      "price": 3500,
+      "ingredients": ["тесто", "соус сладкий чили", "моцарелла", "курица", "ананас"],
+      "removable": ["соус сладкий чили", "моцарелла", "ананас"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_pizza_burger_pizza",
+      "name": "Пицца бургер",
+      "category": "pizza",
+      "price": 3800,
+      "ingredients": ["тесто", "соус бургер", "моцарелла", "говядина", "соленые огурцы", "красный лук"],
+      "removable": ["соус бургер", "моцарелла", "соленые огурцы"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_roll_philadelphia",
+      "name": "Филадельфия",
+      "category": "rolls",
+      "price": 3900,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "огурец"],
+      "removable": ["сливочный сыр", "огурец"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_philadelphia_light",
+      "name": "Филадельфия лайт",
+      "category": "rolls",
+      "price": 3200,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр"],
+      "removable": ["сливочный сыр"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_philadelphia_gold",
+      "name": "Филадельфия голд",
+      "category": "rolls",
+      "price": 4600,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "икра тобико", "авокадо"],
+      "removable": ["сливочный сыр", "икра тобико", "авокадо"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_philadelphia_eel",
+      "name": "Филадельфия с угрем",
+      "category": "rolls",
+      "price": 4400,
+      "ingredients": ["рис", "нори", "угорь", "сливочный сыр", "огурец", "соус унаги"],
+      "removable": ["сливочный сыр", "огурец", "соус унаги"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_philadelphia_baked",
+      "name": "Запеченная Филадельфия",
+      "category": "rolls",
+      "price": 4100,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "сырная шапка"],
+      "removable": ["сливочный сыр", "сырная шапка"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_california",
+      "name": "Калифорния",
+      "category": "rolls",
+      "price": 3200,
+      "ingredients": ["рис", "нори", "крабовые палочки", "огурец", "авокадо", "кунжут"],
+      "removable": ["огурец", "авокадо", "кунжут"],
+      "allergens": ["sesame"]
+    },
+    {
+      "id": "big_roll_california_salmon",
+      "name": "Калифорния с лососем",
+      "category": "rolls",
+      "price": 3600,
+      "ingredients": ["рис", "нори", "лосось", "огурец", "авокадо", "икра тобико"],
+      "removable": ["огурец", "авокадо", "икра тобико"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_california_baked",
+      "name": "Запеченная Калифорния",
+      "category": "rolls",
+      "price": 3500,
+      "ingredients": ["рис", "нори", "крабовые палочки", "огурец", "сырная шапка"],
+      "removable": ["огурец", "сырная шапка"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_roll_canada",
+      "name": "Канада",
+      "category": "rolls",
+      "price": 4200,
+      "ingredients": ["рис", "нори", "угорь", "лосось", "сливочный сыр", "огурец"],
+      "removable": ["сливочный сыр", "огурец"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_dragon",
+      "name": "Дракон",
+      "category": "rolls",
+      "price": 4300,
+      "ingredients": ["рис", "нори", "угорь", "огурец", "авокадо", "соус унаги", "кунжут"],
+      "removable": ["огурец", "авокадо", "соус унаги"],
+      "allergens": ["fish", "sesame"]
+    },
+    {
+      "id": "big_roll_green_dragon",
+      "name": "Зеленый дракон",
+      "category": "rolls",
+      "price": 4000,
+      "ingredients": ["рис", "нори", "угорь", "огурец", "авокадо"],
+      "removable": ["огурец", "авокадо"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_alaska",
+      "name": "Аляска",
+      "category": "rolls",
+      "price": 3400,
+      "ingredients": ["рис", "нори", "лосось", "огурец", "авокадо"],
+      "removable": ["огурец", "авокадо"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_tuna_spicy",
+      "name": "Острый тунец",
+      "category": "rolls",
+      "price": 3600,
+      "ingredients": ["рис", "нори", "тунец", "огурец", "спайси соус"],
+      "removable": ["огурец", "спайси соус"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_salmon_spicy",
+      "name": "Острый лосось",
+      "category": "rolls",
+      "price": 3500,
+      "ingredients": ["рис", "нори", "лосось", "огурец", "спайси соус"],
+      "removable": ["огурец", "спайси соус"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_chicken_tempura",
+      "name": "Темпура с курицей",
+      "category": "rolls",
+      "price": 3100,
+      "ingredients": ["рис", "нори", "курица", "сливочный сыр", "панировка", "соус терияки"],
+      "removable": ["сливочный сыр", "панировка", "соус терияки"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_roll_salmon_tempura",
+      "name": "Темпура с лососем",
+      "category": "rolls",
+      "price": 3700,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "панировка"],
+      "removable": ["сливочный сыр", "панировка"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_roll_eel_tempura",
+      "name": "Темпура с угрем",
+      "category": "rolls",
+      "price": 3900,
+      "ingredients": ["рис", "нори", "угорь", "сливочный сыр", "панировка", "соус унаги"],
+      "removable": ["сливочный сыр", "панировка", "соус унаги"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_roll_chicken_baked",
+      "name": "Запеченный с курицей",
+      "category": "rolls",
+      "price": 3000,
+      "ingredients": ["рис", "нори", "курица", "огурец", "сырная шапка"],
+      "removable": ["огурец", "сырная шапка"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_roll_crab_baked",
+      "name": "Запеченный краб",
+      "category": "rolls",
+      "price": 3200,
+      "ingredients": ["рис", "нори", "крабовые палочки", "сливочный сыр", "сырная шапка"],
+      "removable": ["сливочный сыр", "сырная шапка"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_roll_vegetable",
+      "name": "Овощной ролл",
+      "category": "rolls",
+      "price": 2200,
+      "ingredients": ["рис", "нори", "огурец", "авокадо", "болгарский перец", "салат"],
+      "removable": ["огурец", "авокадо", "болгарский перец"],
+      "allergens": []
+    },
+    {
+      "id": "big_roll_kappa",
+      "name": "Каппа маки",
+      "category": "rolls",
+      "price": 1200,
+      "ingredients": ["рис", "нори", "огурец", "кунжут"],
+      "removable": ["огурец", "кунжут"],
+      "allergens": ["sesame"]
+    },
+    {
+      "id": "big_roll_sake_maki",
+      "name": "Сяке маки",
+      "category": "rolls",
+      "price": 1700,
+      "ingredients": ["рис", "нори", "лосось"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_tekka_maki",
+      "name": "Текка маки",
+      "category": "rolls",
+      "price": 1800,
+      "ingredients": ["рис", "нори", "тунец"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_unagi_maki",
+      "name": "Унаги маки",
+      "category": "rolls",
+      "price": 1900,
+      "ingredients": ["рис", "нори", "угорь", "соус унаги", "кунжут"],
+      "removable": ["соус унаги", "кунжут"],
+      "allergens": ["fish", "sesame"]
+    },
+    {
+      "id": "big_roll_avocado_maki",
+      "name": "Авокадо маки",
+      "category": "rolls",
+      "price": 1300,
+      "ingredients": ["рис", "нори", "авокадо"],
+      "removable": ["авокадо"],
+      "allergens": []
+    },
+    {
+      "id": "big_roll_chicken_maki",
+      "name": "Маки с курицей",
+      "category": "rolls",
+      "price": 1500,
+      "ingredients": ["рис", "нори", "курица", "соус терияки"],
+      "removable": ["соус терияки"],
+      "allergens": []
+    },
+    {
+      "id": "big_roll_cheese_maki",
+      "name": "Маки с сыром",
+      "category": "rolls",
+      "price": 1400,
+      "ingredients": ["рис", "нори", "сливочный сыр"],
+      "removable": ["сливочный сыр"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_roll_bonito",
+      "name": "Бонито",
+      "category": "rolls",
+      "price": 3300,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "стружка тунца"],
+      "removable": ["сливочный сыр", "стружка тунца"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_roll_tokyo",
+      "name": "Токио",
+      "category": "rolls",
+      "price": 3500,
+      "ingredients": ["рис", "нори", "лосось", "тунец", "огурец", "икра тобико"],
+      "removable": ["огурец", "икра тобико"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_osaka",
+      "name": "Осака",
+      "category": "rolls",
+      "price": 3600,
+      "ingredients": ["рис", "нори", "угорь", "лосось", "авокадо"],
+      "removable": ["авокадо"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_roll_chiz_roll",
+      "name": "Чиз ролл",
+      "category": "rolls",
+      "price": 2800,
+      "ingredients": ["рис", "нори", "сливочный сыр", "огурец", "чеддер"],
+      "removable": ["сливочный сыр", "огурец", "чеддер"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_roll_hot_chicken",
+      "name": "Горячий ролл с курицей",
+      "category": "rolls",
+      "price": 3100,
+      "ingredients": ["рис", "нори", "курица", "сливочный сыр", "панировка", "спайси соус"],
+      "removable": ["сливочный сыр", "панировка", "спайси соус"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_roll_hot_salmon",
+      "name": "Горячий ролл с лососем",
+      "category": "rolls",
+      "price": 3600,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр", "панировка", "спайси соус"],
+      "removable": ["сливочный сыр", "панировка", "спайси соус"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_roll_sweet_roll",
+      "name": "Сладкий ролл",
+      "category": "rolls",
+      "price": 2600,
+      "ingredients": ["рис", "блин", "банан", "клубника", "сливочный сыр", "шоколадный соус"],
+      "removable": ["банан", "клубника", "сливочный сыр"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_roll_futomaki",
+      "name": "Футомаки",
+      "category": "rolls",
+      "price": 3400,
+      "ingredients": ["рис", "нори", "лосось", "тамаго", "огурец", "авокадо"],
+      "removable": ["тамаго", "огурец", "авокадо"],
+      "allergens": ["eggs", "fish"]
+    },
+    {
+      "id": "big_sushi_salmon",
+      "name": "Суши с лососем",
+      "category": "sushi",
+      "price": 900,
+      "ingredients": ["рис", "лосось"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_tuna",
+      "name": "Суши с тунцом",
+      "category": "sushi",
+      "price": 950,
+      "ingredients": ["рис", "тунец"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_eel",
+      "name": "Суши с угрем",
+      "category": "sushi",
+      "price": 1000,
+      "ingredients": ["рис", "угорь", "соус унаги"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_tamago",
+      "name": "Суши тамаго",
+      "category": "sushi",
+      "price": 600,
+      "ingredients": ["рис", "тамаго"],
+      "removable": [],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_sushi_salmon_spicy",
+      "name": "Острые суши с лососем",
+      "category": "sushi",
+      "price": 1000,
+      "ingredients": ["рис", "нори", "лосось", "спайси соус"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_tuna_spicy",
+      "name": "Острые суши с тунцом",
+      "category": "sushi",
+      "price": 1050,
+      "ingredients": ["рис", "нори", "тунец", "спайси соус"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_tobiko",
+      "name": "Гункан с икрой тобико",
+      "category": "sushi",
+      "price": 900,
+      "ingredients": ["рис", "нори", "икра тобико"],
+      "removable": [],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_sushi_crab",
+      "name": "Гункан с крабом",
+      "category": "sushi",
+      "price": 800,
+      "ingredients": ["рис", "нори", "крабовые палочки", "майонез"],
+      "removable": [],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_sushi_salmon_gunkan",
+      "name": "Гункан с лососем",
+      "category": "sushi",
+      "price": 950,
+      "ingredients": ["рис", "нори", "лосось", "сливочный сыр"],
+      "removable": [],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_sushi_set_classic",
+      "name": "Сет Классика",
+      "category": "sushi",
+      "price": 9900,
+      "ingredients": [
+        "Филадельфия",
+        "Калифорния",
+        "Каппа маки",
+        "Сяке маки",
+        "рис",
+        "лосось",
+        "огурец",
+        "кунжут",
+        "сливочный сыр",
+        "нори"
+      ],
+      "removable": [],
+      "allergens": ["milk", "fish", "sesame"]
+    },
+    {
+      "id": "big_sushi_set_hot",
+      "name": "Сет Горячий",
+      "category": "sushi",
+      "price": 11900,
+      "ingredients": [
+        "Темпура с курицей",
+        "Горячий ролл с лососем",
+        "Запеченная Калифорния",
+        "рис",
+        "нори",
+        "лосось",
+        "курица",
+        "панировка",
+        "сливочный сыр"
+      ],
+      "removable": [],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_sushi_set_family",
+      "name": "Сет Семейный",
+      "category": "sushi",
+      "price": 15900,
+      "ingredients": [
+        "Филадельфия",
+        "Канада",
+        "Дракон",
+        "Аляска",
+        "рис",
+        "нори",
+        "лосось",
+        "угорь",
+        "сливочный сыр",
+        "кунжут"
+      ],
+      "removable": [],
+      "allergens": ["milk", "fish", "sesame"]
+    },
+    {
+      "id": "big_burger_classic",
+      "name": "Классический бургер",
+      "category": "burgers",
+      "price": 2800,
+      "ingredients": ["булочка", "говяжья котлета", "сыр чеддер", "томаты", "салат", "соленые огурцы", "соус бургер"],
+      "removable": ["сыр чеддер", "томаты", "салат"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_cheese",
+      "name": "Чизбургер",
+      "category": "burgers",
+      "price": 2500,
+      "ingredients": ["булочка", "говяжья котлета", "сыр чеддер", "соленые огурцы", "кетчуп"],
+      "removable": ["сыр чеддер", "соленые огурцы", "кетчуп"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_double_cheese",
+      "name": "Двойной чизбургер",
+      "category": "burgers",
+      "price": 3400,
+      "ingredients": ["булочка", "говяжья котлета", "говяжья котлета", "сыр чеддер", "соленые огурцы", "кетчуп"],
+      "removable": ["сыр чеддер", "соленые огурцы", "кетчуп"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_bacon",
+      "name": "Бургер с беконом",
+      "category": "burgers",
+      "price": 3200,
+      "ingredients": ["булочка", "говяжья котлета", "бекон", "сыр чеддер", "томаты", "соус барбекю"],
+      "removable": ["бекон", "сыр чеддер", "томаты"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_bbq",
+      "name": "Бургер барбекю",
+      "category": "burgers",
+      "price": 3100,
+      "ingredients": ["булочка", "говяжья котлета", "красный лук", "сыр чеддер", "соус барбекю"],
+      "removable": ["красный лук", "сыр чеддер", "соус барбекю"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_spicy",
+      "name": "Острый бургер",
+      "category": "burgers",
+      "price": 3000,
+      "ingredients": ["булочка", "говяжья котлета", "халапеньо", "сыр чеддер", "спайси соус"],
+      "removable": ["халапеньо", "сыр чеддер", "спайси соус"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_mushroom",
+      "name": "Бургер с грибами",
+      "category": "burgers",
+      "price": 3100,
+      "ingredients": ["булочка", "говяжья котлета", "шампиньоны", "сыр чеддер", "сливочный соус"],
+      "removable": ["шампиньоны", "сыр чеддер", "сливочный соус"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_black_angus",
+      "name": "Блэк Ангус",
+      "category": "burgers",
+      "price": 3900,
+      "ingredients": ["булочка", "котлета ангус", "сыр чеддер", "томаты", "салат", "красный лук", "соус бургер"],
+      "removable": ["сыр чеддер", "томаты", "салат"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_chicken",
+      "name": "Чикен бургер",
+      "category": "burgers",
+      "price": 2600,
+      "ingredients": ["булочка", "куриная котлета", "салат", "томаты", "майонез"],
+      "removable": ["салат", "томаты", "майонез"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_burger_chicken_spicy",
+      "name": "Острый чикен бургер",
+      "category": "burgers",
+      "price": 2700,
+      "ingredients": ["булочка", "куриная котлета", "халапеньо", "салат", "спайси соус"],
+      "removable": ["халапеньо", "салат", "спайси соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_burger_chicken_crispy",
+      "name": "Криспи чикен бургер",
+      "category": "burgers",
+      "price": 2800,
+      "ingredients": ["булочка", "курица в панировке", "салат", "сыр чеддер", "соус ранч"],
+      "removable": ["салат", "сыр чеддер", "соус ранч"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_chicken_teriyaki",
+      "name": "Чикен терияки бургер",
+      "category": "burgers",
+      "price": 2800,
+      "ingredients": ["булочка", "куриная котлета", "салат", "соус терияки", "кунжут"],
+      "removable": ["салат", "соус терияки", "кунжут"],
+      "allergens": ["gluten", "sesame"]
+    },
+    {
+      "id": "big_burger_fish",
+      "name": "Фиш бургер",
+      "category": "burgers",
+      "price": 2900,
+      "ingredients": ["булочка", "рыбная котлета", "салат", "сыр чеддер", "соус тартар"],
+      "removable": ["салат", "сыр чеддер", "соус тартар"],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_burger_veggie",
+      "name": "Вегги бургер",
+      "category": "burgers",
+      "price": 2600,
+      "ingredients": ["булочка", "овощная котлета", "салат", "томаты", "соус бургер"],
+      "removable": ["салат", "томаты", "соус бургер"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_burger_kids",
+      "name": "Детский бургер",
+      "category": "burgers",
+      "price": 1900,
+      "ingredients": ["булочка", "говяжья котлета", "сыр чеддер", "кетчуп"],
+      "removable": ["сыр чеддер", "кетчуп"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_kazakh",
+      "name": "Бургер с казы",
+      "category": "burgers",
+      "price": 3700,
+      "ingredients": ["булочка", "говяжья котлета", "казы", "сыр чеддер", "красный лук", "соус бургер"],
+      "removable": ["сыр чеддер", "красный лук", "соус бургер"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_lamb",
+      "name": "Бургер с бараниной",
+      "category": "burgers",
+      "price": 3600,
+      "ingredients": ["булочка", "котлета из баранины", "салат", "томаты", "соус йогуртовый"],
+      "removable": ["салат", "томаты", "соус йогуртовый"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_burger_breakfast",
+      "name": "Бургер завтрак",
+      "category": "burgers",
+      "price": 2900,
+      "ingredients": ["булочка", "говяжья котлета", "яичница", "бекон", "сыр чеддер"],
+      "removable": ["яичница", "бекон", "сыр чеддер"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_shawarma_chicken",
+      "name": "Шаурма с курицей",
+      "category": "shawarma",
+      "price": 1900,
+      "ingredients": ["лаваш", "курица", "капуста", "морковь", "огурец", "чесночный соус"],
+      "removable": ["капуста", "морковь", "огурец"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_chicken_big",
+      "name": "Шаурма с курицей большая",
+      "category": "shawarma",
+      "price": 2500,
+      "ingredients": ["лаваш", "курица", "курица", "капуста", "морковь", "огурец", "чесночный соус"],
+      "removable": ["капуста", "морковь", "огурец"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_chicken_cheese",
+      "name": "Шаурма с курицей и сыром",
+      "category": "shawarma",
+      "price": 2200,
+      "ingredients": ["лаваш", "курица", "сыр моцарелла", "капуста", "огурец", "чесночный соус"],
+      "removable": ["сыр моцарелла", "капуста", "огурец"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_shawarma_chicken_spicy",
+      "name": "Острая шаурма с курицей",
+      "category": "shawarma",
+      "price": 2000,
+      "ingredients": ["лаваш", "курица", "халапеньо", "капуста", "морковь", "острый соус"],
+      "removable": ["халапеньо", "капуста", "морковь"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_beef",
+      "name": "Шаурма с говядиной",
+      "category": "shawarma",
+      "price": 2300,
+      "ingredients": ["лаваш", "говядина", "томаты", "огурец", "красный лук", "чесночный соус"],
+      "removable": ["томаты", "огурец", "красный лук"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_beef_big",
+      "name": "Шаурма с говядиной большая",
+      "category": "shawarma",
+      "price": 2900,
+      "ingredients": ["лаваш", "говядина", "говядина", "томаты", "огурец", "красный лук", "чесночный соус"],
+      "removable": ["томаты", "огурец", "красный лук"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_beef_cheese",
+      "name": "Шаурма с говядиной и сыром",
+      "category": "shawarma",
+      "price": 2600,
+      "ingredients": ["лаваш", "говядина", "сыр моцарелла", "томаты", "огурец", "чесночный соус"],
+      "removable": ["сыр моцарелла", "томаты", "огурец"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_shawarma_mix",
+      "name": "Шаурма микс",
+      "category": "shawarma",
+      "price": 2600,
+      "ingredients": ["лаваш", "курица", "говядина", "капуста", "огурец", "чесночный соус"],
+      "removable": ["капуста", "огурец", "чесночный соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_lamb",
+      "name": "Шаурма с бараниной",
+      "category": "shawarma",
+      "price": 2500,
+      "ingredients": ["лаваш", "баранина", "томаты", "красный лук", "зелень", "соус йогуртовый"],
+      "removable": ["томаты", "красный лук", "зелень"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_shawarma_veggie",
+      "name": "Вегетарианская шаурма",
+      "category": "shawarma",
+      "price": 1600,
+      "ingredients": ["лаваш", "фалафель", "капуста", "томаты", "огурец", "соус тахини"],
+      "removable": ["капуста", "томаты", "огурец"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_plate_chicken",
+      "name": "Шаурма на тарелке с курицей",
+      "category": "shawarma",
+      "price": 2700,
+      "ingredients": ["курица", "картофель фри", "капуста", "огурец", "лепешка", "чесночный соус"],
+      "removable": ["картофель фри", "капуста", "огурец"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_plate_beef",
+      "name": "Шаурма на тарелке с говядиной",
+      "category": "shawarma",
+      "price": 3100,
+      "ingredients": ["говядина", "картофель фри", "томаты", "огурец", "лепешка", "чесночный соус"],
+      "removable": ["картофель фри", "томаты", "огурец"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_donar_chicken",
+      "name": "Донер с курицей",
+      "category": "shawarma",
+      "price": 2100,
+      "ingredients": ["пита", "курица", "капуста", "томаты", "чесночный соус"],
+      "removable": ["капуста", "томаты", "чесночный соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_donar_beef",
+      "name": "Донер с говядиной",
+      "category": "shawarma",
+      "price": 2500,
+      "ingredients": ["пита", "говядина", "томаты", "красный лук", "чесночный соус"],
+      "removable": ["томаты", "красный лук", "чесночный соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_shawarma_kebab_wrap",
+      "name": "Кебаб в лаваше",
+      "category": "shawarma",
+      "price": 2400,
+      "ingredients": ["лаваш", "люля-кебаб", "красный лук", "зелень", "томатный соус"],
+      "removable": ["красный лук", "зелень", "томатный соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_plov",
+      "name": "Плов",
+      "category": "hot",
+      "price": 2400,
+      "ingredients": ["рис", "говядина", "морковь", "лук", "нут", "чеснок"],
+      "removable": ["морковь", "лук", "нут"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_plov_wedding",
+      "name": "Плов свадебный",
+      "category": "hot",
+      "price": 2900,
+      "ingredients": ["рис", "баранина", "морковь", "лук", "изюм", "нут"],
+      "removable": ["морковь", "лук", "изюм"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_plov_chicken",
+      "name": "Плов с курицей",
+      "category": "hot",
+      "price": 2200,
+      "ingredients": ["рис", "курица", "морковь", "лук", "чеснок"],
+      "removable": ["морковь", "лук", "чеснок"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_beshbarmak",
+      "name": "Бешбармак",
+      "category": "hot",
+      "price": 3900,
+      "ingredients": ["лапша", "конина", "говядина", "лук", "бульон"],
+      "removable": ["лук"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_beshbarmak_lamb",
+      "name": "Бешбармак из баранины",
+      "category": "hot",
+      "price": 3800,
+      "ingredients": ["лапша", "баранина", "лук", "бульон"],
+      "removable": ["лук"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_lagman",
+      "name": "Лагман",
+      "category": "hot",
+      "price": 2600,
+      "ingredients": ["лапша", "говядина", "болгарский перец", "редька", "томаты", "чеснок"],
+      "removable": ["болгарский перец", "редька", "томаты"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_lagman_fried",
+      "name": "Жареный лагман",
+      "category": "hot",
+      "price": 2700,
+      "ingredients": ["лапша", "говядина", "болгарский перец", "томаты", "яйцо", "чеснок"],
+      "removable": ["болгарский перец", "томаты", "чеснок"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_hot_lagman_guiru",
+      "name": "Гуйру лагман",
+      "category": "hot",
+      "price": 2800,
+      "ingredients": ["лапша", "говядина", "болгарский перец", "сельдерей", "томаты"],
+      "removable": ["болгарский перец", "сельдерей", "томаты"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_manty",
+      "name": "Манты",
+      "category": "hot",
+      "price": 2300,
+      "ingredients": ["тесто", "говядина", "лук", "тыква"],
+      "removable": ["лук", "тыква"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_manty_lamb",
+      "name": "Манты с бараниной",
+      "category": "hot",
+      "price": 2500,
+      "ingredients": ["тесто", "баранина", "лук", "курдюк"],
+      "removable": ["лук", "курдюк"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_manty_pumpkin",
+      "name": "Манты с тыквой",
+      "category": "hot",
+      "price": 1900,
+      "ingredients": ["тесто", "тыква", "лук"],
+      "removable": ["тыква", "лук"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_kuyrdak",
+      "name": "Куырдак",
+      "category": "hot",
+      "price": 3200,
+      "ingredients": ["говядина", "печень", "картофель", "лук"],
+      "removable": ["картофель", "лук"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_kazan_kebab",
+      "name": "Казан кебаб",
+      "category": "hot",
+      "price": 3300,
+      "ingredients": ["баранина", "картофель", "лук", "зелень"],
+      "removable": ["картофель", "лук", "зелень"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_shashlyk_beef",
+      "name": "Шашлык из говядины",
+      "category": "hot",
+      "price": 3400,
+      "ingredients": ["говядина", "лук", "лепешка"],
+      "removable": ["лук", "лепешка"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_shashlyk_lamb",
+      "name": "Шашлык из баранины",
+      "category": "hot",
+      "price": 3600,
+      "ingredients": ["баранина", "лук", "лепешка"],
+      "removable": ["лук", "лепешка"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_shashlyk_chicken",
+      "name": "Шашлык из курицы",
+      "category": "hot",
+      "price": 2600,
+      "ingredients": ["курица", "лук", "лепешка"],
+      "removable": ["лук", "лепешка"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_shashlyk_liver",
+      "name": "Шашлык из печени",
+      "category": "hot",
+      "price": 2400,
+      "ingredients": ["печень", "курдюк", "лук"],
+      "removable": ["курдюк", "лук"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_lyulya",
+      "name": "Люля-кебаб",
+      "category": "hot",
+      "price": 2700,
+      "ingredients": ["люля-кебаб", "лук", "лепешка", "томатный соус"],
+      "removable": ["лук", "лепешка", "томатный соус"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_hot_pelmeni",
+      "name": "Пельмени",
+      "category": "hot",
+      "price": 2200,
+      "ingredients": ["тесто", "говядина", "свинина", "сметана"],
+      "removable": ["сметана"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_hot_pelmeni_beef",
+      "name": "Пельмени из говядины",
+      "category": "hot",
+      "price": 2300,
+      "ingredients": ["тесто", "говядина", "лук", "сметана"],
+      "removable": ["лук", "сметана"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_hot_vareniki",
+      "name": "Вареники с картофелем",
+      "category": "hot",
+      "price": 1800,
+      "ingredients": ["тесто", "картофель", "лук", "сметана"],
+      "removable": ["картофель", "лук", "сметана"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_hot_chicken_teriyaki",
+      "name": "Курица терияки с рисом",
+      "category": "hot",
+      "price": 2700,
+      "ingredients": ["курица", "рис", "соус терияки", "кунжут", "зеленый лук"],
+      "removable": ["соус терияки", "кунжут", "зеленый лук"],
+      "allergens": ["sesame"]
+    },
+    {
+      "id": "big_hot_chicken_sweet_sour",
+      "name": "Курица в кисло-сладком соусе",
+      "category": "hot",
+      "price": 2700,
+      "ingredients": ["курица", "рис", "болгарский перец", "ананас", "кисло-сладкий соус"],
+      "removable": ["болгарский перец", "ананас", "кисло-сладкий соус"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_beef_stroganoff",
+      "name": "Бефстроганов с пюре",
+      "category": "hot",
+      "price": 3200,
+      "ingredients": ["говядина", "сливки", "шампиньоны", "картофельное пюре"],
+      "removable": ["сливки", "шампиньоны", "картофельное пюре"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_hot_cutlet_puree",
+      "name": "Котлета с пюре",
+      "category": "hot",
+      "price": 2300,
+      "ingredients": ["говяжья котлета", "картофельное пюре", "сливочное масло"],
+      "removable": ["картофельное пюре", "сливочное масло"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_hot_chicken_puree",
+      "name": "Куриная котлета с пюре",
+      "category": "hot",
+      "price": 2100,
+      "ingredients": ["куриная котлета", "картофельное пюре", "сливочное масло"],
+      "removable": ["картофельное пюре", "сливочное масло"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_hot_salmon_steak",
+      "name": "Стейк из лосося",
+      "category": "hot",
+      "price": 5200,
+      "ingredients": ["лосось", "рис", "овощи гриль", "лимон"],
+      "removable": ["овощи гриль", "лимон"],
+      "allergens": ["fish"]
+    },
+    {
+      "id": "big_hot_beef_steak",
+      "name": "Стейк из говядины",
+      "category": "hot",
+      "price": 5900,
+      "ingredients": ["говядина", "картофель", "овощи гриль", "соус перечный"],
+      "removable": ["картофель", "овощи гриль", "соус перечный"],
+      "allergens": []
+    },
+    {
+      "id": "big_hot_wok_chicken",
+      "name": "Вок с курицей",
+      "category": "hot",
+      "price": 2600,
+      "ingredients": ["лапша", "курица", "овощи", "соус терияки", "кунжут"],
+      "removable": ["овощи", "соус терияки", "кунжут"],
+      "allergens": ["gluten", "sesame"]
+    },
+    {
+      "id": "big_hot_wok_beef",
+      "name": "Вок с говядиной",
+      "category": "hot",
+      "price": 2900,
+      "ingredients": ["лапша", "говядина", "овощи", "соус устричный", "кунжут"],
+      "removable": ["овощи", "соус устричный", "кунжут"],
+      "allergens": ["gluten", "sesame"]
+    },
+    {
+      "id": "big_hot_wok_veggie",
+      "name": "Вок овощной",
+      "category": "hot",
+      "price": 2200,
+      "ingredients": ["лапша", "овощи", "соевый соус", "кунжут"],
+      "removable": ["овощи", "соевый соус", "кунжут"],
+      "allergens": ["gluten", "sesame"]
+    },
+    {
+      "id": "big_hot_pasta_carbonara",
+      "name": "Паста карбонара",
+      "category": "hot",
+      "price": 2900,
+      "ingredients": ["паста", "бекон", "сливки", "пармезан", "яйцо"],
+      "removable": ["бекон", "сливки", "пармезан"],
+      "allergens": ["milk", "eggs"]
+    },
+    {
+      "id": "big_hot_pasta_bolognese",
+      "name": "Паста болоньезе",
+      "category": "hot",
+      "price": 2800,
+      "ingredients": ["паста", "говяжий фарш", "томатный соус", "пармезан"],
+      "removable": ["говяжий фарш", "томатный соус", "пармезан"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_hot_pasta_alfredo",
+      "name": "Паста альфредо с курицей",
+      "category": "hot",
+      "price": 2900,
+      "ingredients": ["паста", "курица", "сливки", "пармезан"],
+      "removable": ["сливки", "пармезан"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_hot_pasta_pesto",
+      "name": "Паста с песто",
+      "category": "hot",
+      "price": 2700,
+      "ingredients": ["паста", "соус песто", "томаты черри", "пармезан"],
+      "removable": ["соус песто", "томаты черри", "пармезан"],
+      "allergens": ["milk", "nuts"]
+    },
+    {
+      "id": "big_soup_shorpa",
+      "name": "Сорпа",
+      "category": "soups",
+      "price": 1900,
+      "ingredients": ["бульон", "баранина", "картофель", "лук", "зелень"],
+      "removable": ["картофель", "лук", "зелень"],
+      "allergens": []
+    },
+    {
+      "id": "big_soup_shurpa_beef",
+      "name": "Шурпа из говядины",
+      "category": "soups",
+      "price": 2100,
+      "ingredients": ["бульон", "говядина", "картофель", "морковь", "болгарский перец"],
+      "removable": ["картофель", "морковь", "болгарский перец"],
+      "allergens": []
+    },
+    {
+      "id": "big_soup_lagman_soup",
+      "name": "Суп лагман",
+      "category": "soups",
+      "price": 2200,
+      "ingredients": ["бульон", "лапша", "говядина", "болгарский перец", "томаты"],
+      "removable": ["болгарский перец", "томаты"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_soup_borsch",
+      "name": "Борщ",
+      "category": "soups",
+      "price": 1800,
+      "ingredients": ["бульон", "говядина", "свекла", "капуста", "картофель", "сметана"],
+      "removable": ["свекла", "капуста", "картофель"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_soup_solyanka",
+      "name": "Солянка",
+      "category": "soups",
+      "price": 2100,
+      "ingredients": ["бульон", "колбаса", "ветчина", "соленые огурцы", "маслины", "лимон", "сметана"],
+      "removable": ["колбаса", "соленые огурцы", "маслины"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_soup_chicken_noodle",
+      "name": "Куриный суп с лапшой",
+      "category": "soups",
+      "price": 1600,
+      "ingredients": ["бульон", "курица", "лапша", "морковь", "зелень"],
+      "removable": ["морковь", "зелень"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_soup_mushroom_cream",
+      "name": "Грибной крем-суп",
+      "category": "soups",
+      "price": 1900,
+      "ingredients": ["бульон", "шампиньоны", "сливки", "гренки"],
+      "removable": ["шампиньоны", "сливки", "гренки"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_soup_pumpkin_cream",
+      "name": "Тыквенный крем-суп",
+      "category": "soups",
+      "price": 1800,
+      "ingredients": ["бульон", "тыква", "сливки", "тыквенные семечки"],
+      "removable": ["тыква", "сливки", "тыквенные семечки"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_soup_tomato",
+      "name": "Томатный суп",
+      "category": "soups",
+      "price": 1700,
+      "ingredients": ["бульон", "томаты", "базилик", "гренки"],
+      "removable": ["томаты", "базилик", "гренки"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_soup_miso",
+      "name": "Мисо суп",
+      "category": "soups",
+      "price": 1300,
+      "ingredients": ["бульон даси", "мисо паста", "тофу", "вакаме", "зеленый лук"],
+      "removable": ["бульон даси", "мисо паста", "тофу"],
+      "allergens": []
+    },
+    {
+      "id": "big_soup_tom_yum",
+      "name": "Том ям",
+      "category": "soups",
+      "price": 2900,
+      "ingredients": ["бульон", "креветки", "шампиньоны", "кокосовое молоко", "лемонграсс", "перец чили"],
+      "removable": ["шампиньоны", "кокосовое молоко", "лемонграсс"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_soup_okroshka",
+      "name": "Окрошка на кефире",
+      "category": "soups",
+      "price": 1700,
+      "ingredients": ["кефир", "колбаса", "огурец", "картофель", "яйцо", "зелень"],
+      "removable": ["кефир", "колбаса", "огурец"],
+      "allergens": ["milk", "eggs"]
+    },
+    {
+      "id": "big_soup_pelmeni_soup",
+      "name": "Пельмени в бульоне",
+      "category": "soups",
+      "price": 2000,
+      "ingredients": ["бульон", "пельмени тесто", "говядина", "зелень"],
+      "removable": ["пельмени тесто", "зелень"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_soup_salmon_cream",
+      "name": "Сливочный суп с лососем",
+      "category": "soups",
+      "price": 2600,
+      "ingredients": ["бульон", "лосось", "сливки", "картофель"],
+      "removable": ["сливки", "картофель"],
+      "allergens": ["milk", "fish"]
+    },
+    {
+      "id": "big_salad_caesar_chicken",
+      "name": "Цезарь с курицей",
+      "category": "salads",
+      "price": 2700,
+      "ingredients": ["салат романо", "курица", "гренки", "пармезан", "соус цезарь"],
+      "removable": ["салат романо", "гренки", "пармезан"],
+      "allergens": ["gluten", "milk", "eggs", "fish"]
+    },
+    {
+      "id": "big_salad_caesar_salmon",
+      "name": "Цезарь с лососем",
+      "category": "salads",
+      "price": 3300,
+      "ingredients": ["салат романо", "лосось", "гренки", "пармезан", "соус цезарь"],
+      "removable": ["салат романо", "гренки", "пармезан"],
+      "allergens": ["gluten", "milk", "eggs", "fish"]
+    },
+    {
+      "id": "big_salad_caesar_shrimp",
+      "name": "Цезарь с креветками",
+      "category": "salads",
+      "price": 3400,
+      "ingredients": ["салат романо", "креветки", "гренки", "пармезан", "соус цезарь"],
+      "removable": ["салат романо", "гренки", "пармезан"],
+      "allergens": ["gluten", "milk", "eggs", "fish"]
+    },
+    {
+      "id": "big_salad_greek",
+      "name": "Греческий",
+      "category": "salads",
+      "price": 2300,
+      "ingredients": ["томаты", "огурец", "болгарский перец", "маслины", "фета", "оливковое масло"],
+      "removable": ["томаты", "огурец", "болгарский перец"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_salad_olivier",
+      "name": "Оливье",
+      "category": "salads",
+      "price": 1900,
+      "ingredients": ["картофель", "колбаса", "яйцо", "соленые огурцы", "горошек", "майонез"],
+      "removable": ["картофель", "колбаса", "соленые огурцы"],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_salad_shuba",
+      "name": "Сельдь под шубой",
+      "category": "salads",
+      "price": 2000,
+      "ingredients": ["сельдь", "свекла", "картофель", "морковь", "яйцо", "майонез"],
+      "removable": ["свекла", "картофель", "морковь"],
+      "allergens": ["eggs", "fish"]
+    },
+    {
+      "id": "big_salad_vegetable",
+      "name": "Овощной салат",
+      "category": "salads",
+      "price": 1500,
+      "ingredients": ["томаты", "огурец", "красный лук", "зелень", "растительное масло"],
+      "removable": ["томаты", "огурец", "красный лук"],
+      "allergens": []
+    },
+    {
+      "id": "big_salad_achichuk",
+      "name": "Ачичук",
+      "category": "salads",
+      "price": 1300,
+      "ingredients": ["томаты", "красный лук", "перец чили", "зелень"],
+      "removable": ["томаты", "красный лук", "перец чили"],
+      "allergens": []
+    },
+    {
+      "id": "big_salad_funchoza",
+      "name": "Фунчоза с курицей",
+      "category": "salads",
+      "price": 2200,
+      "ingredients": ["фунчоза", "курица", "морковь", "огурец", "соевый соус", "кунжут"],
+      "removable": ["морковь", "огурец", "соевый соус"],
+      "allergens": ["gluten", "sesame"]
+    },
+    {
+      "id": "big_salad_tuna",
+      "name": "Салат с тунцом",
+      "category": "salads",
+      "price": 2600,
+      "ingredients": ["тунец", "салат", "яйцо", "томаты черри", "маслины"],
+      "removable": ["салат", "томаты черри", "маслины"],
+      "allergens": ["eggs", "fish"]
+    },
+    {
+      "id": "big_salad_warm_beef",
+      "name": "Теплый салат с говядиной",
+      "category": "salads",
+      "price": 2900,
+      "ingredients": ["говядина", "салат", "болгарский перец", "соус терияки", "кунжут"],
+      "removable": ["салат", "болгарский перец", "соус терияки"],
+      "allergens": ["sesame"]
+    },
+    {
+      "id": "big_salad_chicken_mushroom",
+      "name": "Салат с курицей и грибами",
+      "category": "salads",
+      "price": 2300,
+      "ingredients": ["курица", "шампиньоны", "картофель", "сыр", "майонез"],
+      "removable": ["шампиньоны", "картофель", "сыр"],
+      "allergens": ["milk", "eggs"]
+    },
+    {
+      "id": "big_salad_crab",
+      "name": "Крабовый салат",
+      "category": "salads",
+      "price": 1900,
+      "ingredients": ["крабовые палочки", "кукуруза", "рис", "яйцо", "майонез"],
+      "removable": ["кукуруза", "майонез"],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_salad_caprese",
+      "name": "Капрезе",
+      "category": "salads",
+      "price": 2600,
+      "ingredients": ["моцарелла", "томаты", "базилик", "оливковое масло"],
+      "removable": ["моцарелла", "томаты", "базилик"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_salad_tiger",
+      "name": "Салат Тигр",
+      "category": "salads",
+      "price": 2400,
+      "ingredients": ["говядина", "болгарский перец", "огурец", "кинза", "соевый соус"],
+      "removable": ["болгарский перец", "огурец", "кинза"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_salad_korean_carrot",
+      "name": "Морковь по-корейски",
+      "category": "salads",
+      "price": 900,
+      "ingredients": ["морковь", "чеснок", "перец чили", "кунжут"],
+      "removable": ["морковь", "чеснок", "перец чили"],
+      "allergens": ["sesame"]
+    },
+    {
+      "id": "big_side_fries",
+      "name": "Картофель фри",
+      "category": "sides",
+      "price": 1100,
+      "ingredients": ["картофель", "соль"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_fries_big",
+      "name": "Картофель фри большой",
+      "category": "sides",
+      "price": 1500,
+      "ingredients": ["картофель", "соль"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_fries_cheese",
+      "name": "Картофель фри с сыром",
+      "category": "sides",
+      "price": 1500,
+      "ingredients": ["картофель", "сырный соус"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_side_wedges",
+      "name": "Картофель по-деревенски",
+      "category": "sides",
+      "price": 1200,
+      "ingredients": ["картофель", "специи"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_puree",
+      "name": "Картофельное пюре",
+      "category": "sides",
+      "price": 900,
+      "ingredients": ["картофель", "сливочное масло", "молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_side_rice",
+      "name": "Рис отварной",
+      "category": "sides",
+      "price": 700,
+      "ingredients": ["рис"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_rice_egg",
+      "name": "Рис с яйцом",
+      "category": "sides",
+      "price": 1100,
+      "ingredients": ["рис", "яйцо", "зеленый лук", "соевый соус"],
+      "removable": [],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_side_nuggets",
+      "name": "Наггетсы",
+      "category": "sides",
+      "price": 1600,
+      "ingredients": ["курица", "панировка"],
+      "removable": [],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_side_nuggets_big",
+      "name": "Наггетсы 9 штук",
+      "category": "sides",
+      "price": 2200,
+      "ingredients": ["курица", "панировка"],
+      "removable": [],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_side_wings",
+      "name": "Куриные крылышки",
+      "category": "sides",
+      "price": 2300,
+      "ingredients": ["куриные крылья", "соус барбекю"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_wings_spicy",
+      "name": "Острые крылышки",
+      "category": "sides",
+      "price": 2400,
+      "ingredients": ["куриные крылья", "острый соус"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_onion_rings",
+      "name": "Луковые кольца",
+      "category": "sides",
+      "price": 1300,
+      "ingredients": ["лук", "панировка"],
+      "removable": [],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_side_cheese_sticks",
+      "name": "Сырные палочки",
+      "category": "sides",
+      "price": 1700,
+      "ingredients": ["моцарелла", "панировка"],
+      "removable": [],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_side_grill_veg",
+      "name": "Овощи гриль",
+      "category": "sides",
+      "price": 1600,
+      "ingredients": ["болгарский перец", "кабачок", "баклажан", "шампиньоны"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_lepeshka",
+      "name": "Лепешка",
+      "category": "sides",
+      "price": 400,
+      "ingredients": ["мука", "вода", "дрожжи"],
+      "removable": [],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_side_baursak",
+      "name": "Баурсаки",
+      "category": "sides",
+      "price": 900,
+      "ingredients": ["мука", "молоко", "дрожжи"],
+      "removable": [],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_side_sauce_garlic",
+      "name": "Чесночный соус",
+      "category": "sides",
+      "price": 300,
+      "ingredients": ["майонез", "чеснок"],
+      "removable": [],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_side_sauce_cheese",
+      "name": "Сырный соус",
+      "category": "sides",
+      "price": 300,
+      "ingredients": ["сыр", "сливки"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_side_sauce_bbq",
+      "name": "Соус барбекю",
+      "category": "sides",
+      "price": 300,
+      "ingredients": ["томаты", "специи"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_side_sauce_soy",
+      "name": "Соевый соус",
+      "category": "sides",
+      "price": 200,
+      "ingredients": ["соевый соус"],
+      "removable": [],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "big_side_sauce_spicy",
+      "name": "Спайси соус",
+      "category": "sides",
+      "price": 300,
+      "ingredients": ["майонез", "перец чили"],
+      "removable": [],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_dessert_cheesecake",
+      "name": "Чизкейк Нью-Йорк",
+      "category": "desserts",
+      "price": 1900,
+      "ingredients": ["сливочный сыр", "печенье", "сливки", "яйцо"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_cheesecake_berry",
+      "name": "Чизкейк ягодный",
+      "category": "desserts",
+      "price": 2000,
+      "ingredients": ["сливочный сыр", "печенье", "ягоды", "яйцо"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_tiramisu",
+      "name": "Тирамису",
+      "category": "desserts",
+      "price": 2100,
+      "ingredients": ["маскарпоне", "бисквит", "кофе", "какао", "яйцо"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_napoleon",
+      "name": "Наполеон",
+      "category": "desserts",
+      "price": 1700,
+      "ingredients": ["тесто", "заварной крем", "молоко", "яйцо"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_medovik",
+      "name": "Медовик",
+      "category": "desserts",
+      "price": 1700,
+      "ingredients": ["корж медовый", "сметана", "мед"],
+      "removable": [],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_dessert_brownie",
+      "name": "Брауни",
+      "category": "desserts",
+      "price": 1500,
+      "ingredients": ["шоколад", "мука", "яйцо", "сливочное масло", "грецкий орех"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs", "nuts"]
+    },
+    {
+      "id": "big_dessert_chak_chak",
+      "name": "Чак-чак",
+      "category": "desserts",
+      "price": 1200,
+      "ingredients": ["мука", "яйцо", "мед"],
+      "removable": [],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_dessert_icecream",
+      "name": "Мороженое пломбир",
+      "category": "desserts",
+      "price": 900,
+      "ingredients": ["мороженое"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_dessert_icecream_choco",
+      "name": "Мороженое шоколадное",
+      "category": "desserts",
+      "price": 900,
+      "ingredients": ["мороженое", "какао"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_dessert_pancakes",
+      "name": "Блины со сгущенкой",
+      "category": "desserts",
+      "price": 1300,
+      "ingredients": ["блин", "сгущенка"],
+      "removable": [],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_dessert_pancakes_berry",
+      "name": "Блины с ягодами",
+      "category": "desserts",
+      "price": 1500,
+      "ingredients": ["блин", "ягоды", "сметана"],
+      "removable": [],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_dessert_syrniki",
+      "name": "Сырники",
+      "category": "desserts",
+      "price": 1600,
+      "ingredients": ["творог", "мука", "яйцо", "сметана"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_fondant",
+      "name": "Шоколадный фондан",
+      "category": "desserts",
+      "price": 2000,
+      "ingredients": ["шоколад", "мука", "яйцо", "сливочное масло", "мороженое"],
+      "removable": [],
+      "allergens": ["gluten", "milk", "eggs"]
+    },
+    {
+      "id": "big_dessert_baklava",
+      "name": "Пахлава",
+      "category": "desserts",
+      "price": 1400,
+      "ingredients": ["тесто", "грецкий орех", "мед"],
+      "removable": [],
+      "allergens": ["gluten", "nuts"]
+    },
+    {
+      "id": "big_dessert_fruit_plate",
+      "name": "Фруктовая тарелка",
+      "category": "desserts",
+      "price": 2500,
+      "ingredients": ["яблоко", "апельсин", "виноград", "киви"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_cola",
+      "name": "Coca-Cola 0.5",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["газированный напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_cola_1l",
+      "name": "Coca-Cola 1 л",
+      "category": "drinks",
+      "price": 1100,
+      "ingredients": ["газированный напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_cola_zero",
+      "name": "Coca-Cola Zero 0.5",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["газированный напиток без сахара"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_fanta",
+      "name": "Fanta 0.5",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["газированный напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_sprite",
+      "name": "Sprite 0.5",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["газированный напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_pepsi",
+      "name": "Pepsi 0.5",
+      "category": "drinks",
+      "price": 650,
+      "ingredients": ["газированный напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_water",
+      "name": "Вода без газа 0.5",
+      "category": "drinks",
+      "price": 400,
+      "ingredients": ["вода"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_water_gas",
+      "name": "Вода с газом 0.5",
+      "category": "drinks",
+      "price": 400,
+      "ingredients": ["газированная вода"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_water_big",
+      "name": "Вода без газа 1.5 л",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["вода"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_ayran",
+      "name": "Айран 0.5",
+      "category": "drinks",
+      "price": 600,
+      "ingredients": ["айран"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_kumys",
+      "name": "Кумыс 0.5",
+      "category": "drinks",
+      "price": 1200,
+      "ingredients": ["кобылье молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_shubat",
+      "name": "Шубат 0.5",
+      "category": "drinks",
+      "price": 1200,
+      "ingredients": ["верблюжье молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_juice_apple",
+      "name": "Сок яблочный 1 л",
+      "category": "drinks",
+      "price": 1000,
+      "ingredients": ["яблочный сок"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_juice_orange",
+      "name": "Сок апельсиновый 1 л",
+      "category": "drinks",
+      "price": 1100,
+      "ingredients": ["апельсиновый сок"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_juice_cherry",
+      "name": "Сок вишневый 1 л",
+      "category": "drinks",
+      "price": 1100,
+      "ingredients": ["вишневый сок"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_fresh_orange",
+      "name": "Фреш апельсиновый",
+      "category": "drinks",
+      "price": 1500,
+      "ingredients": ["апельсин"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_lemonade",
+      "name": "Лимонад домашний",
+      "category": "drinks",
+      "price": 1200,
+      "ingredients": ["лимон", "мята", "газированная вода", "сахар"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_lemonade_berry",
+      "name": "Лимонад ягодный",
+      "category": "drinks",
+      "price": 1300,
+      "ingredients": ["ягоды", "газированная вода", "сахар"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_mors",
+      "name": "Морс клюквенный",
+      "category": "drinks",
+      "price": 900,
+      "ingredients": ["клюква", "вода", "сахар"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_compote",
+      "name": "Компот",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["сухофрукты", "вода", "сахар"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_tea_black",
+      "name": "Чай черный",
+      "category": "drinks",
+      "price": 500,
+      "ingredients": ["черный чай"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_tea_green",
+      "name": "Чай зеленый",
+      "category": "drinks",
+      "price": 500,
+      "ingredients": ["зеленый чай"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_tea_milk",
+      "name": "Чай с молоком",
+      "category": "drinks",
+      "price": 600,
+      "ingredients": ["черный чай", "молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_tea_ginger",
+      "name": "Чай имбирный",
+      "category": "drinks",
+      "price": 900,
+      "ingredients": ["черный чай", "имбирь", "лимон", "мед"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_tea_berry",
+      "name": "Чай ягодный",
+      "category": "drinks",
+      "price": 900,
+      "ingredients": ["черный чай", "ягоды", "мята"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_americano",
+      "name": "Американо",
+      "category": "drinks",
+      "price": 800,
+      "ingredients": ["кофе"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_espresso",
+      "name": "Эспрессо",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["кофе"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_cappuccino",
+      "name": "Капучино",
+      "category": "drinks",
+      "price": 1100,
+      "ingredients": ["кофе", "молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_latte",
+      "name": "Латте",
+      "category": "drinks",
+      "price": 1200,
+      "ingredients": ["кофе", "молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_raf",
+      "name": "Раф",
+      "category": "drinks",
+      "price": 1400,
+      "ingredients": ["кофе", "сливки", "ванильный сироп"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_cocoa",
+      "name": "Какао",
+      "category": "drinks",
+      "price": 1000,
+      "ingredients": ["какао", "молоко"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_milkshake_vanilla",
+      "name": "Молочный коктейль ванильный",
+      "category": "drinks",
+      "price": 1400,
+      "ingredients": ["молоко", "мороженое", "ваниль"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_milkshake_choco",
+      "name": "Молочный коктейль шоколадный",
+      "category": "drinks",
+      "price": 1400,
+      "ingredients": ["молоко", "мороженое", "шоколад"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_milkshake_strawberry",
+      "name": "Молочный коктейль клубничный",
+      "category": "drinks",
+      "price": 1400,
+      "ingredients": ["молоко", "мороженое", "клубника"],
+      "removable": [],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_drink_energy",
+      "name": "Энергетик 0.45",
+      "category": "drinks",
+      "price": 900,
+      "ingredients": ["энергетический напиток"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_drink_ice_tea",
+      "name": "Холодный чай лимон 0.5",
+      "category": "drinks",
+      "price": 700,
+      "ingredients": ["холодный чай"],
+      "removable": [],
+      "allergens": []
+    },
+    {
+      "id": "big_breakfast_omelette",
+      "name": "Омлет",
+      "category": "breakfast",
+      "price": 1400,
+      "ingredients": ["яйцо", "молоко", "сливочное масло"],
+      "removable": ["молоко", "сливочное масло"],
+      "allergens": ["milk", "eggs"]
+    },
+    {
+      "id": "big_breakfast_omelette_ham",
+      "name": "Омлет с ветчиной и сыром",
+      "category": "breakfast",
+      "price": 1800,
+      "ingredients": ["яйцо", "молоко", "ветчина", "сыр"],
+      "removable": ["молоко", "сыр"],
+      "allergens": ["milk", "eggs"]
+    },
+    {
+      "id": "big_breakfast_scrambled",
+      "name": "Яичница с беконом",
+      "category": "breakfast",
+      "price": 1700,
+      "ingredients": ["яйцо", "бекон", "хлеб"],
+      "removable": ["бекон", "хлеб"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_breakfast_porridge_oat",
+      "name": "Овсяная каша",
+      "category": "breakfast",
+      "price": 1100,
+      "ingredients": ["овсяные хлопья", "молоко", "сливочное масло"],
+      "removable": ["овсяные хлопья", "молоко", "сливочное масло"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_breakfast_porridge_rice",
+      "name": "Рисовая каша",
+      "category": "breakfast",
+      "price": 1100,
+      "ingredients": ["рис", "молоко", "сахар"],
+      "removable": ["молоко", "сахар"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_breakfast_porridge_semolina",
+      "name": "Манная каша",
+      "category": "breakfast",
+      "price": 1000,
+      "ingredients": ["манка", "молоко", "сахар"],
+      "removable": ["манка", "молоко", "сахар"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_breakfast_croissant",
+      "name": "Круассан",
+      "category": "breakfast",
+      "price": 900,
+      "ingredients": ["круассан", "сливочное масло"],
+      "removable": ["круассан", "сливочное масло"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_breakfast_croissant_ham",
+      "name": "Круассан с ветчиной и сыром",
+      "category": "breakfast",
+      "price": 1500,
+      "ingredients": ["круассан", "ветчина", "сыр"],
+      "removable": ["круассан", "сыр"],
+      "allergens": ["gluten", "milk"]
+    },
+    {
+      "id": "big_breakfast_shakshuka",
+      "name": "Шакшука",
+      "category": "breakfast",
+      "price": 1900,
+      "ingredients": ["яйцо", "томаты", "болгарский перец", "лук", "хлеб"],
+      "removable": ["томаты", "болгарский перец", "лук"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_breakfast_breakfast_set",
+      "name": "Завтрак большой",
+      "category": "breakfast",
+      "price": 2600,
+      "ingredients": ["яйцо", "бекон", "сосиски", "фасоль", "тост"],
+      "removable": ["бекон", "сосиски", "фасоль"],
+      "allergens": ["eggs"]
+    },
+    {
+      "id": "big_breakfast_toast_avocado",
+      "name": "Тост с авокадо",
+      "category": "breakfast",
+      "price": 1900,
+      "ingredients": ["хлеб", "авокадо", "яйцо пашот"],
+      "removable": ["хлеб", "авокадо", "яйцо пашот"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_breakfast_toast_salmon",
+      "name": "Тост с лососем",
+      "category": "breakfast",
+      "price": 2400,
+      "ingredients": ["хлеб", "лосось", "сливочный сыр"],
+      "removable": ["хлеб", "сливочный сыр"],
+      "allergens": ["gluten", "milk", "fish"]
+    },
+    {
+      "id": "big_breakfast_granola",
+      "name": "Гранола с йогуртом",
+      "category": "breakfast",
+      "price": 1600,
+      "ingredients": ["гранола", "йогурт", "ягоды", "мед"],
+      "removable": ["гранола", "йогурт", "ягоды"],
+      "allergens": ["milk"]
+    },
+    {
+      "id": "big_breakfast_sandwich_club",
+      "name": "Клаб сэндвич",
+      "category": "breakfast",
+      "price": 2200,
+      "ingredients": ["хлеб", "курица", "бекон", "томаты", "салат", "майонез"],
+      "removable": ["хлеб", "бекон", "томаты"],
+      "allergens": ["gluten", "eggs"]
+    },
+    {
+      "id": "big_breakfast_sandwich_tuna",
+      "name": "Сэндвич с тунцом",
+      "category": "breakfast",
+      "price": 2000,
+      "ingredients": ["хлеб", "тунец", "огурец", "майонез"],
+      "removable": ["хлеб", "огурец", "майонез"],
+      "allergens": ["gluten", "eggs", "fish"]
+    }
+  ]
+}

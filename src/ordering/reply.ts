@@ -17,6 +17,11 @@ const CATEGORY_NAMES: Record<string, string> = {
   salads: "салаты",
   sides: "гарниры",
   drinks: "напитки",
+  sushi: "суши и сеты",
+  shawarma: "шаурма",
+  soups: "супы",
+  desserts: "десерты",
+  breakfast: "завтраки",
 };
 
 const ALLERGEN_NAMES: Record<Allergen, string> = {
