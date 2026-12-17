@@ -9,7 +9,7 @@ import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/ty
 import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
-import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
+import { NO_PENDING_ORDER_REPLY, TOO_MANY_MESSAGES_REPLY } from "./reply.ts";
 import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
@@ -47,6 +47,7 @@ function fakeStore(
     confirmedAt?: Date;
     menu?: typeof menu;
     unavailable?: string[];
+    recentMessages?: number;
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -67,6 +68,7 @@ function fakeStore(
       return options.history ?? [];
     },
     lastConfirmedAt: async () => options.confirmedAt ?? null,
+    countCustomerMessages: async () => options.recentMessages ?? 0,
     confirmPendingOrder: async () => {
       if (!options.pendingOrderId) {
         return null;
@@ -446,6 +448,19 @@ describe("handleMessage", () => {
 
     assert.ok(provider.requests[0]?.system.includes("big_hot_plov"));
     assert.equal(logged.mock.callCount(), 1);
+  });
+
+  test("refuses an eleventh message in a minute without calling the model or saving it", async () => {
+    const { store, messages, logs } = fakeStore({ recentMessages: 10 });
+    const provider = fakeProvider("{}");
+
+    const result = await handleMessage({ store, provider, model: "claude-haiku-5-5" }, message);
+
+    assert.equal(result.ok, false);
+    assert.equal(result.reply, TOO_MANY_MESSAGES_REPLY);
+    assert.equal(provider.requests.length, 0);
+    assert.deepEqual(messages, []);
+    assert.deepEqual(logs, []);
   });
 
   test("answers a too long message without calling the model", async () => {

@@ -3,7 +3,7 @@ import type { OrderStore } from "../../ordering/store.ts";
 import { findOrCreateCustomer } from "./customer-repo.ts";
 import { logLlmCall } from "./llm-call-repo.ts";
 import { loadMenu } from "./menu-repo.ts";
-import { loadRecentMessages, saveMessage } from "./message-repo.ts";
+import { countCustomerMessages, loadRecentMessages, saveMessage } from "./message-repo.ts";
 import { cancelPendingOrder, confirmPendingOrder, lastConfirmedAt, saveOrder } from "./order-repo.ts";
 import { latestOrder, loadRestaurantInfo } from "./restaurant-repo.ts";
 
@@ -13,6 +13,7 @@ export function createPgStore(db: pg.Pool): OrderStore {
     findOrCreateCustomer: (telegramChatId) => findOrCreateCustomer(db, telegramChatId),
     saveMessage: (scope, message) => saveMessage(db, scope, message),
     loadRecentMessages: (scope, query) => loadRecentMessages(db, scope, query),
+    countCustomerMessages: (scope, since) => countCustomerMessages(db, scope, since),
     saveOrder: (order) => saveOrder(db, order),
     confirmPendingOrder: (scope, since) => confirmPendingOrder(db, scope, since),
     cancelPendingOrder: (scope, since) => cancelPendingOrder(db, scope, since),

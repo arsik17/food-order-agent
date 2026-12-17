@@ -44,6 +44,7 @@ export interface OrderStore extends AgentData {
   findOrCreateCustomer(telegramChatId: number): Promise<Customer>;
   saveMessage(scope: DialogScope, message: DialogMessage): Promise<void>;
   loadRecentMessages(scope: DialogScope, query: HistoryQuery): Promise<DialogMessage[]>;
+  countCustomerMessages(scope: DialogScope, since: Date): Promise<number>;
   // saves the order as pending and cancels the pending one it replaces
   saveOrder(order: NewOrder): Promise<string>;
   // confirms the pending order and queues it for the crm. if a dish of it ran out since it was shown,

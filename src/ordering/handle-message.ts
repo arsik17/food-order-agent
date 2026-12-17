@@ -9,7 +9,14 @@ import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
-import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY, unavailableReply } from "./reply.ts";
+import {
+  FAILED_REPLY,
+  formatReply,
+  NO_PENDING_ORDER_REPLY,
+  TOO_LONG_REPLY,
+  TOO_MANY_MESSAGES_REPLY,
+  unavailableReply,
+} from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
 // a dialog ends with a confirmed order, so this is only a cap on the cost of a very long one
@@ -24,6 +31,9 @@ const DIALOG_WINDOW_MS = 30 * 60 * 1000;
 // measured on 250 dishes: accuracy is the same either way, search costs 6% more with a warm cache and
 // 43% less with a cold one, as in a quiet restaurant where the 5 minute cache runs out between orders
 export const FULL_MENU_LIMIT = 100;
+// every message is a paid model call, so one chat cannot send more than this in a minute.
+// the count is in the database, so it holds for several server instances too
+export const MESSAGES_PER_MINUTE = 10;
 
 export class UnknownRestaurantError extends Error {}
 
@@ -58,6 +68,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   }
   const customer = await store.findOrCreateCustomer(message.chatId);
   const scope: DialogScope = { customerId: customer.id, restaurantId: message.restaurantId };
+  // a refused message is not saved, so a chat that keeps sending is let through again a minute after it stops
+  if ((await store.countCustomerMessages(scope, new Date(Date.now() - 60_000))) >= MESSAGES_PER_MINUTE) {
+    return { ok: false, error: "too many messages", reply: TOO_MANY_MESSAGES_REPLY };
+  }
   const since = new Date(Date.now() - DIALOG_WINDOW_MS);
   // a confirmed order is done: the model must not see it again and put its dishes into the next order
   const confirmedAt = await store.lastConfirmedAt(scope);

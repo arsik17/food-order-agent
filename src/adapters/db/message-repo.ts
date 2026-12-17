@@ -26,3 +26,13 @@ export async function loadRecentMessages(
   );
   return rows.reverse();
 }
+
+export async function countCustomerMessages(db: pg.Pool, scope: DialogScope, since: Date): Promise<number> {
+  const { rows } = await db.query<{ count: number }>(
+    `select count(*)::int as count
+     from messages
+     where customer_id = $1 and restaurant_id = $2 and role = 'customer' and created_at > $3`,
+    [scope.customerId, scope.restaurantId, since],
+  );
+  return rows[0]?.count ?? 0;
+}
