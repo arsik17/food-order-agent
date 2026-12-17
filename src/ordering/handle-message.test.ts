@@ -276,6 +276,46 @@ describe("handleMessage", () => {
     assert.equal(logged.mock.callCount(), 1);
   });
 
+  test("asks the fallback model when the main provider fails in the middle of an answer", async (t) => {
+    const logged = t.mock.method(console, "error", () => {});
+    const { store, messages } = fakeStore();
+    let callCount = 0;
+    // the order step works, then the provider goes down before the agent answers
+    const flaky: LlmProvider = {
+      name: "anthropic",
+      complete: async () => {
+        callCount++;
+        if (callCount > 1) {
+          throw new Error("timeout");
+        }
+        return {
+          text: JSON.stringify({ status: "question" }),
+          stopReason: "end",
+          inputTokens: 100,
+          outputTokens: 20,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          latencyMs: 5,
+          toolCalls: [],
+        };
+      },
+    };
+
+    const result = await handleMessage(
+      {
+        store,
+        provider: flaky,
+        model: "claude-haiku-5-5",
+        fallback: { provider: fakeProvider("Работаем с 10:00 до 23:00."), model: "gemini-3.5-flash-lite" },
+      },
+      { ...message, text: "до скольки работаете?" },
+    );
+
+    assert.equal(result.reply, "Работаем с 10:00 до 23:00.");
+    assert.equal(messages.at(-1)?.text, "Работаем с 10:00 до 23:00.");
+    assert.equal(logged.mock.callCount(), 1);
+  });
+
   test("answers a too long message without calling the model", async () => {
     const { store, logs } = fakeStore();
     const provider = fakeProvider("{}");
