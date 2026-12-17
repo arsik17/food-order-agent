@@ -4,6 +4,7 @@ import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder } from "../domain/order.ts";
+import { isOpen } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
@@ -11,6 +12,7 @@ import type { LlmProvider } from "../llm/types.ts";
 import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
+  closedReply,
   FAILED_REPLY,
   formatReply,
   NO_PENDING_ORDER_REPLY,
@@ -48,6 +50,8 @@ export type Deps = {
   menuSearch?: MenuSearch;
   // the most all model calls may cost in 24 hours. a public bot without it is an open wallet
   dailyBudgetUsd?: number;
+  // the clock for opening hours, fixed in tests
+  now?: () => Date;
 };
 
 export type IncomingMessage = {
@@ -112,6 +116,17 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     const reply = await answerQuestion(deps, scope, menu, history, message.text);
     await store.saveMessage(scope, { role: "bot", text: reply });
     return { ok: true, decision, orderId: null, reply };
+  }
+
+  // an order outside opening hours would reach the crm at night, so it is neither saved nor confirmed
+  if (decision.status === "order" || decision.status === "confirm") {
+    const info = await store.loadRestaurantInfo(scope.restaurantId);
+    if (!isOpen(info, (deps.now ?? (() => new Date()))())) {
+      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      const reply = closedReply(info);
+      await store.saveMessage(scope, { role: "bot", text: reply });
+      return { ok: true, decision, orderId: null, reply };
+    }
   }
 
   let orderId: string | null = null;

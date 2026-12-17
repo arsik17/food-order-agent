@@ -11,6 +11,10 @@ export const PAUSED_REPLY = "Сейчас бот не принимает зак�
 export const TOO_MANY_MESSAGES_REPLY =
   "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
 
+export function closedReply(info: { opens_at: string; closes_at: string }): string {
+  return `Сейчас ресторан закрыт, мы работаем с ${info.opens_at} до ${info.closes_at}. Напишите, пожалуйста, в это время, и я приму заказ.`;
+}
+
 export function unavailableReply(names: string[]): string {
   const dishes = names.map((name) => `«${name}»`).join(", ");
   return `К сожалению, сейчас нет в наличии: ${dishes}. Заказ не подтвержден, напишите, что взять вместо.`;

@@ -49,6 +49,7 @@ function fakeStore(
     unavailable?: string[];
     recentMessages?: number;
     spentUsd?: number;
+    restaurant?: typeof restaurant;
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -58,7 +59,8 @@ function fakeStore(
   const historyQueries: HistoryQuery[] = [];
   const store: OrderStore = {
     loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? (options.menu ?? menu) : []),
-    loadRestaurantInfo: async () => restaurant,
+    // open all day unless a test asks for real hours, so the tests do not depend on when they run
+    loadRestaurantInfo: async () => options.restaurant ?? { ...restaurant, opens_at: "00:00", closes_at: "00:00" },
     latestOrder: async () => null,
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
     saveMessage: async (_scope, message) => {
@@ -450,6 +452,60 @@ describe("handleMessage", () => {
 
     assert.ok(provider.requests[0]?.system.includes("big_hot_plov"));
     assert.equal(logged.mock.callCount(), 1);
+  });
+
+  test("does not save an order while the restaurant is closed", async () => {
+    const { store, saved, messages } = fakeStore({ restaurant });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+    });
+
+    const result = await handleMessage(
+      // 00:44 in Almaty, as in the live chat
+      { store, provider: fakeProvider(reply), model: "claude-haiku-5-5", now: () => new Date("2026-12-17T19:44:00Z") },
+      { ...message, text: "плов" },
+    );
+
+    assert.deepEqual(saved, []);
+    assert.match(result.reply, /закрыт, мы работаем с 10:00 до 23:00/);
+    assert.equal(messages.at(-1)?.text, result.reply);
+  });
+
+  test("does not confirm an order while the restaurant is closed", async () => {
+    const { store, resolved } = fakeStore({ restaurant, pendingOrderId: "order-7" });
+
+    const result = await handleMessage(
+      {
+        store,
+        provider: fakeProvider(JSON.stringify({ status: "confirm", has_question: false })),
+        model: "claude-haiku-5-5",
+        now: () => new Date("2026-12-17T19:44:00Z"),
+      },
+      { ...message, text: "да" },
+    );
+
+    assert.deepEqual(resolved, []);
+    assert.match(result.reply, /закрыт/);
+  });
+
+  test("takes an order during opening hours", async () => {
+    const { store, saved } = fakeStore({ restaurant });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+    });
+
+    await handleMessage(
+      { store, provider: fakeProvider(reply), model: "claude-haiku-5-5", now: () => new Date("2026-12-17T09:00:00Z") },
+      { ...message, text: "плов" },
+    );
+
+    assert.equal(saved.length, 1);
   });
 
   test("stops calling the model once the daily budget is spent", async (t) => {

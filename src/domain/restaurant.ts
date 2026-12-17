@@ -24,3 +24,19 @@ export const restaurantInfoSchema = z.object({
 });
 
 export type RestaurantInfo = z.infer<typeof restaurantInfoSchema>;
+
+// the time in the restaurant's own timezone decides, not the server's. equal hours mean open all day,
+// and a restaurant open past midnight has closes_at before opens_at
+export function isOpen(info: Pick<RestaurantInfo, "timezone" | "opens_at" | "closes_at">, now: Date): boolean {
+  const local = now.toLocaleTimeString("en-GB", {
+    timeZone: info.timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const { opens_at: opens, closes_at: closes } = info;
+  if (opens === closes) {
+    return true;
+  }
+  return opens < closes ? local >= opens && local < closes : local >= opens || local < closes;
+}
