@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { categoryName, type MenuItem } from "../domain/menu.ts";
+import { allergenName, categoryName, type MenuItem } from "../domain/menu.ts";
 import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL } from "../llm/embeddings.ts";
 
-// what gets embedded for a dish: its name, kind and ingredients, the words a customer would use
+// what gets embedded for a dish: its name, kind, ingredients and allergens, the words a customer would use.
+// the allergens are there for "блюдо с орехами": "соус песто" alone does not tell the model there are nuts
 export function dishText(item: MenuItem): string {
-  return `${item.name}. ${categoryName(item.category)}. ${item.ingredients.join(", ")}`;
+  const allergens = item.allergens.length > 0 ? ` Аллергены: ${item.allergens.map(allergenName).join(", ")}.` : "";
+  return `${item.name}. ${categoryName(item.category)}. ${item.ingredients.join(", ")}.${allergens}`;
 }
 
 const menuEmbeddingsSchema = z.object({

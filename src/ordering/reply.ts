@@ -1,4 +1,4 @@
-import { type Allergen, categoryName, type MenuItem } from "../domain/menu.ts";
+import { allergenName, categoryName, type MenuItem } from "../domain/menu.ts";
 import { type Decision, type OrderNote, orderTotal, type RequestedItem } from "../domain/order.ts";
 
 export const WELCOME_REPLY =
@@ -40,15 +40,6 @@ export function unavailableReply(names: string[]): string {
   const dishes = names.map((name) => `«${name}»`).join(", ");
   return `К сожалению, сейчас нет в наличии: ${dishes}. Заказ не подтвержден, напишите, что взять вместо.`;
 }
-
-const ALLERGEN_NAMES: Record<Allergen, string> = {
-  gluten: "глютен",
-  milk: "молоко",
-  eggs: "яйца",
-  nuts: "орехи",
-  fish: "рыба",
-  sesame: "кунжут",
-};
 
 export function formatReply(decision: Decision, menu: MenuItem[]): string {
   const item = (id: string) => {
@@ -95,7 +86,7 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
     }
     case "allergen_conflict": {
       const name = item(decision.menu_item_id).name;
-      const conflict = `В блюде «${name}» есть ${andList(decision.allergens.map((allergen) => ALLERGEN_NAMES[allergen]))}`;
+      const conflict = `В блюде «${name}» есть ${andList(decision.allergens.map((allergen) => allergenName(allergen)))}`;
       const question =
         decision.candidates.length === 0
           ? `${conflict}, и похожей замены в меню нет. Убрать «${name}» из заказа? Или напишите, что взять вместо него.`
