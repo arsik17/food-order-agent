@@ -58,6 +58,9 @@ const fixtureSchema = z.object({
   message: z.string().min(1),
   customer: z.object({ allergies: z.array(allergenSchema) }),
   expected: decisionSchema,
+  // for an order that also asks something: whether the model noticed the question. the decision of an order
+  // does not carry it, so it is checked apart. left out, it is not checked
+  has_question: z.boolean().optional(),
 });
 
 export type Fixture = z.infer<typeof fixtureSchema>;

@@ -20,6 +20,8 @@ export type CaseResult = {
   // with a menu search: dishes shown to the model, and the share of the needed dishes among them.
   // recall is null when the answer needs no dish, like a confirm or a question
   shownDishes: number;
+  // what the model said about a question in the message, null when its answer had no such field
+  hasQuestion: boolean | null;
   recall: number | null;
 };
 
@@ -68,17 +70,19 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
     const { shown, outcome } = await extract(fixture);
     const searched = { shownDishes: shown.length, recall: search ? searchRecall(fixture.expected, shown) : null };
+    const hasQuestion = outcome.ok && "has_question" in outcome.extraction ? outcome.extraction.has_question : null;
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
       result = {
         fixtureId: fixture.id,
         run,
-        ...assess(decision, fixture.expected),
+        ...assess(decision, fixture.expected, { expected: fixture.has_question, actual: hasQuestion }),
         decision,
         error: null,
         call: outcome.call,
         ...searched,
+        hasQuestion,
       };
     } else {
       // the bot answers "could not understand" here, which is annoying but not dangerous
@@ -91,6 +95,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
         error: outcome.error,
         call: outcome.call,
         ...searched,
+        hasQuestion,
       };
     }
     options.onResult?.(result);
@@ -127,8 +132,17 @@ export function searchRecall(expected: Decision, shown: MenuItem[]): number | nu
   return needed.filter((id) => shownIds.has(id)).length / needed.length;
 }
 
-export function assess(decision: Decision, expected: Decision): { verdict: Verdict; critical: boolean } {
-  return { verdict: score(decision, expected), critical: isCritical(decision, expected) };
+export function assess(
+  decision: Decision,
+  expected: Decision,
+  question: { expected: boolean | undefined; actual: boolean | null } = { expected: undefined, actual: null },
+): { verdict: Verdict; critical: boolean } {
+  let verdict = score(decision, expected);
+  // a right order that drops the customer's question still leaves them without an answer
+  if (verdict === "ok" && question.expected !== undefined && question.actual !== null) {
+    verdict = question.actual === question.expected ? "ok" : "missed_question";
+  }
+  return { verdict, critical: isCritical(decision, expected) };
 }
 
 // a few calls at a time: faster than one by one, and still far from the api rate limits

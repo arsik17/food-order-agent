@@ -33,7 +33,13 @@ for (const file of files) {
         throw new Error(`${file}: fixture ${result.fixtureId} no longer exists`);
       }
       return result.decision
-        ? { ...result, ...assess(result.decision, fixture.expected) }
+        ? {
+            ...result,
+            ...assess(result.decision, fixture.expected, {
+              expected: fixture.has_question,
+              actual: result.hasQuestion ?? null,
+            }),
+          }
         : { ...result, critical: false };
     });
     summaries.push(summarize(rescored, saved.runs));
