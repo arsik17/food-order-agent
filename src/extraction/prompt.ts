@@ -1,7 +1,7 @@
 import type { DialogMessage } from "../domain/dialog.ts";
 import { ALLERGENS, type MenuItem } from "../domain/menu.ts";
 
-export const PROMPT_VERSION = "v9";
+export const PROMPT_VERSION = "v10";
 
 const RULES = `You turn the latest message from a food delivery customer into a structured request matched to the restaurant menu.
 
@@ -37,6 +37,7 @@ The input may start with earlier messages between the customer and the bot, olde
 
 - Customers use slang, diminutives, typos, Latin spelling, Kazakh or a mix of languages. Match by meaning, not by exact spelling: "пепперонка" is pepperoni, "фила" is Philadelphia.
 - A generic word like "pizza" or "rolls" is ambiguous when the menu has several items of that kind. If it has exactly one, it is a match.
+- Some items are versions of one dish: one is the plain version, and the others add something to its name, like a size, a flavor, a way of cooking or an extra. A request that names the dish plainly means the plain version: "колу" is "Coca-Cola 0.5" when the others are "Coca-Cola 1 л" and "Coca-Cola Zero 0.5", "лагман" is "Лагман" when the others are "Жареный лагман" and "Суп лагман". The customer sees the order before confirming and can change it. If no version is plain, like "Чизкейк Нью-Йорк" and "Чизкейк ягодный", it is ambiguous.
 - Do not guess. If you are not sure which item the customer means, use ambiguous.
 
 ## Quantities
