@@ -33,15 +33,21 @@ export type MenuSelection = {
 // "пепперони и колу" as one query finds pizzas and loses the cola, so every part of a list is searched too.
 // a wrong split, like "пицца с курицей и грибами", only adds a few dishes: the whole message is still searched
 const LIST_SEPARATOR = /,|;|\n|\+|\s+и\s+|\s+плюс\s+|\s+еще\s+|\s+ещё\s+/i;
+// a real order has a few items. without a cap a message of commas would turn into hundreds of searches
+const MAX_PARTS = 8;
 
 // "да" or "убери колу" finds nothing on its own, so the bot's last message, which names the dishes,
 // is searched together with the customer's answer
 export function searchQueries(lastBotMessage: string | null, message: string): string[] {
   const whole = lastBotMessage ? `${lastBotMessage}\n${message}` : message;
-  const parts = message
-    .split(LIST_SEPARATOR)
-    .map((part) => part.trim())
-    .filter((part) => part.length > 1);
+  const parts = [
+    ...new Set(
+      message
+        .split(LIST_SEPARATOR)
+        .map((part) => part.trim())
+        .filter((part) => part.length > 1),
+    ),
+  ].slice(0, MAX_PARTS);
   return parts.length > 1 ? [whole, ...parts] : [whole];
 }
 

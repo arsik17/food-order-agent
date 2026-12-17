@@ -81,6 +81,12 @@ describe("searchQueries", () => {
     ]);
   });
 
+  test("keeps at most eight different parts, so a message of commas cannot start hundreds of searches", () => {
+    const queries = searchQueries(null, Array.from({ length: 300 }, (_, i) => `блюдо${i % 20}`).join(", "));
+    assert.equal(queries.length, 1 + 8);
+    assert.equal(new Set(queries).size, queries.length);
+  });
+
   test("does not split a word that only contains the letter и", () => {
     assert.deepEqual(searchQueries(null, "пицца с ветчиной"), ["пицца с ветчиной"]);
   });
