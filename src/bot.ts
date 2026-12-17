@@ -1,3 +1,4 @@
+import type { ChatQueue } from "./messaging/chat-queue.ts";
 import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger.ts";
 import { type Deps, handleMessage } from "./ordering/handle-message.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
@@ -9,6 +10,7 @@ export type BotDeps = {
   deps: Deps;
   messenger: Messenger;
   updates: UpdateLog;
+  chats: ChatQueue;
   restaurantId: string;
 };
 
@@ -26,16 +28,18 @@ export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void
     return;
   }
 
-  let reply: string;
-  try {
-    const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
-    reply = result.reply;
-  } catch (error) {
-    console.error(error);
-    reply = ERROR_REPLY;
-  }
-
-  await send(bot, chatId, reply);
+  // the reply is sent inside the queue too, so the customer gets answers in the order of their messages
+  await bot.chats(chatId, async () => {
+    let reply: string;
+    try {
+      const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
+      reply = result.reply;
+    } catch (error) {
+      console.error(error);
+      reply = ERROR_REPLY;
+    }
+    await send(bot, chatId, reply);
+  });
 }
 
 async function send(bot: BotDeps, chatId: number, text: string): Promise<void> {

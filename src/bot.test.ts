@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import { answer, type BotDeps } from "./bot.ts";
 import type { LlmProvider } from "./llm/types.ts";
+import { createChatQueue } from "./messaging/chat-queue.ts";
 import { ERROR_REPLY, WELCOME_REPLY } from "./ordering/reply.ts";
 import type { OrderStore } from "./ordering/store.ts";
 
@@ -35,6 +36,7 @@ function fakeBot(options: { failSend?: boolean } = {}) {
         return true;
       },
     },
+    chats: createChatQueue(),
     restaurantId: "demo-almaty",
   };
   return { bot, sent };

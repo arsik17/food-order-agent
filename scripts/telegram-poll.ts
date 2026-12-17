@@ -10,7 +10,7 @@ if (!config.TELEGRAM_BOT_TOKEN) {
 }
 
 const telegram = createTelegramClient(config.TELEGRAM_BOT_TOKEN);
-const { db, deps, updates: seen } = createApp();
+const { db, deps, updates: seen, chats } = createApp();
 
 // a stop signal cuts the 30 second wait for new messages, but a message being answered is finished first
 const stop = new AbortController();
@@ -36,7 +36,10 @@ while (!stop.signal.aborted) {
     if (update.message) {
       console.log(`${update.message.chatId}: ${update.message.text}`);
     }
-    await answer({ deps, messenger: telegram, updates: seen, restaurantId: config.TELEGRAM_RESTAURANT_ID }, update);
+    await answer(
+      { deps, messenger: telegram, updates: seen, chats, restaurantId: config.TELEGRAM_RESTAURANT_ID },
+      update,
+    );
   }
 }
 

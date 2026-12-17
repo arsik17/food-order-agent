@@ -4,11 +4,12 @@ import { createPgUpdateLog } from "./adapters/db/update-log.ts";
 import { config } from "./config.ts";
 import { MODELS } from "./llm/models.ts";
 import { createProvider } from "./llm/providers.ts";
+import { type ChatQueue, createChatQueue } from "./messaging/chat-queue.ts";
 import type { UpdateLog } from "./messaging/messenger.ts";
 import type { Deps } from "./ordering/handle-message.ts";
 
 // the one place where real adapters are put together, for the http server and the polling script alike
-export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog } {
+export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chats: ChatQueue } {
   const db = new pg.Pool({ connectionString: config.DATABASE_URL });
   const deps: Deps = {
     store: createPgStore(db),
@@ -18,5 +19,5 @@ export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog } {
       fallback: { provider: createProvider(MODELS[config.FALLBACK_MODEL].provider), model: config.FALLBACK_MODEL },
     }),
   };
-  return { db, deps, updates: createPgUpdateLog(db, "telegram") };
+  return { db, deps, updates: createPgUpdateLog(db, "telegram"), chats: createChatQueue() };
 }

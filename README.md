@@ -135,7 +135,7 @@ The first call with a new schema is slow while the API compiles it, so every run
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
-- Two messages from the same chat at the same moment are handled in parallel and can both save an order, so the second one cancels the first. Handling one chat at a time needs a lock per chat.
+- Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
 - No limit on how many messages one chat can send per minute, and every message costs a model call.
 - Logs are plain `console` output, not structured logs with chat and order ids.
 - The SQL in the repositories was checked by hand against a local database, there are no automated integration tests for it yet.
