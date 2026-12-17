@@ -8,6 +8,11 @@ function optional<T extends z.ZodType>(schema: T) {
 
 const modelId = z.enum(Object.keys(MODELS) as [ModelId, ...ModelId[]]);
 
+const flag = z
+  .enum(["true", "false"])
+  .default("false")
+  .transform((value) => value === "true");
+
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   ANTHROPIC_API_KEY: z.string().min(1),
@@ -19,11 +24,14 @@ const envSchema = z.object({
   // used only when the main model's provider fails or times out, so it should be another provider
   FALLBACK_MODEL: optional(modelId),
   PORT: z.coerce.number().int().positive().default(3000),
+  // local development listens on this machine only, a host like render needs 0.0.0.0
+  HOST: z.string().min(1).default("127.0.0.1"),
   // POST /message takes any chat id without a check, so it exists only when turned on for local testing
-  ENABLE_TEST_ROUTE: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((value) => value === "true"),
+  ENABLE_TEST_ROUTE: flag,
+  // the most all model calls may cost in 24 hours, in dollars. leave it unset only on a machine nobody else can reach
+  DAILY_BUDGET_USD: optional(z.coerce.number().positive()),
+  // runs the crm delivery inside the web server, for a host that gives one process. otherwise npm run crm:worker
+  RUN_CRM_WORKER: flag,
   // one bot serves one restaurant
   TELEGRAM_BOT_TOKEN: optional(z.string().min(1)),
   TELEGRAM_RESTAURANT_ID: z.string().min(1).default("demo-almaty"),

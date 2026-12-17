@@ -1,10 +1,13 @@
 import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { z } from "zod";
+import { createWebhookCrm } from "./adapters/crm-webhook.ts";
+import { createPgOutbox } from "./adapters/db/outbox-repo.ts";
 import { createTelegramClient, parseUpdate } from "./adapters/telegram.ts";
 import { createApp } from "./app.ts";
 import { answer } from "./bot.ts";
 import { config } from "./config.ts";
+import { startCrmWorker } from "./crm/worker.ts";
 import { log } from "./logger.ts";
 import { handleMessage, UnknownRestaurantError } from "./ordering/handle-message.ts";
 
@@ -29,6 +32,17 @@ class HttpError extends Error {
 
 const { db, deps, updates, chats } = createApp();
 const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramClient(config.TELEGRAM_BOT_TOKEN) : null;
+const crmWorker = startWorkerIfAsked();
+
+function startWorkerIfAsked() {
+  if (!config.RUN_CRM_WORKER) {
+    return null;
+  }
+  if (!config.CRM_WEBHOOK_URL || !config.CRM_WEBHOOK_SECRET) {
+    throw new Error("RUN_CRM_WORKER needs CRM_WEBHOOK_URL and CRM_WEBHOOK_SECRET");
+  }
+  return startCrmWorker(createPgOutbox(db), createWebhookCrm(config.CRM_WEBHOOK_URL, config.CRM_WEBHOOK_SECRET));
+}
 
 const server = createServer(async (req, res) => {
   try {
@@ -55,15 +69,17 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(config.PORT, "127.0.0.1", () => {
+server.listen(config.PORT, config.HOST, () => {
   log.info("listening", { port: config.PORT });
 });
 
 // on a stop signal: take no new requests, let the open ones finish, then close the database pool
 function shutdown(signal: string): void {
   log.info("stopping, finishing open requests", { signal });
-  server.close(() => {
-    db.end().then(() => log.info("stopped"));
+  server.close(async () => {
+    await crmWorker?.stop();
+    await db.end();
+    log.info("stopped");
   });
   server.closeIdleConnections();
   setTimeout(() => {
