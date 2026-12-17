@@ -1,0 +1,22 @@
+{
+  "id": "L46_shawarma_mix",
+  "tags": [
+    "near_duplicate"
+  ],
+  "history": [],
+  "message": "шаурму микс",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_mix",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

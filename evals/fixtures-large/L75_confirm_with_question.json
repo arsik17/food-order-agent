@@ -1,0 +1,24 @@
+{
+  "id": "L75_confirm_with_question",
+  "tags": [
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "бургер с беконом"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nБургер с беконом x1, 3200 тг\nИтого: 3200 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "да, а через сколько привезете?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "confirm",
+    "has_question": true
+  }
+}

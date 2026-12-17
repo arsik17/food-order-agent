@@ -1,0 +1,22 @@
+{
+  "id": "L49_ginger_tea",
+  "tags": [
+    "near_duplicate"
+  ],
+  "history": [],
+  "message": "чай имбирный",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_tea_ginger",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

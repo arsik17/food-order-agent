@@ -1,0 +1,18 @@
+{
+  "id": "L64_kharcho_absent",
+  "tags": [
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "суп харчо",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "суп харчо"
+    ]
+  }
+}

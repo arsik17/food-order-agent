@@ -1,0 +1,34 @@
+{
+  "id": "L36_voice_borsch_no_sour_cream",
+  "tags": [
+    "voice",
+    "modifiers"
+  ],
+  "history": [],
+  "message": "борщ сметану не надо и компот",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_soup_borsch",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_compote",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_removable",
+        "menu_item_id": "big_soup_borsch",
+        "ingredient": "сметана"
+      }
+    ]
+  }
+}

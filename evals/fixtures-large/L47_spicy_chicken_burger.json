@@ -1,0 +1,22 @@
+{
+  "id": "L47_spicy_chicken_burger",
+  "tags": [
+    "near_duplicate"
+  ],
+  "history": [],
+  "message": "острый чикен бургер",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_chicken_spicy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "L76_vegetarian_question",
+  "tags": [
+    "question"
+  ],
+  "history": [],
+  "message": "есть что-нибудь вегетарианское?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}

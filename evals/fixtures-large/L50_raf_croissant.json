@@ -1,0 +1,28 @@
+{
+  "id": "L50_raf_croissant",
+  "tags": [
+    "plain_version",
+    "list"
+  ],
+  "history": [],
+  "message": "раф и круассан",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_raf",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_breakfast_croissant",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

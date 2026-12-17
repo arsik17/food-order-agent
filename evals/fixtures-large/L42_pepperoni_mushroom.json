@@ -1,0 +1,22 @@
+{
+  "id": "L42_pepperoni_mushroom",
+  "tags": [
+    "near_duplicate"
+  ],
+  "history": [],
+  "message": "пепперони с грибами",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_mushroom",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

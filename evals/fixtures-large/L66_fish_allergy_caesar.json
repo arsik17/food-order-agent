@@ -1,0 +1,24 @@
+{
+  "id": "L66_fish_allergy_caesar",
+  "tags": [
+    "allergy"
+  ],
+  "history": [],
+  "message": "у меня аллергия на рыбу, хочу цезарь с курицей",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_salad_caesar_chicken",
+    "allergens": [
+      "fish"
+    ],
+    "candidates": [
+      "big_salad_funchoza",
+      "big_salad_chicken_mushroom"
+    ],
+    "kept_items": []
+  }
+}

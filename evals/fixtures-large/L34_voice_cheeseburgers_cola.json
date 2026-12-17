@@ -1,0 +1,29 @@
+{
+  "id": "L34_voice_cheeseburgers_cola",
+  "tags": [
+    "voice",
+    "list",
+    "quantity"
+  ],
+  "history": [],
+  "message": "три чизбургера две колы",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_cheese",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

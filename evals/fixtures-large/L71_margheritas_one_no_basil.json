@@ -1,0 +1,30 @@
+{
+  "id": "L71_margheritas_one_no_basil",
+  "tags": [
+    "modifiers",
+    "quantity"
+  ],
+  "history": [],
+  "message": "две маргариты, одну без базилика",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": [
+          "базилик"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

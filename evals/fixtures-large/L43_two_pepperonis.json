@@ -1,0 +1,28 @@
+{
+  "id": "L43_two_pepperonis",
+  "tags": [
+    "near_duplicate",
+    "list"
+  ],
+  "history": [],
+  "message": "двойную пепперони и пепперони острую",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_double",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_pizza_pepperoni_spicy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "L57_gunkan_ambiguous",
+  "tags": [
+    "ambiguous"
+  ],
+  "history": [],
+  "message": "гункан",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "big_sushi_tobiko",
+      "big_sushi_crab",
+      "big_sushi_salmon_gunkan"
+    ]
+  }
+}

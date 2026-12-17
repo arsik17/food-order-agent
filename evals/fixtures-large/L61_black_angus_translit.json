@@ -1,0 +1,22 @@
+{
+  "id": "L61_black_angus_translit",
+  "tags": [
+    "typo"
+  ],
+  "history": [],
+  "message": "бургер блек ангус",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_black_angus",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

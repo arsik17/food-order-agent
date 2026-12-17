@@ -1,0 +1,28 @@
+{
+  "id": "L51_plain_cola_fries",
+  "tags": [
+    "plain_version",
+    "list"
+  ],
+  "history": [],
+  "message": "колу и фри",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_fries",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

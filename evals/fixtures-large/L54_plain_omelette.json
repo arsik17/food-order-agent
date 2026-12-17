@@ -1,0 +1,22 @@
+{
+  "id": "L54_plain_omelette",
+  "tags": [
+    "plain_version"
+  ],
+  "history": [],
+  "message": "омлет",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_breakfast_omelette",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "L63_hot_dog_absent",
+  "tags": [
+    "not_in_menu",
+    "list"
+  ],
+  "history": [],
+  "message": "хот-дог и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "хот-дог"
+    ]
+  }
+}

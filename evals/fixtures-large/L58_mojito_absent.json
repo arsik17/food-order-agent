@@ -1,0 +1,19 @@
+{
+  "id": "L58_mojito_absent",
+  "tags": [
+    "typo",
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "пеперони и мохито",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "мохито"
+    ]
+  }
+}

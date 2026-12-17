@@ -1,0 +1,22 @@
+{
+  "id": "L60_shavukha_slang",
+  "tags": [
+    "slang"
+  ],
+  "history": [],
+  "message": "шавуху с курицей",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_chicken",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

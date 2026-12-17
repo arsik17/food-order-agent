@@ -1,0 +1,22 @@
+{
+  "id": "L53_plain_salmon_sushi",
+  "tags": [
+    "plain_version"
+  ],
+  "history": [],
+  "message": "суши с лососем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_sushi_salmon",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

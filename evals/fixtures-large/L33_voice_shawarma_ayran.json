@@ -1,0 +1,28 @@
+{
+  "id": "L33_voice_shawarma_ayran",
+  "tags": [
+    "voice",
+    "list"
+  ],
+  "history": [],
+  "message": "э ну мне это шаурму с говядиной большую и айран",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_beef_big",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

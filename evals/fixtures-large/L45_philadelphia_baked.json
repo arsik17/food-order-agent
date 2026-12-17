@@ -1,0 +1,22 @@
+{
+  "id": "L45_philadelphia_baked",
+  "tags": [
+    "near_duplicate"
+  ],
+  "history": [],
+  "message": "запеченную филадельфию",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_roll_philadelphia_baked",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

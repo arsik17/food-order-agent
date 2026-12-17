@@ -1,0 +1,23 @@
+{
+  "id": "L44_philadelphia_gold_two",
+  "tags": [
+    "near_duplicate",
+    "quantity"
+  ],
+  "history": [],
+  "message": "филадельфию голд две",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_roll_philadelphia_gold",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

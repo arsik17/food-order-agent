@@ -1,0 +1,23 @@
+{
+  "id": "L48_crispy_burger",
+  "tags": [
+    "near_duplicate",
+    "slang"
+  ],
+  "history": [],
+  "message": "криспи бургер",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_chicken_crispy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "L41_kazakh_one_plov",
+  "tags": [
+    "kazakh",
+    "plain_version"
+  ],
+  "history": [],
+  "message": "бір плов",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

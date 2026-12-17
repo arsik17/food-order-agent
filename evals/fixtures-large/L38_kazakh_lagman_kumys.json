@@ -1,0 +1,28 @@
+{
+  "id": "L38_kazakh_lagman_kumys",
+  "tags": [
+    "kazakh",
+    "list"
+  ],
+  "history": [],
+  "message": "екі лагман және кумыс",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_lagman",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_kumys",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "L52_plain_manty",
+  "tags": [
+    "plain_version"
+  ],
+  "history": [],
+  "message": "манты",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_manty",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

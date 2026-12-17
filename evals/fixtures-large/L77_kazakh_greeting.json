@@ -1,0 +1,15 @@
+{
+  "id": "L77_kazakh_greeting",
+  "tags": [
+    "not_order",
+    "kazakh"
+  ],
+  "history": [],
+  "message": "сәлем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "not_order"
+  }
+}

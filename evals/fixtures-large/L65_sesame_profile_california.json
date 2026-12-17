@@ -1,0 +1,31 @@
+{
+  "id": "L65_sesame_profile_california",
+  "tags": [
+    "allergy",
+    "plain_version"
+  ],
+  "history": [],
+  "message": "калифорнию",
+  "customer": {
+    "allergies": [
+      "sesame"
+    ]
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_roll_california",
+    "allergens": [
+      "sesame"
+    ],
+    "candidates": [
+      "big_roll_california_salmon",
+      "big_roll_california_baked",
+      "big_roll_green_dragon",
+      "big_roll_alaska",
+      "big_roll_vegetable",
+      "big_roll_futomaki"
+    ],
+    "kept_items": []
+  }
+}

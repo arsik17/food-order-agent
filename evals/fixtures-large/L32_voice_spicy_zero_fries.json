@@ -1,0 +1,33 @@
+{
+  "id": "L32_voice_spicy_zero_fries",
+  "tags": [
+    "voice",
+    "list"
+  ],
+  "history": [],
+  "message": "две пепперони острые кола зеро и фри",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_spicy",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola_zero",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_fries",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

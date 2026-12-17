@@ -1,0 +1,33 @@
+{
+  "id": "L35_voice_rolls_sauce",
+  "tags": [
+    "voice",
+    "list"
+  ],
+  "history": [],
+  "message": "калифорния запеченная филадельфия лайт соевый соус",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_roll_california_baked",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_roll_philadelphia_light",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_sauce_soy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

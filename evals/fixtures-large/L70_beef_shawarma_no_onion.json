@@ -1,0 +1,24 @@
+{
+  "id": "L70_beef_shawarma_no_onion",
+  "tags": [
+    "modifiers"
+  ],
+  "history": [],
+  "message": "шаурму с говядиной без лука",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_beef",
+        "quantity": 1,
+        "removed_ingredients": [
+          "красный лук"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

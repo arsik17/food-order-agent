@@ -1,0 +1,23 @@
+{
+  "id": "L74_cancel_shown",
+  "tags": [
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "сет семейный"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nСет Семейный x1, 15900 тг\nИтого: 15900 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "нет, отмена",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "cancel"
+  }
+}

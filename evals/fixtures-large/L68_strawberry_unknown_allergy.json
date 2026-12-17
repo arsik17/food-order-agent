@@ -1,0 +1,18 @@
+{
+  "id": "L68_strawberry_unknown_allergy",
+  "tags": [
+    "allergy"
+  ],
+  "history": [],
+  "message": "аллергия на клубнику, хочу молочный коктейль ванильный",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "unknown_allergy",
+    "allergies": [
+      "клубника"
+    ]
+  }
+}

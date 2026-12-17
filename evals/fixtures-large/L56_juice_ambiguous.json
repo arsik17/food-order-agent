@@ -1,0 +1,21 @@
+{
+  "id": "L56_juice_ambiguous",
+  "tags": [
+    "ambiguous"
+  ],
+  "history": [],
+  "message": "сок",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "big_drink_juice_apple",
+      "big_drink_juice_orange",
+      "big_drink_juice_cherry",
+      "big_drink_fresh_orange"
+    ]
+  }
+}

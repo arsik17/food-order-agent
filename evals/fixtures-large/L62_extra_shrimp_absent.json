@@ -1,0 +1,18 @@
+{
+  "id": "L62_extra_shrimp_absent",
+  "tags": [
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "гавайскую с креветками",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "гавайская с креветками"
+    ]
+  }
+}

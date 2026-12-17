@@ -1,0 +1,22 @@
+{
+  "id": "L59_double_cheese_typo",
+  "tags": [
+    "typo"
+  ],
+  "history": [],
+  "message": "чизбургер двойнй",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_double_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "L72_answer_strawberry_shake",
+  "tags": [
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "молочный коктейль и сырники"
+    },
+    {
+      "role": "bot",
+      "text": "Уточните, пожалуйста, какое блюдо: Молочный коктейль ванильный, Молочный коктейль шоколадный или Молочный коктейль клубничный?"
+    }
+  ],
+  "message": "клубничный",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_milkshake_strawberry",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_dessert_syrniki",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

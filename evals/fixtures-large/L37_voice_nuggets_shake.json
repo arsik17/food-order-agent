@@ -1,0 +1,28 @@
+{
+  "id": "L37_voice_nuggets_shake",
+  "tags": [
+    "voice",
+    "list"
+  ],
+  "history": [],
+  "message": "наггетсы и молочный коктейль клубничный",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_side_nuggets",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_milkshake_strawberry",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "L69_cheeseburger_no_pickles",
+  "tags": [
+    "modifiers"
+  ],
+  "history": [],
+  "message": "чизбургер без огурцов",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_cheese",
+        "quantity": 1,
+        "removed_ingredients": [
+          "соленые огурцы"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

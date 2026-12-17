@@ -1,0 +1,29 @@
+{
+  "id": "L40_kazakh_manty_ayran",
+  "tags": [
+    "kazakh",
+    "list",
+    "quantity"
+  ],
+  "history": [],
+  "message": "үш манты мен айран",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_manty",
+        "quantity": 3,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

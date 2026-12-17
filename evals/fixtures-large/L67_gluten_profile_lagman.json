@@ -1,0 +1,32 @@
+{
+  "id": "L67_gluten_profile_lagman",
+  "tags": [
+    "allergy",
+    "list"
+  ],
+  "history": [],
+  "message": "лагман и айран",
+  "customer": {
+    "allergies": [
+      "gluten"
+    ]
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_hot_lagman",
+    "allergens": [
+      "gluten"
+    ],
+    "candidates": [
+      "big_hot_plov"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "big_drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ]
+  }
+}
