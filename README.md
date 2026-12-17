@@ -126,10 +126,32 @@ The scorer ([src/evals/score.ts](src/evals/score.ts)) compares the decision with
 
 The first call with a new schema is slow while the API compiles it, so every run starts with a warm-up call that is not counted.
 
+### Agent answers
+
+```bash
+npm run eval:agent -- --models claude-haiku-5-5,gemini-3.5-flash-lite,gpt-5.4-nano --runs 2
+```
+
+The agent's answers are free text, so they are checked by rules ([src/evals/agent/check.ts](src/evals/agent/check.ts)). Each of the 20 fixtures in [evals/agent-fixtures](evals/agent-fixtures) says which tools the agent has to call, which facts the reply must contain (any of a few spellings, like "2400" or "2 400") and what it must not say. The tools read the demo data from files, with a fixed clock, so "are you open now?" has one right answer. Saying something forbidden counts as critical.
+
+| Model                 | Accuracy | Stable | Critical | Cost per 100 answers | Latency p50 |
+| --------------------- | -------- | ------ | -------- | -------------------- | ----------- |
+| Claude Haiku 5.5      | 100%     | 20/20  | 0        | $0.014               | 1.8 s       |
+| Gemini 3.5 Flash-Lite | 95%      | 18/20  | 0        | $0.053               | 1.3 s       |
+| GPT-5.4 nano          | 95%      | 18/20  | 1        | $0.037               | 5.0 s       |
+
+2 runs per model. What the failures were:
+
+- Gemini and GPT-5.4 nano both said there are no dishes without gluten. Plov, fries and drinks have none. The check reported it as a missing fact, because the false claim was worded differently each time and no rule could list every wording.
+- GPT-5.4 nano offered to take an order for tomorrow when the restaurant was closed. The bot cannot do that. This one was caught as critical, because the fixture forbids it.
+- In an earlier run GPT-5.4 nano called `get_menu` five times in a row and hit the step limit, so the customer got the fallback reply instead of an answer.
+
+Rules are cheap and give the same result every time, but they miss a wrong claim in new words and sometimes fail a right answer worded in an unexpected way. Two fixtures had to be widened after the first runs for that reason. A judge model that compares the reply with the tool results would catch the gluten case; it is not built yet.
+
 ## Limitations
 
 - The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
-- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and manual testing found what they would catch: once the agent added a detail that is not in the data ("payment is chosen when ordering"), and once it told a customer their confirmed order was a mistake, because its prompt said it cannot confirm orders. The prompt is fixed, but only a manual chat shows it.
+- The agent's answers are checked by rules only: required tools, required facts and forbidden phrases. A made up detail in new words, like "payment is chosen when ordering" from a manual test, passes the rules. That needs a judge model that compares the reply with the tool results.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
 - The model sees 20 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window. Taking everything since the last finished order would fix that.
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
