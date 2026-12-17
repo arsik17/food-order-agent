@@ -5,6 +5,7 @@ import { createTelegramClient, parseUpdate } from "./adapters/telegram.ts";
 import { createApp } from "./app.ts";
 import { answer } from "./bot.ts";
 import { config } from "./config.ts";
+import { log } from "./logger.ts";
 import { handleMessage, UnknownRestaurantError } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -49,24 +50,24 @@ const server = createServer(async (req, res) => {
       sendJson(res, 404, { error: error.message });
       return;
     }
-    console.error(error);
+    log.error("request failed", error, { method: req.method, url: req.url });
     sendJson(res, 500, { error: "internal error" });
   }
 });
 
 server.listen(config.PORT, "127.0.0.1", () => {
-  console.log(`listening on http://localhost:${config.PORT}`);
+  log.info("listening", { port: config.PORT });
 });
 
 // on a stop signal: take no new requests, let the open ones finish, then close the database pool
 function shutdown(signal: string): void {
-  console.log(`${signal} received, finishing open requests`);
+  log.info("stopping, finishing open requests", { signal });
   server.close(() => {
-    db.end().then(() => console.log("stopped"));
+    db.end().then(() => log.info("stopped"));
   });
   server.closeIdleConnections();
   setTimeout(() => {
-    console.error("requests did not finish in time, exiting");
+    log.warn("requests did not finish in time, exiting");
     process.exit(1);
   }, SHUTDOWN_TIMEOUT_MS).unref();
 }
@@ -79,7 +80,7 @@ async function handleHealth(res: ServerResponse): Promise<void> {
     await db.query("select 1");
     sendJson(res, 200, { ok: true });
   } catch (error) {
-    console.error(error);
+    log.error("health check failed", error);
     sendJson(res, 503, { ok: false });
   }
 }

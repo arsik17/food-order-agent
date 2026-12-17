@@ -1,3 +1,4 @@
+import { log } from "../logger.ts";
 import type { Crm, Outbox } from "./types.ts";
 
 export const MAX_ATTEMPTS = 8;
@@ -24,12 +25,20 @@ export async function deliverDue(
     try {
       await crm.sendDeal(await outbox.loadDeal(entry.orderId));
       await outbox.markSent(entry);
+      log.info("order sent to crm", { orderId: entry.orderId, attempt: entry.attempts });
       sent++;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       const nextAttemptAt =
         entry.attempts >= MAX_ATTEMPTS ? null : new Date(now().getTime() + retryDelayMs(entry.attempts));
       await outbox.markFailed(entry, message, nextAttemptAt);
+      // the last attempt is an error someone has to look at, the earlier ones only a warning
+      const fields = { orderId: entry.orderId, attempt: entry.attempts, nextAttemptAt };
+      if (nextAttemptAt) {
+        log.warn("crm did not take the order, will retry", { ...fields, error: message });
+      } else {
+        log.error("crm did not take the order, giving up", error, fields);
+      }
       failed++;
     }
   }

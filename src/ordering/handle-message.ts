@@ -8,6 +8,7 @@ import { extractOrder } from "../extraction/extract-order.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
+import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
   FAILED_REPLY,
@@ -68,6 +69,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   }
   const customer = await store.findOrCreateCustomer(message.chatId);
   const scope: DialogScope = { customerId: customer.id, restaurantId: message.restaurantId };
+  addLogContext({ customerId: customer.id });
   // a refused message is not saved, so a chat that keeps sending is let through again a minute after it stops
   if ((await store.countCustomerMessages(scope, new Date(Date.now() - 60_000))) >= MESSAGES_PER_MINUTE) {
     return { ok: false, error: "too many messages", reply: TOO_MANY_MESSAGES_REPLY };
@@ -146,7 +148,7 @@ async function withFallback<T>(deps: Deps, call: (provider: LlmProvider, model: 
     if (!deps.fallback) {
       throw error;
     }
-    console.error(`${deps.model} failed, trying ${deps.fallback.model}`, error);
+    log.error("model failed, trying the fallback", error, { model: deps.model, fallback: deps.fallback.model });
     return call(deps.fallback.provider, deps.fallback.model);
   }
 }
@@ -166,7 +168,7 @@ async function menuForModel(
     return await searchAndLog(deps, deps.menuSearch, scope, menu, searchQueries(history, text));
   } catch (error) {
     // the whole menu costs more but still works, so a failed search does not stop the order
-    console.error("menu search failed, sending the whole menu", error);
+    log.error("menu search failed, sending the whole menu", error);
     return null;
   }
 }

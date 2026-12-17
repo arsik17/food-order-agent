@@ -1,3 +1,4 @@
+import { log, withLogContext } from "./logger.ts";
 import type { ChatQueue } from "./messaging/chat-queue.ts";
 import type { IncomingUpdate, Messenger, UpdateLog } from "./messaging/messenger.ts";
 import { type Deps, handleMessage } from "./ordering/handle-message.ts";
@@ -28,24 +29,36 @@ export async function answer(bot: BotDeps, update: IncomingUpdate): Promise<void
     return;
   }
 
-  // the reply is sent inside the queue too, so the customer gets answers in the order of their messages
-  await bot.chats(chatId, async () => {
-    let reply: string;
-    try {
-      const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
-      reply = result.reply;
-    } catch (error) {
-      console.error(error);
-      reply = ERROR_REPLY;
-    }
-    await send(bot, chatId, reply);
-  });
+  // every log line of this message carries its update and chat. the text itself is not logged: it can hold
+  // an address or an allergy, and it is in the messages table anyway
+  const fields = { updateId: update.updateId, chatId, restaurantId: bot.restaurantId };
+  await withLogContext(fields, () =>
+    // the reply is sent inside the queue too, so the customer gets answers in the order of their messages
+    bot.chats(chatId, async () => {
+      const startedAt = performance.now();
+      let reply: string;
+      try {
+        const result = await handleMessage(bot.deps, { restaurantId: bot.restaurantId, chatId, text });
+        reply = result.reply;
+        log.info("message handled", {
+          status: result.ok ? result.decision.status : result.error,
+          orderId: result.ok ? result.orderId : null,
+          textLength: text.length,
+          ms: Math.round(performance.now() - startedAt),
+        });
+      } catch (error) {
+        log.error("message failed", error);
+        reply = ERROR_REPLY;
+      }
+      await send(bot, chatId, reply);
+    }),
+  );
 }
 
 async function send(bot: BotDeps, chatId: number, text: string): Promise<void> {
   try {
     await bot.messenger.send(chatId, text);
   } catch (error) {
-    console.error(error);
+    log.error("reply was not sent", error);
   }
 }

@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
-import { describe, test } from "node:test";
+import { afterEach, beforeEach, describe, mock, test } from "node:test";
 import { deliverDue, MAX_ATTEMPTS, retryDelayMs } from "./deliver.ts";
 import type { Crm, Deal, Outbox, OutboxEntry } from "./types.ts";
+
+// delivery logs every attempt, which would fill the test output
+beforeEach(() => {
+  mock.method(console, "log", () => {});
+  mock.method(console, "error", () => {});
+});
+afterEach(() => {
+  mock.restoreAll();
+});
 
 const deal: Deal = {
   order_id: "order-1",

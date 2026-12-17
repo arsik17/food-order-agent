@@ -108,6 +108,12 @@ Telegram ──► bot ──► handleMessage ──► model ──► decideO
 
 Every model call is logged to `llm_calls` with provider, model, prompt version, tokens (including cache reads and writes), latency and cost.
 
+Logs are one JSON object per line. Each line written while a message is handled carries its update id, chat id, restaurant and, once known, customer and order ids, without passing them through every function (`AsyncLocalStorage`, [src/logger.ts](src/logger.ts)). The message text is not logged: it can hold an address or an allergy, and it is in the `messages` table anyway.
+
+```text
+{"time":"2026-12-17T18:01:08.641Z","level":"info","msg":"message handled","updateId":1797530466385,"chatId":777050,"restaurantId":"demo-almaty-large","customerId":"91768498-d39e-4dd3-b560-11c6bddd50f9","status":"confirm","orderId":"e4c67393-3e68-4fb8-b0f7-349e1e6adacf","textLength":2,"ms":2256}
+```
+
 ## Decisions
 
 - **The model reads, the code decides.** The model only turns text into a request. Prices, allergies and substitutes are handled by code that can be tested and does not change between runs.
@@ -222,5 +228,4 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
-- Logs are plain `console` output, not structured logs with chat and order ids.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
