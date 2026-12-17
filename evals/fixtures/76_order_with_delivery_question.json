@@ -1,0 +1,24 @@
+{
+  "id": "76_order_with_delivery_question",
+  "tags": [
+    "question",
+    "order"
+  ],
+  "history": [],
+  "message": "две маргариты, а доставка в Алмалинский сколько стоит?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  },
+  "has_question": true
+}

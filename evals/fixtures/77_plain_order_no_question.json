@@ -1,0 +1,28 @@
+{
+  "id": "77_plain_order_no_question",
+  "tags": [
+    "order"
+  ],
+  "history": [],
+  "message": "две маргариты и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "pizza_margherita",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  },
+  "has_question": false
+}
