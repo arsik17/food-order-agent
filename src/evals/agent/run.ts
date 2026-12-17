@@ -5,6 +5,7 @@ import type { MenuItem } from "../../domain/menu.ts";
 import type { RestaurantInfo } from "../../domain/restaurant.ts";
 import type { ModelId } from "../../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../../llm/types.ts";
+import { type MenuSearch, searchQueries, selectMenu } from "../../retrieval/menu-search.ts";
 import { mapWithConcurrency } from "../run.ts";
 import { type AgentVerdict, checkAnswer } from "./check.ts";
 import { createFixtureData } from "./data.ts";
@@ -30,6 +31,8 @@ export type AgentEvalOptions = {
   model: ModelId;
   menu: MenuItem[];
   restaurant: RestaurantInfo;
+  // a large menu also gets search_menu, as in the bot
+  search?: MenuSearch;
   fixtures: AgentFixture[];
   runs: number;
   concurrency: number;
@@ -43,6 +46,7 @@ export async function runAgentEval(options: AgentEvalOptions): Promise<AgentCase
 
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
     const data = createFixtureData(options.menu, options.restaurant, fixture.latest_order);
+    const { search } = options;
     const scope = { customerId: "eval-customer", restaurantId: options.restaurant.id };
     const answer = await runAgent({
       provider: options.provider,
@@ -50,7 +54,13 @@ export async function runAgentEval(options: AgentEvalOptions): Promise<AgentCase
       system: buildAgentSystem(options.restaurant.name),
       history: fixture.history,
       question: fixture.question,
-      tools: createTools(data, scope, { now: () => new Date(fixture.now) }),
+      tools: createTools(data, scope, {
+        now: () => new Date(fixture.now),
+        ...(search && {
+          searchMenu: async (query: string) =>
+            (await selectMenu(search, scope.restaurantId, options.menu, searchQueries([], query))).items,
+        }),
+      }),
       maxSteps: MAX_STEPS,
     });
     const verdict = checkAnswer(answer, fixture.expected);
