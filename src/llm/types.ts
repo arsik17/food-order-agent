@@ -80,11 +80,3 @@ export type LlmCall = TokenUsage & {
   costUsd: number;
   response: string;
 };
-
-// for adapters that do not support tools yet: a tool turn has no text of its own, so it cannot be sent
-export function plainText(message: ChatMessage): string {
-  if (message.role === "tool") {
-    throw new Error("tool results are not supported by this adapter");
-  }
-  return message.content;
-}

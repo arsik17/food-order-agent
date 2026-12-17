@@ -127,7 +127,7 @@ The first call with a new schema is slow while the API compiles it, so every run
 ## Limitations
 
 - The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
-- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and manual testing found what they would catch: once the agent added a detail that is not in the data ("payment is chosen when ordering"), and once it told a customer their confirmed order was a mistake, because its prompt said it cannot confirm orders. The prompt is fixed, but only a manual chat shows it. Tool calls work only with the Anthropic adapter for now.
+- The agent is measured only on routing: whether a message is sent to it. Its answers have no evals yet, and manual testing found what they would catch: once the agent added a detail that is not in the data ("payment is chosen when ordering"), and once it told a customer their confirmed order was a mistake, because its prompt said it cannot confirm orders. The prompt is fixed, but only a manual chat shows it.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
 - The model sees 20 messages from the last 30 minutes. In a very long conversation the start of the order can fall out of that window. Taking everything since the last finished order would fix that.
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
