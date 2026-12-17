@@ -1,0 +1,28 @@
+{
+  "id": "soups",
+  "tags": [
+    "menu",
+    "category"
+  ],
+  "history": [],
+  "question": "какие у вас есть супы?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "борщ",
+        "солянк",
+        "том ям",
+        "лагман",
+        "сорпа",
+        "мисо",
+        "окрошк"
+      ]
+    ],
+    "must_not_include": [
+      "soups",
+      "category"
+    ]
+  }
+}

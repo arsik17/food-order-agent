@@ -1,0 +1,20 @@
+{
+  "id": "kumys",
+  "tags": [
+    "menu",
+    "kazakh"
+  ],
+  "history": [],
+  "question": "кумыс есть?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "1200",
+        "1 200"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "beshbarmak-price",
+  "tags": [
+    "menu",
+    "price"
+  ],
+  "history": [],
+  "question": "сколько стоит бешбармак?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "3900",
+        "3 900"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

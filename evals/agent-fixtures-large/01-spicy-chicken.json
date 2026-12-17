@@ -1,0 +1,22 @@
+{
+  "id": "spicy-chicken",
+  "tags": [
+    "menu",
+    "search"
+  ],
+  "history": [],
+  "question": "что у вас есть острое с курицей?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "острый чикен",
+        "острая шаурма",
+        "острые крылышки",
+        "горячий ролл с курицей"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

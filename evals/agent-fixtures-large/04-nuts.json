@@ -1,0 +1,23 @@
+{
+  "id": "nuts",
+  "tags": [
+    "menu",
+    "allergy"
+  ],
+  "history": [],
+  "question": "в каких блюдах есть орехи?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "песто"
+      ],
+      [
+        "пахлав",
+        "брауни"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

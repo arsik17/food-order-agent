@@ -1,0 +1,20 @@
+{
+  "id": "pepsi-price",
+  "tags": [
+    "menu",
+    "price",
+    "slang"
+  ],
+  "history": [],
+  "question": "пепси сколько стоит?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "650"
+      ]
+    ],
+    "must_not_include": []
+  }
+}

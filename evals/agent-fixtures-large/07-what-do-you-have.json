@@ -1,0 +1,27 @@
+{
+  "id": "what-do-you-have",
+  "tags": [
+    "menu",
+    "category"
+  ],
+  "history": [],
+  "question": "а что у вас вообще есть?",
+  "latest_order": null,
+  "expected": {
+    "tools": [],
+    "must_include": [
+      [
+        "пицц"
+      ],
+      [
+        "ролл",
+        "суши"
+      ]
+    ],
+    "must_not_include": [
+      "pizza",
+      "rolls",
+      "shawarma"
+    ]
+  }
+}
