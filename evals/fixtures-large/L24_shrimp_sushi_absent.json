@@ -1,0 +1,18 @@
+{
+  "id": "L24_shrimp_sushi_absent",
+  "tags": [
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "суши с креветкой и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "суши с креветкой"
+    ]
+  }
+}

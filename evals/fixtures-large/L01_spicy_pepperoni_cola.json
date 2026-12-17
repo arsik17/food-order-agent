@@ -1,0 +1,27 @@
+{
+  "id": "L01_spicy_pepperoni_cola",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "две пепперони острые и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_spicy",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

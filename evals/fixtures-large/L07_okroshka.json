@@ -1,0 +1,22 @@
+{
+  "id": "L07_okroshka",
+  "tags": [
+    "single"
+  ],
+  "history": [],
+  "message": "окрошку",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_soup_okroshka",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "L23_khinkali_absent",
+  "tags": [
+    "not_in_menu"
+  ],
+  "history": [],
+  "message": "хинкали",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "not_in_menu",
+    "absent_items": [
+      "хинкали"
+    ]
+  }
+}

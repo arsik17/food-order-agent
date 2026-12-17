@@ -1,0 +1,27 @@
+{
+  "id": "L12_eel_canada",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "Филадельфию с угрем и Канаду",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_roll_philadelphia_eel",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_roll_canada",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

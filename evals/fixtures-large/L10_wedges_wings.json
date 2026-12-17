@@ -1,0 +1,27 @@
+{
+  "id": "L10_wedges_wings",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "картошку по-деревенски и острые крылышки",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_side_wedges",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_wings_spicy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

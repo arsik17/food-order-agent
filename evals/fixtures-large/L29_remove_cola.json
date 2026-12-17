@@ -1,0 +1,32 @@
+{
+  "id": "L29_remove_cola",
+  "tags": [
+    "dialog",
+    "list"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "двойную пепперони и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nДвойная пепперони x1, 3900 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 4600 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "колу убери",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_pepperoni_double",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

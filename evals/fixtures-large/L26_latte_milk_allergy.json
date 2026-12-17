@@ -1,0 +1,24 @@
+{
+  "id": "L26_latte_milk_allergy",
+  "tags": [
+    "allergy"
+  ],
+  "history": [],
+  "message": "у меня аллергия на молоко, хочу латте",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_drink_latte",
+    "allergens": [
+      "milk"
+    ],
+    "candidates": [
+      "big_drink_americano",
+      "big_drink_espresso"
+    ],
+    "kept_items": []
+  }
+}

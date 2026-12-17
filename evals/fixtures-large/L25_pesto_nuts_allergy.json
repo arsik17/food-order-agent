@@ -1,0 +1,38 @@
+{
+  "id": "L25_pesto_nuts_allergy",
+  "tags": [
+    "allergy"
+  ],
+  "history": [],
+  "message": "пиццу песто с курицей и фри",
+  "customer": {
+    "allergies": [
+      "nuts"
+    ]
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "allergen_conflict",
+    "menu_item_id": "big_pizza_pesto_chicken",
+    "allergens": [
+      "nuts"
+    ],
+    "candidates": [
+      "big_pizza_cheese_chicken",
+      "big_pizza_bbq_chicken",
+      "big_pizza_teriyaki_chicken",
+      "big_pizza_chicken_ranch",
+      "big_pizza_chicken_mushroom",
+      "big_pizza_julienne",
+      "big_pizza_caesar",
+      "big_pizza_sweet_chili"
+    ],
+    "kept_items": [
+      {
+        "menu_item_id": "big_side_fries",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ]
+  }
+}

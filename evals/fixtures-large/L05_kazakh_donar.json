@@ -1,0 +1,22 @@
+{
+  "id": "L05_kazakh_donar",
+  "tags": [
+    "kazakh"
+  ],
+  "history": [],
+  "message": "екі донер с курицей пожалуйста",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_donar_chicken",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

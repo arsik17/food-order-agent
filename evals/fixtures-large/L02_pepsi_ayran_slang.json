@@ -1,0 +1,28 @@
+{
+  "id": "L02_pepsi_ayran_slang",
+  "tags": [
+    "slang",
+    "list"
+  ],
+  "history": [],
+  "message": "пепси и айранчик",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_pepsi",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_ayran",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

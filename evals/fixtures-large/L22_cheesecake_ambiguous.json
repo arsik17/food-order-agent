@@ -1,0 +1,19 @@
+{
+  "id": "L22_cheesecake_ambiguous",
+  "tags": [
+    "ambiguous"
+  ],
+  "history": [],
+  "message": "чизкейк и американо",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "big_dessert_cheesecake",
+      "big_dessert_cheesecake_berry"
+    ]
+  }
+}

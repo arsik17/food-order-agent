@@ -1,0 +1,28 @@
+{
+  "id": "L15_shashlyk_lepeshka",
+  "tags": [
+    "list",
+    "quantity"
+  ],
+  "history": [],
+  "message": "шашлык из баранины две палки и лепешку",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_shashlyk_lamb",
+        "quantity": 2,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_lepeshka",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

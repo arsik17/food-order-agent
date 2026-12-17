@@ -1,0 +1,19 @@
+{
+  "id": "L21_wings_ambiguous",
+  "tags": [
+    "ambiguous"
+  ],
+  "history": [],
+  "message": "крылышки",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "clarify",
+    "reason": "ambiguous_item",
+    "candidates": [
+      "big_side_wings",
+      "big_side_wings_spicy"
+    ]
+  }
+}

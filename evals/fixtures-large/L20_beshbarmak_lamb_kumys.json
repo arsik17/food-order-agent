@@ -1,0 +1,27 @@
+{
+  "id": "L20_beshbarmak_lamb_kumys",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "бешбармак из баранины и кумыс",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_beshbarmak_lamb",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_kumys",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "L13_wedding_plov_three",
+  "tags": [
+    "quantity"
+  ],
+  "history": [],
+  "message": "плов свадебный 3 порции",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_plov_wedding",
+        "quantity": 3,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

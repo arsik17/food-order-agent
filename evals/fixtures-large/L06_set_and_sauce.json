@@ -1,0 +1,27 @@
+{
+  "id": "L06_set_and_sauce",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "сет семейный и соевый соус",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_sushi_set_family",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_sauce_soy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "L03_long_list",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "маргариту, четыре сыра, двойной чизбургер, фри большой и две колы зеро",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_margherita",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_pizza_four_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_burger_double_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_fries_big",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola_zero",
+        "quantity": 2,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

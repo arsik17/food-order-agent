@@ -1,0 +1,24 @@
+{
+  "id": "L31_confirm_shown",
+  "tags": [
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "куырдак и айран"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nКуырдак x1, 3200 тг\nАйран 0.5 x1, 600 тг\nИтого: 3800 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "да",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "confirm",
+    "has_question": false
+  }
+}

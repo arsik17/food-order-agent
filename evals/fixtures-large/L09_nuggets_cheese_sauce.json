@@ -1,0 +1,27 @@
+{
+  "id": "L09_nuggets_cheese_sauce",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "наггетсы 9 штук и сырный соус",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_side_nuggets_big",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_side_sauce_cheese",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

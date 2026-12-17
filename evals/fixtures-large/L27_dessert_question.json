@@ -1,0 +1,14 @@
+{
+  "id": "L27_dessert_question",
+  "tags": [
+    "question"
+  ],
+  "history": [],
+  "message": "а какие у вас есть десерты?",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "question"
+  }
+}

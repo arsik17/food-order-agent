@@ -1,0 +1,37 @@
+{
+  "id": "L30_add_to_shown",
+  "tags": [
+    "dialog",
+    "list"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "манты"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nМанты x1, 2300 тг\nИтого: 2300 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    }
+  ],
+  "message": "и еще ачичук добавь",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_manty",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_salad_achichuk",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

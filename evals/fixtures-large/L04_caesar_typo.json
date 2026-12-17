@@ -1,0 +1,28 @@
+{
+  "id": "L04_caesar_typo",
+  "tags": [
+    "typo",
+    "list"
+  ],
+  "history": [],
+  "message": "цезар с лососем и морс",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_salad_caesar_salmon",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_mors",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

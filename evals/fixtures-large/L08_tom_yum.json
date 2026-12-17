@@ -1,0 +1,22 @@
+{
+  "id": "L08_tom_yum",
+  "tags": [
+    "single"
+  ],
+  "history": [],
+  "message": "том ям",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_soup_tom_yum",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

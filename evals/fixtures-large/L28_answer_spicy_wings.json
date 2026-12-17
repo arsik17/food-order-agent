@@ -1,0 +1,36 @@
+{
+  "id": "L28_answer_spicy_wings",
+  "tags": [
+    "dialog"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "крылышки и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Уточните, пожалуйста, какое блюдо: Куриные крылышки или Острые крылышки?"
+    }
+  ],
+  "message": "острые",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_side_wings_spicy",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

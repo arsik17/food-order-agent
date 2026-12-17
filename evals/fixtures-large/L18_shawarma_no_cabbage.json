@@ -1,0 +1,29 @@
+{
+  "id": "L18_shawarma_no_cabbage",
+  "tags": [
+    "modifiers"
+  ],
+  "history": [],
+  "message": "шаурму с курицей без капусты и колу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_chicken",
+        "quantity": 1,
+        "removed_ingredients": [
+          "капуста"
+        ]
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

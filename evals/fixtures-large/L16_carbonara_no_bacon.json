@@ -1,0 +1,24 @@
+{
+  "id": "L16_carbonara_no_bacon",
+  "tags": [
+    "modifiers"
+  ],
+  "history": [],
+  "message": "пасту карбонара без бекона",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_pasta_carbonara",
+        "quantity": 1,
+        "removed_ingredients": [
+          "бекон"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

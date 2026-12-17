@@ -1,0 +1,28 @@
+{
+  "id": "L17_classic_burger_no_onion",
+  "tags": [
+    "modifiers"
+  ],
+  "history": [],
+  "message": "классический бургер без лука",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_classic",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_present",
+        "menu_item_id": "big_burger_classic",
+        "ingredient": "лук"
+      }
+    ]
+  }
+}

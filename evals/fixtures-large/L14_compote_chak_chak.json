@@ -1,0 +1,27 @@
+{
+  "id": "L14_compote_chak_chak",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "компот и чак-чак",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_drink_compote",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_dessert_chak_chak",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

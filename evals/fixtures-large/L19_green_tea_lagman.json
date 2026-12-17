@@ -1,0 +1,27 @@
+{
+  "id": "L19_green_tea_lagman",
+  "tags": [
+    "list"
+  ],
+  "history": [],
+  "message": "лагман и зеленый чай",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_hot_lagman",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "big_drink_tea_green",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

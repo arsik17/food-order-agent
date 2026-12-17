@@ -1,0 +1,22 @@
+{
+  "id": "L11_kazy_pizza",
+  "tags": [
+    "single"
+  ],
+  "history": [],
+  "message": "пиццу с казы",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_pizza_kazy",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
