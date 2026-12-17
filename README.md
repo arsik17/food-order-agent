@@ -137,10 +137,13 @@ Put `ANTHROPIC_API_KEY` into `.env`. `OPENAI_API_KEY` is needed for the menu sea
 `data/` holds the two demo restaurants, `demo-almaty` (16 dishes) and `demo-almaty-large` (262 dishes): menus, hours, delivery zones and the dish embeddings. `supabase db reset` loads it through the generated `supabase/seed.sql`, and tests and evals read the same files, because they run without a database. The bot itself reads only the database. In a real deployment the menu would come from the restaurant's POS system and the files would stay as test data.
 
 ```bash
-npm test
+npm test          # unit tests, no database and no model calls
+npm run test:db   # the sql of the repositories against the local postgres
 npm run typecheck
 npm run lint
 ```
+
+`npm run test:db` checks what only a real database can show: two "yes" messages at once confirm an order once, two CRM workers never claim the same entry, a sold-out dish cancels the confirm, the vector search with its lateral join, the table constraints. The tests write their own rows under a new customer each time, so they run on a database in use. CI runs them on a fresh Supabase database.
 
 Try the whole flow with curl (needs `ENABLE_TEST_ROUTE=true`):
 
@@ -220,5 +223,4 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
 - Logs are plain `console` output, not structured logs with chat and order ids.
-- The SQL in the repositories was checked by hand against a local database, there are no automated integration tests for it yet.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
