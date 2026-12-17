@@ -5,6 +5,8 @@ services:
     name: food-order-agent
     runtime: node
     plan: free
+    # next to the supabase project, so every database query stays inside one region
+    region: frankfurt
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
