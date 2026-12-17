@@ -1,7 +1,7 @@
 {
-  "id": "L21_wings_ambiguous",
+  "id": "L21_wings_plain",
   "tags": [
-    "ambiguous"
+    "plain_version"
   ],
   "history": [],
   "message": "крылышки",
@@ -9,11 +9,14 @@
     "allergies": []
   },
   "expected": {
-    "status": "clarify",
-    "reason": "ambiguous_item",
-    "candidates": [
-      "big_side_wings",
-      "big_side_wings_spicy"
-    ]
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_side_wings",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
   }
 }
