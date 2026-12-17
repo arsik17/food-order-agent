@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!evals", "!supabase/seed.sql"]
+    "includes": ["**", "!evals", "!supabase/seed.sql", "!data/*.embeddings.json"]
   },
   "formatter": {
     "enabled": true,
