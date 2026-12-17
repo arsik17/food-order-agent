@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { type Allergen, menuSchema } from "./menu.ts";
-import { type CustomerRequest, decideOrder } from "./order.ts";
+import { type CustomerRequest, decideOrder, orderTotal } from "./order.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 
@@ -161,5 +161,15 @@ describe("decideOrder", () => {
 
   test("throws on an id that is not in the menu", () => {
     assert.throws(() => decideOrder(order([["pizza_eel", 1]]), menu, []), /pizza_eel/);
+  });
+});
+
+describe("orderTotal", () => {
+  test("adds up price times quantity", () => {
+    const items = [
+      { menu_item_id: "plov", quantity: 2, removed_ingredients: [] },
+      { menu_item_id: "drink_cola", quantity: 1, removed_ingredients: [] },
+    ];
+    assert.equal(orderTotal(items, menu), 2 * 2400 + 700);
   });
 });

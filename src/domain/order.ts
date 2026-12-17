@@ -137,3 +137,14 @@ function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Aller
     kept_items: kept,
   };
 }
+
+// in tenge, by the menu prices of right now. the order keeps its own copy of the prices once it is saved
+export function orderTotal(items: RequestedItem[], menu: MenuItem[]): number {
+  return items.reduce((sum, requested) => {
+    const dish = menu.find((item) => item.id === requested.menu_item_id);
+    if (!dish) {
+      throw new Error(`${requested.menu_item_id} is not on the menu`);
+    }
+    return sum + dish.price * requested.quantity;
+  }, 0);
+}

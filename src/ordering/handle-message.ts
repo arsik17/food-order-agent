@@ -3,7 +3,7 @@ import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { type Decision, decideOrder } from "../domain/order.ts";
+import { type Decision, decideOrder, orderTotal } from "../domain/order.ts";
 import { isOpen } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
@@ -12,6 +12,7 @@ import type { LlmProvider } from "../llm/types.ts";
 import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
+  belowMinimumReply,
   closedReply,
   FAILED_REPLY,
   formatReply,
@@ -124,6 +125,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     if (!isOpen(info, (deps.now ?? (() => new Date()))())) {
       await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
       const reply = closedReply(info);
+      await store.saveMessage(scope, { role: "bot", text: reply });
+      return { ok: true, decision, orderId: null, reply };
+    }
+    // an order under the minimum is not saved, so a "yes" cannot confirm it before something is added
+    if (decision.status === "order" && orderTotal(decision.items, menu) < info.min_order) {
+      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      const reply = belowMinimumReply(decision.items, menu, info.min_order);
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
     }

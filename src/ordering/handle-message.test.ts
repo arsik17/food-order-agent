@@ -60,7 +60,8 @@ function fakeStore(
   const store: OrderStore = {
     loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? (options.menu ?? menu) : []),
     // open all day unless a test asks for real hours, so the tests do not depend on when they run
-    loadRestaurantInfo: async () => options.restaurant ?? { ...restaurant, opens_at: "00:00", closes_at: "00:00" },
+    loadRestaurantInfo: async () =>
+      options.restaurant ?? { ...restaurant, opens_at: "00:00", closes_at: "00:00", min_order: 0 },
     latestOrder: async () => null,
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
     saveMessage: async (_scope, message) => {
@@ -497,6 +498,26 @@ describe("handleMessage", () => {
     assert.match(result.reply, /около 45 минут\.$/);
   });
 
+  test("does not save an order under the minimum and lists what is in it", async () => {
+    const { store, saved } = fakeStore({ restaurant: { ...restaurant, opens_at: "00:00", closes_at: "00:00" } });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "drink_cola", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+
+    const result = await handleMessage(
+      { store, provider: fakeProvider(reply), model: "claude-haiku-5-5" },
+      { ...message, text: "колу" },
+    );
+
+    assert.deepEqual(saved, []);
+    assert.match(result.reply, /Минимальная сумма заказа 3000 тг, сейчас 700 тг/);
+    assert.match(result.reply, /Coca-Cola 0\.5 x1, 700 тг/);
+  });
+
   test("does not save an order while the restaurant is closed", async () => {
     const { store, saved, messages } = fakeStore({ restaurant });
     const reply = JSON.stringify({
@@ -539,7 +560,7 @@ describe("handleMessage", () => {
     const { store, saved } = fakeStore({ restaurant });
     const reply = JSON.stringify({
       status: "order",
-      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
       has_question: false,

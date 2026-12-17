@@ -1,5 +1,5 @@
 import { type Allergen, categoryName, type MenuItem } from "../domain/menu.ts";
-import type { Decision, OrderNote } from "../domain/order.ts";
+import { type Decision, type OrderNote, orderTotal, type RequestedItem } from "../domain/order.ts";
 
 export const WELCOME_REPLY =
   "Здравствуйте! Я принимаю заказы и отвечаю на вопросы о меню и доставке. Напишите, что хотите заказать, например: «две маргариты и колу» или «плов без лука».";
@@ -13,6 +13,27 @@ export const TOO_MANY_MESSAGES_REPLY =
 
 export function closedReply(info: { opens_at: string; closes_at: string }): string {
   return `Сейчас ресторан закрыт, мы работаем с ${info.opens_at} до ${info.closes_at}. Напишите, пожалуйста, в это время, и я приму заказ.`;
+}
+
+// the current items are listed, so the next message can add to them instead of starting over
+export function belowMinimumReply(items: RequestedItem[], menu: MenuItem[], minOrder: number): string {
+  return [
+    `Минимальная сумма заказа ${minOrder} тг, сейчас ${orderTotal(items, menu)} тг. Добавьте, пожалуйста, что-нибудь еще.`,
+    "Сейчас в заказе:",
+    ...orderLines(items, menu),
+  ].join("\n");
+}
+
+function orderLines(items: RequestedItem[], menu: MenuItem[]): string[] {
+  return items.map((requested) => {
+    const dish = menu.find((entry) => entry.id === requested.menu_item_id);
+    if (!dish) {
+      throw new Error(`${requested.menu_item_id} is not on the menu`);
+    }
+    const without =
+      requested.removed_ingredients.length > 0 ? ` (без: ${requested.removed_ingredients.join(", ")})` : "";
+    return `${dish.name}${without} x${requested.quantity}, ${dish.price * requested.quantity} тг`;
+  });
 }
 
 export function unavailableReply(names: string[]): string {
@@ -51,21 +72,11 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
   }
 
   if (decision.status === "order") {
-    const lines = decision.items.map((requested) => {
-      const { name, price } = item(requested.menu_item_id);
-      const without =
-        requested.removed_ingredients.length > 0 ? ` (без: ${requested.removed_ingredients.join(", ")})` : "";
-      return `${name}${without} x${requested.quantity}, ${price * requested.quantity} тг`;
-    });
-    const total = decision.items.reduce(
-      (sum, requested) => sum + item(requested.menu_item_id).price * requested.quantity,
-      0,
-    );
     const notes = decision.notes.map((note) => noteText(note, item(note.menu_item_id).name));
     return [
       "Ваш заказ:",
-      ...lines,
-      `Итого: ${total} тг`,
+      ...orderLines(decision.items, menu),
+      `Итого: ${orderTotal(decision.items, menu)} тг`,
       ...notes,
       "Все верно? Напишите «да», чтобы подтвердить.",
     ].join("\n");
