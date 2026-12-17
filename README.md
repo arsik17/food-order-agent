@@ -193,7 +193,7 @@ npm run crm:worker
 
    `npm run telegram:webhook -- --delete` turns it off, so `npm run telegram:poll` works again.
 
-Free plans have limits that matter here. A free Render service sleeps after 15 minutes without requests and takes about a minute to wake, and a free Supabase project pauses after a week of low activity. An external ping of `/health` every 10 minutes keeps both awake, because the health check queries the database. `DAILY_BUDGET_USD` stops model calls once a day's spend reaches it, and the provider's own spend limit is worth setting as well.
+`DAILY_BUDGET_USD` stops model calls once a day's spend reaches it, and the provider's own spend limit is worth setting as well.
 
 ## Evals
 
@@ -248,7 +248,6 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
-- Not deployed yet. The deploy files are ready but untested on Render: the webhook route and its secret check were tested with curl, the bot itself through long polling.
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
