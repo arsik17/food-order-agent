@@ -2,10 +2,13 @@ import { buildAgentSystem } from "../agent/prompt.ts";
 import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
+import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
+import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
+import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY } from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
@@ -17,6 +20,8 @@ const AGENT_MAX_STEPS = 5;
 export const MAX_MESSAGE_LENGTH = 1000;
 // a customer who comes back later starts a new dialog, and an old pending order can no longer be confirmed
 const DIALOG_WINDOW_MS = 30 * 60 * 1000;
+// a menu up to this size goes into the prompt whole and is cached. a larger one is searched first
+export const FULL_MENU_LIMIT = 100;
 
 export class UnknownRestaurantError extends Error {}
 
@@ -25,6 +30,8 @@ export type Deps = {
   provider: LlmProvider;
   model: ModelId;
   fallback?: { provider: LlmProvider; model: ModelId };
+  // without it every menu goes into the prompt whole
+  menuSearch?: MenuSearch;
 };
 
 export type IncomingMessage = {
@@ -58,8 +65,9 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const history = await store.loadRecentMessages(scope, { since: dialogStart, limit: HISTORY_LIMIT });
   await store.saveMessage(scope, { role: "customer", text: message.text });
 
+  const shown = await menuForModel(deps, scope, menu, history, message.text);
   const outcome = await withFallback(deps, (provider, model) =>
-    extractOrder(provider, model, menu, message.text, history),
+    extractOrder(provider, model, { menu, message: message.text, history, ...(shown && { foundDishes: shown }) }),
   );
   if (!outcome.ok) {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: outcome.error });
@@ -118,6 +126,47 @@ async function withFallback<T>(deps: Deps, call: (provider: LlmProvider, model: 
     }
     console.error(`${deps.model} failed, trying ${deps.fallback.model}`, error);
     return call(deps.fallback.provider, deps.fallback.model);
+  }
+}
+
+// the found dishes of a large menu, or null to show the whole menu. the order is checked against the whole menu anyway
+async function menuForModel(
+  deps: Deps,
+  scope: DialogScope,
+  menu: MenuItem[],
+  history: DialogMessage[],
+  text: string,
+): Promise<MenuItem[] | null> {
+  if (!deps.menuSearch || menu.length <= FULL_MENU_LIMIT) {
+    return null;
+  }
+  const lastBotMessage = history.findLast((entry) => entry.role === "bot")?.text ?? null;
+  try {
+    const selection = await selectMenu(deps.menuSearch, scope.restaurantId, menu, searchQueries(lastBotMessage, text));
+    if (selection.embedding) {
+      await deps.store.logLlmCall({
+        call: {
+          provider: deps.menuSearch.embedder.provider,
+          model: EMBEDDING_MODEL,
+          promptVersion: "embedding",
+          inputTokens: selection.embedding.tokens,
+          outputTokens: 0,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          latencyMs: selection.embedding.latencyMs,
+          costUsd: selection.embedding.costUsd,
+          response: selection.items.map((item) => item.id).join(","),
+        },
+        purpose: "search_menu",
+        orderId: null,
+        error: null,
+      });
+    }
+    return selection.items;
+  } catch (error) {
+    // the whole menu costs more but still works, so a failed search does not stop the order
+    console.error("menu search failed, sending the whole menu", error);
+    return null;
   }
 }
 

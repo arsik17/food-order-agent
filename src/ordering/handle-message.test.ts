@@ -4,12 +4,17 @@ import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
 import { restaurantInfoSchema } from "../domain/restaurant.ts";
+import type { Embedder } from "../llm/embeddings.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
+import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
+import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
 import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
+const largeMenu = menuSchema.parse(JSON.parse(readFileSync("data/menu.large.json", "utf8"))).items;
+const largeEmbeddings = loadMenuEmbeddings("data/menu.large.embeddings.json", largeMenu);
 const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("data/restaurant.json", "utf8")));
 
 // the provider answers with fixed text, so no model is called. requests are kept to check what the model was sent
@@ -35,7 +40,13 @@ function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] =
 }
 
 function fakeStore(
-  options: { failSave?: boolean; history?: DialogMessage[]; pendingOrderId?: string; confirmedAt?: Date } = {},
+  options: {
+    failSave?: boolean;
+    history?: DialogMessage[];
+    pendingOrderId?: string;
+    confirmedAt?: Date;
+    menu?: typeof menu;
+  } = {},
 ) {
   const saved: NewOrder[] = [];
   const logs: LlmCallLog[] = [];
@@ -43,7 +54,7 @@ function fakeStore(
   const resolved: string[] = [];
   const historyQueries: HistoryQuery[] = [];
   const store: OrderStore = {
-    loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? menu : []),
+    loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? (options.menu ?? menu) : []),
     loadRestaurantInfo: async () => restaurant,
     latestOrder: async () => null,
     findOrCreateCustomer: async () => ({ id: "customer-1", allergies: [] }),
@@ -349,6 +360,66 @@ describe("handleMessage", () => {
     const since = historyQueries[0]?.since.getTime() ?? 0;
     assert.ok(since > confirmedAt.getTime());
     assert.ok(since >= startedAt - 30 * 60 * 1000);
+  });
+
+  test("sends only the found dishes of a large menu and logs the search", async () => {
+    const { store, logs } = fakeStore({ menu: largeMenu });
+    const provider = fakeProvider(JSON.stringify({ status: "not_order" }));
+    // the vector of plov itself, so plov and the dishes close to it are found
+    const embedder: Embedder = {
+      provider: "openai",
+      model: "text-embedding-3-large",
+      embed: async () => ({
+        vectors: [largeEmbeddings.vectors.big_hot_plov ?? []],
+        tokens: 3,
+        latencyMs: 1,
+        costUsd: 0,
+      }),
+    };
+
+    await handleMessage(
+      {
+        store,
+        provider,
+        model: "claude-haiku-5-5",
+        menuSearch: { embedder, index: createMemoryIndex(largeMenu, largeEmbeddings), k: 5, perPart: 3 },
+      },
+      { ...message, text: "плов" },
+    );
+
+    const [request] = provider.requests;
+    const first = request?.messages[0];
+    const content = first?.role === "user" ? first.content : "";
+    assert.ok(content.includes("big_hot_plov | Плов"));
+    assert.ok(!request?.system.includes("big_hot_plov"));
+    assert.equal(content.split("\n").filter((line) => line.startsWith("big_")).length, 5);
+    assert.equal(logs[0]?.purpose, "search_menu");
+  });
+
+  test("sends the whole menu when the search fails", async (t) => {
+    const logged = t.mock.method(console, "error", () => {});
+    const { store } = fakeStore({ menu: largeMenu });
+    const provider = fakeProvider(JSON.stringify({ status: "not_order" }));
+    const embedder: Embedder = {
+      provider: "openai",
+      model: "text-embedding-3-large",
+      embed: async () => {
+        throw new Error("timeout");
+      },
+    };
+
+    await handleMessage(
+      {
+        store,
+        provider,
+        model: "claude-haiku-5-5",
+        menuSearch: { embedder, index: createMemoryIndex(largeMenu, largeEmbeddings), k: 5, perPart: 3 },
+      },
+      { ...message, text: "плов" },
+    );
+
+    assert.ok(provider.requests[0]?.system.includes("big_hot_plov"));
+    assert.equal(logged.mock.callCount(), 1);
   });
 
   test("answers a too long message without calling the model", async () => {

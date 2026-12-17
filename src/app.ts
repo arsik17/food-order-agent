@@ -1,12 +1,17 @@
 import pg from "pg";
+import { createPgMenuIndex } from "./adapters/db/menu-repo.ts";
 import { createPgStore } from "./adapters/db/pg-store.ts";
 import { createPgUpdateLog } from "./adapters/db/update-log.ts";
 import { config } from "./config.ts";
 import { MODELS } from "./llm/models.ts";
+import { createOpenAiEmbedder } from "./llm/openai-embedder.ts";
 import { createProvider } from "./llm/providers.ts";
 import { type ChatQueue, createChatQueue } from "./messaging/chat-queue.ts";
 import type { UpdateLog } from "./messaging/messenger.ts";
 import type { Deps } from "./ordering/handle-message.ts";
+
+// 20 dishes for the whole message and 5 for each part of a list, like "пепперони, фри и колу"
+const MENU_SEARCH = { k: 20, perPart: 5 };
 
 // the one place where real adapters are put together, for the http server and the polling script alike
 export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chats: ChatQueue } {
@@ -17,6 +22,14 @@ export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chat
     model: config.MODEL,
     ...(config.FALLBACK_MODEL && {
       fallback: { provider: createProvider(MODELS[config.FALLBACK_MODEL].provider), model: config.FALLBACK_MODEL },
+    }),
+    // a large menu without a search key still works, it just goes into the prompt whole
+    ...(config.OPENAI_API_KEY && {
+      menuSearch: {
+        embedder: createOpenAiEmbedder(config.OPENAI_API_KEY),
+        index: createPgMenuIndex(db),
+        ...MENU_SEARCH,
+      },
     }),
   };
   return { db, deps, updates: createPgUpdateLog(db, "telegram"), chats: createChatQueue() };

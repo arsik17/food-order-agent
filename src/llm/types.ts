@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { EMBEDDING_MODEL } from "./embeddings.ts";
 import type { ModelId, ProviderName } from "./models.ts";
 
 // the first call with a new output schema can take 15-25 s while the api compiles it, so 40 s leaves room
@@ -74,7 +75,8 @@ export interface LlmProvider {
 // one paid model call, as it goes to the llm_calls log
 export type LlmCall = TokenUsage & {
   provider: ProviderName;
-  model: ModelId;
+  // a chat model, or the embedding model for a menu search
+  model: ModelId | typeof EMBEDDING_MODEL;
   promptVersion: string;
   latencyMs: number;
   costUsd: number;

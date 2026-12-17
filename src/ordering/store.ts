@@ -25,7 +25,7 @@ export type NewOrder = {
 
 export type LlmCallLog = {
   call: LlmCall;
-  purpose: "extract_order" | "answer_question";
+  purpose: "extract_order" | "answer_question" | "search_menu";
   // null when the call did not end in a saved order
   orderId: string | null;
   error: string | null;

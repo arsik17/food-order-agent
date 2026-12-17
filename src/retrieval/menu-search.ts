@@ -18,7 +18,10 @@ export function createMemoryIndex(menu: MenuItem[], embeddings: MenuEmbeddings):
 export type MenuSearch = {
   embedder: Embedder;
   index: MenuIndex;
+  // dishes found for the whole message
   k: number;
+  // dishes found for each part of a list, added to those
+  perPart: number;
 };
 
 export type MenuSelection = {
@@ -27,20 +30,35 @@ export type MenuSelection = {
   embedding: { tokens: number; latencyMs: number; costUsd: number } | null;
 };
 
+// "пепперони и колу" as one query finds pizzas and loses the cola, so every part of a list is searched too.
+// a wrong split, like "пицца с курицей и грибами", only adds a few dishes: the whole message is still searched
+const LIST_SEPARATOR = /,|;|\n|\+|\s+и\s+|\s+плюс\s+|\s+еще\s+|\s+ещё\s+/i;
+
 // "да" or "убери колу" finds nothing on its own, so the bot's last message, which names the dishes,
 // is searched together with the customer's answer
-export function searchQuery(lastBotMessage: string | null, message: string): string {
-  return lastBotMessage ? `${lastBotMessage}\n${message}` : message;
+export function searchQueries(lastBotMessage: string | null, message: string): string[] {
+  const whole = lastBotMessage ? `${lastBotMessage}\n${message}` : message;
+  const parts = message
+    .split(LIST_SEPARATOR)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 1);
+  return parts.length > 1 ? [whole, ...parts] : [whole];
 }
 
 export async function selectMenu(
   search: MenuSearch,
   restaurantId: string,
   menu: MenuItem[],
-  query: string,
+  queries: string[],
 ): Promise<MenuSelection> {
-  const result = await search.embedder.embed([query]);
-  const ids = new Set(await search.index.search(restaurantId, result.vectors[0] ?? [], search.k));
+  // one api call for all queries
+  const result = await search.embedder.embed(queries);
+  const found = await Promise.all(
+    result.vectors.map((vector, index) =>
+      search.index.search(restaurantId, vector, index === 0 ? search.k : search.perPart),
+    ),
+  );
+  const ids = new Set(found.flat());
   return {
     // kept in menu order, so the same dishes always give the same prompt
     items: menu.filter((item) => ids.has(item.id)),
