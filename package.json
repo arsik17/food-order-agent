@@ -15,7 +15,8 @@
     "crm:worker": "node --env-file=.env scripts/crm-worker.ts",
     "crm:mock": "node --env-file=.env scripts/mock-crm.ts",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "eval:agent": "node --env-file=.env scripts/eval-agent.ts"
   },
   "type": "module",
   "private": true,

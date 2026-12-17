@@ -1,4 +1,12 @@
-import type { CaseResult } from "./run.ts";
+import type { LlmCall } from "../llm/types.ts";
+
+// what the summary needs from one case, so order evals and agent evals share one report
+export type ScoredCase = {
+  fixtureId: string;
+  verdict: string;
+  critical: boolean;
+  call: LlmCall;
+};
 
 export type ModelSummary = {
   model: string;
@@ -21,7 +29,7 @@ export type ModelSummary = {
   failures: Record<string, number>;
 };
 
-export function summarize(results: CaseResult[], runs: number): ModelSummary {
+export function summarize(results: ScoredCase[], runs: number): ModelSummary {
   const [first] = results;
   if (!first) {
     throw new Error("no results to summarize");

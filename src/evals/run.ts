@@ -76,7 +76,7 @@ export function assess(decision: Decision, expected: Decision): { verdict: Verdi
 }
 
 // a few calls at a time: faster than one by one, and still far from the api rate limits
-async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array(items.length);
   // all workers pull from one iterator, so each item is taken exactly once
   const queue = items.entries();
