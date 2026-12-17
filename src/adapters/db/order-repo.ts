@@ -58,7 +58,8 @@ export async function resolvePendingOrder(
   // one statement: the status change and the crm queue entry are saved together or not at all
   const { rows } = await db.query<{ id: string }>(
     `with resolved as (
-       update orders set status = $3
+       update orders
+       set status = $3, confirmed_at = case when $3 = 'confirmed' then now() end
        where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $4
        returning id
      ), queued as (
@@ -69,4 +70,14 @@ export async function resolvePendingOrder(
     [scope.customerId, scope.restaurantId, status, since],
   );
   return rows[0]?.id ?? null;
+}
+
+export async function lastConfirmedAt(db: pg.Pool, scope: DialogScope): Promise<Date | null> {
+  const { rows } = await db.query<{ confirmed_at: Date | null }>(
+    `select max(confirmed_at) as confirmed_at
+     from orders
+     where customer_id = $1 and restaurant_id = $2`,
+    [scope.customerId, scope.restaurantId],
+  );
+  return rows[0]?.confirmed_at ?? null;
 }

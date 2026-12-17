@@ -7,7 +7,7 @@ import { restaurantInfoSchema } from "../domain/restaurant.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY } from "./reply.ts";
-import type { LlmCallLog, NewOrder, OrderStore } from "./store.ts";
+import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("data/restaurant.json", "utf8")));
@@ -34,11 +34,14 @@ function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] =
   return Object.assign(provider, { requests });
 }
 
-function fakeStore(options: { failSave?: boolean; history?: DialogMessage[]; pendingOrderId?: string } = {}) {
+function fakeStore(
+  options: { failSave?: boolean; history?: DialogMessage[]; pendingOrderId?: string; confirmedAt?: Date } = {},
+) {
   const saved: NewOrder[] = [];
   const logs: LlmCallLog[] = [];
   const messages: DialogMessage[] = [];
   const resolved: string[] = [];
+  const historyQueries: HistoryQuery[] = [];
   const store: OrderStore = {
     loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? menu : []),
     loadRestaurantInfo: async () => restaurant,
@@ -47,7 +50,11 @@ function fakeStore(options: { failSave?: boolean; history?: DialogMessage[]; pen
     saveMessage: async (_scope, message) => {
       messages.push(message);
     },
-    loadRecentMessages: async () => options.history ?? [],
+    loadRecentMessages: async (_scope, query) => {
+      historyQueries.push(query);
+      return options.history ?? [];
+    },
+    lastConfirmedAt: async () => options.confirmedAt ?? null,
     resolvePendingOrder: async (_scope, status) => {
       if (!options.pendingOrderId) {
         return null;
@@ -66,7 +73,7 @@ function fakeStore(options: { failSave?: boolean; history?: DialogMessage[]; pen
       logs.push(log);
     },
   };
-  return { store, saved, logs, messages, resolved };
+  return { store, saved, logs, messages, resolved, historyQueries };
 }
 
 const message = { restaurantId: "demo-almaty", chatId: 42, text: "две маргариты" };
@@ -314,6 +321,34 @@ describe("handleMessage", () => {
     assert.equal(result.reply, "Работаем с 10:00 до 23:00.");
     assert.equal(messages.at(-1)?.text, "Работаем с 10:00 до 23:00.");
     assert.equal(logged.mock.callCount(), 1);
+  });
+
+  test("starts the history after the last confirmed order", async () => {
+    const confirmedAt = new Date(Date.now() - 5 * 60 * 1000);
+    const { store, historyQueries } = fakeStore({ confirmedAt });
+
+    await handleMessage(
+      { store, provider: fakeProvider(JSON.stringify({ status: "not_order" })), model: "claude-haiku-5-5" },
+      message,
+    );
+
+    assert.equal(historyQueries[0]?.since.getTime(), confirmedAt.getTime());
+  });
+
+  test("keeps the time window when the last confirmed order is older", async () => {
+    const confirmedAt = new Date(Date.now() - 3 * 60 * 60 * 1000);
+    const { store, historyQueries } = fakeStore({ confirmedAt });
+    const startedAt = Date.now();
+
+    await handleMessage(
+      { store, provider: fakeProvider(JSON.stringify({ status: "not_order" })), model: "claude-haiku-5-5" },
+      message,
+    );
+
+    // the window is counted from the moment the message came, so the time the test takes does not matter
+    const since = historyQueries[0]?.since.getTime() ?? 0;
+    assert.ok(since > confirmedAt.getTime());
+    assert.ok(since >= startedAt - 30 * 60 * 1000);
   });
 
   test("answers a too long message without calling the model", async () => {

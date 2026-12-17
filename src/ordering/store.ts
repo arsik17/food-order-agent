@@ -42,5 +42,7 @@ export interface OrderStore extends AgentData {
   saveOrder(order: NewOrder): Promise<string>;
   // returns the id of the pending order it changed, or null when there was none
   resolvePendingOrder(scope: DialogScope, status: "confirmed" | "cancelled", since: Date): Promise<string | null>;
+  // when the customer last confirmed an order here, null if never
+  lastConfirmedAt(scope: DialogScope): Promise<Date | null>;
   logLlmCall(log: LlmCallLog): Promise<void>;
 }
