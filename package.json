@@ -18,7 +18,8 @@
     "format": "biome check --write .",
     "eval:agent": "node --env-file=.env scripts/eval-agent.ts",
     "menu:embed": "node --env-file=.env scripts/embed-menu.ts",
-    "eval:search": "node --env-file=.env scripts/eval-search.ts"
+    "eval:search": "node --env-file=.env scripts/eval-search.ts",
+    "eval:embeddings": "node --env-file=.env scripts/eval-embeddings.ts"
   },
   "type": "module",
   "private": true,
