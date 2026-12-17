@@ -1,0 +1,37 @@
+{
+  "id": "75_add_after_minimum",
+  "tags": [
+    "dialog",
+    "minimum"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "колу"
+    },
+    {
+      "role": "bot",
+      "text": "Минимальная сумма заказа 3000 тг, сейчас 700 тг. Добавьте, пожалуйста, что-нибудь еще.\nСейчас в заказе:\nCoca-Cola 0.5 x1, 700 тг"
+    }
+  ],
+  "message": "и плов",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
