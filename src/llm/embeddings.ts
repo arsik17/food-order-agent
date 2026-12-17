@@ -2,15 +2,14 @@ import type { ProviderName } from "./models.ts";
 
 type EmbeddingModelInfo = {
   provider: ProviderName;
-  // null when the price page did not list it at the time of the comparison
-  usdPerMillion: number | null;
+  usdPerMillion: number;
 };
 
 // from the openai and gemini pricing pages, december 2026
 export const EMBEDDING_MODELS = {
   "text-embedding-3-small": { provider: "openai", usdPerMillion: 0.02 },
   "text-embedding-3-large": { provider: "openai", usdPerMillion: 0.13 },
-  "gemini-embedding-001": { provider: "google", usdPerMillion: null },
+  "gemini-embedding-001": { provider: "google", usdPerMillion: 0.15 },
 } as const satisfies Record<string, EmbeddingModelInfo>;
 
 export type EmbeddingModelId = keyof typeof EMBEDDING_MODELS;
@@ -41,6 +40,5 @@ export interface Embedder {
 }
 
 export function embeddingCostUsd(model: EmbeddingModelId, tokens: number): number {
-  const price = EMBEDDING_MODELS[model].usdPerMillion ?? 0;
-  return Number(((tokens * price) / 1_000_000).toFixed(6));
+  return Number(((tokens * EMBEDDING_MODELS[model].usdPerMillion) / 1_000_000).toFixed(6));
 }

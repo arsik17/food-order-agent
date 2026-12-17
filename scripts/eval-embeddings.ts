@@ -9,7 +9,7 @@ import { createOpenAiEmbedder } from "../src/llm/openai-embedder.ts";
 import { dishText } from "../src/retrieval/menu-embeddings.ts";
 import { createMemoryIndex, searchQueries, selectMenu } from "../src/retrieval/menu-search.ts";
 
-// gemini does not report tokens for embeddings, so its token count shows 0
+// gemini does not report tokens for embeddings, so its row shows the price instead of the cost.
 // compares embedding models on the search alone, with the bot's own queries. every model embeds the menus and
 // all queries again, so a run costs a few tenths of a cent per model and calls no llm
 
@@ -96,6 +96,9 @@ for (const candidate of CANDIDATES) {
     cells.push(` ${(average * 100).toFixed(1)}% | ${missed.length}${missed.length ? ` (${missed.join(", ")})` : ""} |`);
   }
 
-  const price = EMBEDDING_MODELS[candidate.model].usdPerMillion === null ? "price not checked" : `$${cost.toFixed(5)}`;
-  console.log(`| ${candidate.model} | ${candidate.dimensions} |${cells.join("")} ${tokens} | ${price} |`);
+  const counted = tokens > 0;
+  const price = counted ? `$${cost.toFixed(5)}` : `$${EMBEDDING_MODELS[candidate.model].usdPerMillion} per 1M tokens`;
+  console.log(
+    `| ${candidate.model} | ${candidate.dimensions} |${cells.join("")} ${counted ? tokens : "not reported"} | ${price} |`,
+  );
 }
