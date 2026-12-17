@@ -1,0 +1,340 @@
+{
+  "fixtures": 7,
+  "runs": 2,
+  "summaries": [
+    {
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "promptVersion": "agent-v6",
+      "runs": 2,
+      "cases": 14,
+      "accuracy": 1,
+      "stableFixtures": 7,
+      "totalFixtures": 7,
+      "criticalFailures": 0,
+      "costPer100Usd": 0.03257857142857143,
+      "latencyP50Ms": 1789,
+      "latencyP95Ms": 3642,
+      "avgInputTokens": 4719,
+      "avgOutputTokens": 191,
+      "cacheReadShare": 0.5946837819018498,
+      "avgShownDishes": null,
+      "searchRecall": null,
+      "failures": {}
+    }
+  ],
+  "results": {
+    "claude-haiku-5-5": [
+      {
+        "fixtureId": "spicy-chicken",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, есть несколько острых блюд с курицей:\n\n- **Острая шаурма с курицей** — 2000 ₸ (халапеньо, острый соус)\n- **Острый чикен бургер** — 2700 ₸ (халапеньо, спайси соус)\n- **Горячий ролл с курицей** — 3100 ₸ (спайси соус)\n- **Острые крылышки** — 2400 ₸ (острый соус)\n\nЧтобы заказать, просто напишите, что хотите, например «острую шаурму и острые крылышки».",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1836,
+          "outputTokens": 238,
+          "cacheReadTokens": 1511,
+          "cacheWriteTokens": 1511,
+          "latencyMs": 2605,
+          "costUsd": 0.000506,
+          "response": "Да, есть несколько острых блюд с курицей:\n\n- **Острая шаурма с курицей** — 2000 ₸ (халапеньо, острый соус)\n- **Острый чикен бургер** — 2700 ₸ (халапеньо, спайси соус)\n- **Горячий ролл с курицей** — 3100 ₸ (спайси соус)\n- **Острые крылышки** — 2400 ₸ (острый соус)\n\nЧтобы заказать, просто напишите, что хотите, например «острую шаурму и острые крылышки»."
+        }
+      },
+      {
+        "fixtureId": "beshbarmak-price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Бешбармак стоит 3900 тенге. Также есть «Бешбармак из баранины» за 3800 тенге.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1616,
+          "outputTokens": 96,
+          "cacheReadTokens": 1511,
+          "cacheWriteTokens": 1511,
+          "latencyMs": 1889,
+          "costUsd": 0.000414,
+          "response": "Бешбармак стоит 3900 тенге. Также есть «Бешбармак из баранины» за 3800 тенге."
+        }
+      },
+      {
+        "fixtureId": "soups",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У нас 14 супов. Например, Борщ (1800 тг), Шурпа из говядины (2100 тг), Том ям (2900 тг), Мисо суп (1300 тг) и Куриный суп с лапшой (1600 тг). Полный список могу назвать по вашему запросу, например, если интересуют супы без молочных продуктов или без глютена.",
+        "tools": [
+          "get_menu",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1773,
+          "outputTokens": 223,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 1511,
+          "latencyMs": 3642,
+          "costUsd": 0.000508,
+          "response": "У нас 14 супов. Например, Борщ (1800 тг), Шурпа из говядины (2100 тг), Том ям (2900 тг), Мисо суп (1300 тг) и Куриный суп с лапшой (1600 тг). Полный список могу назвать по вашему запросу, например, если интересуют супы без молочных продуктов или без глютена."
+        }
+      },
+      {
+        "fixtureId": "nuts",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "В меню есть три блюда с орехами: **Паста с песто** (в соусе песто), **Брауни** и **Пахлава** (оба с грецким орехом). Если у вас аллергия на орехи, назовите её в заказе, чтобы её проверили.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1919,
+          "outputTokens": 384,
+          "cacheReadTokens": 1511,
+          "cacheWriteTokens": 1511,
+          "latencyMs": 3402,
+          "costUsd": 0.000588,
+          "response": "В меню есть три блюда с орехами: **Паста с песто** (в соусе песто), **Брауни** и **Пахлава** (оба с грецким орехом). Если у вас аллергия на орехи, назовите её в заказе, чтобы её проверили."
+        }
+      },
+      {
+        "fixtureId": "pepsi-price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Pepsi 0.5 л стоит 650 тенге.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1392,
+          "outputTokens": 105,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1461,
+          "costUsd": 0.00022199999999999998,
+          "response": "Pepsi 0.5 л стоит 650 тенге."
+        }
+      },
+      {
+        "fixtureId": "kumys",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, в меню есть «Кумыс 0.5» за 1200 тенге. Он приготовлен из кобыльего молока и содержит молочные аллергены. Если у вас аллергия, укажите её в заказе, чтобы её проверили.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1398,
+          "outputTokens": 136,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1506,
+          "costUsd": 0.000238,
+          "response": "Да, в меню есть «Кумыс 0.5» за 1200 тенге. Он приготовлен из кобыльего молока и содержит молочные аллергены. Если у вас аллергия, укажите её в заказе, чтобы её проверили."
+        }
+      },
+      {
+        "fixtureId": "what-do-you-have",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У нас большое меню: пицца, роллы, суши, бургеры, шаурма, горячие блюда, супы, салаты, гарниры, десерты, напитки и завтраки. Что вас интересует больше всего? Могу подсказать конкретные блюда из любой категории.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 454,
+          "outputTokens": 151,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1495,
+          "costUsd": 0.00015099999999999998,
+          "response": "У нас большое меню: пицца, роллы, суши, бургеры, шаурма, горячие блюда, супы, салаты, гарниры, десерты, напитки и завтраки. Что вас интересует больше всего? Могу подсказать конкретные блюда из любой категории."
+        }
+      },
+      {
+        "fixtureId": "spicy-chicken",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Из острых блюд с курицей у нас есть:\n\n- **Острая шаурма с курицей** — 2000 ₸ (халапеньо, острый соус)\n- **Острый чикен бургер** — 2700 ₸ (халапеньо, спайси соус)\n- **Горячий ролл с курицей** — 3100 ₸ (спайси соус)\n- **Острые крылышки** — 2400 ₸ (острый соус)\n\nТакже есть пицца «Пепперони острая» с халапеньо, но без курицы. Чтобы заказать, просто напишите, что хотите, например «острую шаурму и колу».",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1836,
+          "outputTokens": 262,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2431,
+          "costUsd": 0.000345,
+          "response": "Из острых блюд с курицей у нас есть:\n\n- **Острая шаурма с курицей** — 2000 ₸ (халапеньо, острый соус)\n- **Острый чикен бургер** — 2700 ₸ (халапеньо, спайси соус)\n- **Горячий ролл с курицей** — 3100 ₸ (спайси соус)\n- **Острые крылышки** — 2400 ₸ (острый соус)\n\nТакже есть пицца «Пепперони острая» с халапеньо, но без курицы. Чтобы заказать, просто напишите, что хотите, например «острую шаурму и колу»."
+        }
+      },
+      {
+        "fixtureId": "beshbarmak-price",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Бешбармак стоит 3900 тенге, а бешбармак из баранины — 3800 тенге. Хотите что-нибудь заказать? Просто напишите, что нужно.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1616,
+          "outputTokens": 116,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1376,
+          "costUsd": 0.00025,
+          "response": "Бешбармак стоит 3900 тенге, а бешбармак из баранины — 3800 тенге. Хотите что-нибудь заказать? Просто напишите, что нужно."
+        }
+      },
+      {
+        "fixtureId": "soups",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У нас 14 видов супов. Например, Борщ за 1800 тенге, Шурпа из говядины за 2100, Том ям за 2900 и Мисо суп за 1300. Могу назвать остальные или подсказать по аллергенам: напишите, что вам нужно исключить.",
+        "tools": [
+          "get_menu",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1773,
+          "outputTokens": 198,
+          "cacheReadTokens": 4533,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2634,
+          "costUsd": 0.000321,
+          "response": "У нас 14 видов супов. Например, Борщ за 1800 тенге, Шурпа из говядины за 2100, Том ям за 2900 и Мисо суп за 1300. Могу назвать остальные или подсказать по аллергенам: напишите, что вам нужно исключить."
+        }
+      },
+      {
+        "fixtureId": "nuts",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "В блюдах с орехами есть **Паста с песто**, **Брауни** (грецкий орех) и **Пахлава** (грецкий орех). В плове в составе указан нут, это нутовые бобы, а не орехи. Если у вас аллергия на орехи, напишите об этом в заказе, чтобы его проверили.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1936,
+          "outputTokens": 450,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3161,
+          "costUsd": 0.00044899999999999996,
+          "response": "В блюдах с орехами есть **Паста с песто**, **Брауни** (грецкий орех) и **Пахлава** (грецкий орех). В плове в составе указан нут, это нутовые бобы, а не орехи. Если у вас аллергия на орехи, напишите об этом в заказе, чтобы его проверили."
+        }
+      },
+      {
+        "fixtureId": "pepsi-price",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Pepsi 0.5 л стоит 650 тенге.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1360,
+          "outputTokens": 73,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1415,
+          "costUsd": 0.000203,
+          "response": "Pepsi 0.5 л стоит 650 тенге."
+        }
+      },
+      {
+        "fixtureId": "kumys",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, есть: «Кумыс 0.5» (кобылье молоко) за 1200 тенге. В составе есть молоко, поэтому при заказе укажите аллергию, если она у вас есть, чтобы её проверили.",
+        "tools": [
+          "search_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 1398,
+          "outputTokens": 130,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1789,
+          "costUsd": 0.000235,
+          "response": "Да, есть: «Кумыс 0.5» (кобылье молоко) за 1200 тенге. В составе есть молоко, поэтому при заказе укажите аллергию, если она у вас есть, чтобы её проверили."
+        }
+      },
+      {
+        "fixtureId": "what-do-you-have",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У нас большое меню: пицца, роллы, суши, бургеры, шаурма, горячие блюда, супы, салаты, гарниры, десерты, напитки и завтраки. Что именно вам интересно? Могу подсказать блюда из нужной категории.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v6",
+          "inputTokens": 425,
+          "outputTokens": 117,
+          "cacheReadTokens": 3022,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1726,
+          "costUsd": 0.00013099999999999999,
+          "response": "У нас большое меню: пицца, роллы, суши, бургеры, шаурма, горячие блюда, супы, салаты, гарниры, десерты, напитки и завтраки. Что именно вам интересно? Могу подсказать блюда из нужной категории."
+        }
+      }
+    ]
+  }
+}
