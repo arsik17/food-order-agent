@@ -9,7 +9,7 @@ import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
-import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY } from "./reply.ts";
+import { FAILED_REPLY, formatReply, NO_PENDING_ORDER_REPLY, TOO_LONG_REPLY, unavailableReply } from "./reply.ts";
 import type { DialogScope, OrderStore } from "./store.ts";
 
 // a dialog ends with a confirmed order, so this is only a cap on the cost of a very long one
@@ -89,17 +89,20 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   }
 
   let orderId: string | null = null;
+  let unavailable: string[] = [];
   try {
     if (decision.status === "order") {
       orderId = await store.saveOrder({ ...scope, rawMessage: message.text, items: decision.items });
     } else if (decision.status === "confirm") {
-      orderId = await store.resolvePendingOrder(scope, "confirmed", since);
+      const confirmed = await store.confirmPendingOrder(scope, since);
+      orderId = confirmed?.id ?? null;
+      unavailable = confirmed?.unavailable ?? [];
     } else if (decision.status === "cancel") {
-      orderId = await store.resolvePendingOrder(scope, "cancelled", since);
+      orderId = await store.cancelPendingOrder(scope, since);
     } else if (decision.status === "clarify") {
       // the order shown before no longer matches what the customer wants, for example it has their allergen,
       // so a later "yes" must not be able to confirm it
-      await store.resolvePendingOrder(scope, "cancelled", since);
+      await store.cancelPendingOrder(scope, since);
     }
   } finally {
     // the call is paid even if saving the order failed
@@ -108,8 +111,11 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   const nothingToResolve = (decision.status === "confirm" || decision.status === "cancel") && orderId === null;
   let reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
+  if (unavailable.length > 0) {
+    reply = unavailableReply(unavailable);
+  }
   // "да, а сколько ждать?" confirms first, then the question gets its answer in the same reply
-  if (decision.status === "confirm" && decision.has_question) {
+  if (decision.status === "confirm" && decision.has_question && unavailable.length === 0) {
     reply = `${reply}\n\n${await answerQuestion(deps, scope, history, message.text)}`;
   }
   await store.saveMessage(scope, { role: "bot", text: reply });

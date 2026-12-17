@@ -1,5 +1,5 @@
 import type pg from "pg";
-import type { DialogScope, NewOrder } from "../../ordering/store.ts";
+import type { ConfirmedOrder, DialogScope, NewOrder } from "../../ordering/store.ts";
 
 export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   // a transaction lives on one connection, so we take one from the pool instead of db.query
@@ -49,25 +49,47 @@ export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   }
 }
 
-export async function resolvePendingOrder(
+export async function confirmPendingOrder(
   db: pg.Pool,
   scope: DialogScope,
-  status: "confirmed" | "cancelled",
   since: Date,
-): Promise<string | null> {
-  // one statement: the status change and the crm queue entry are saved together or not at all
-  const { rows } = await db.query<{ id: string }>(
-    `with resolved as (
+): Promise<ConfirmedOrder | null> {
+  // one statement: the availability check, the status change and the crm queue entry happen together,
+  // so a dish cannot run out between the check and the confirm
+  const { rows } = await db.query<ConfirmedOrder>(
+    `with pending as (
+       select id from orders
+       where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $3
+       for update
+     ), missing as (
+       select m.name
+       from order_items i
+       join menu_items m on m.id = i.menu_item_id
+       where i.order_id in (select id from pending) and not m.is_available
+     ), resolved as (
        update orders
-       set status = $3, confirmed_at = case when $3 = 'confirmed' then now() end
-       where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $4
-       returning id
+       set status = case when exists (select 1 from missing) then 'cancelled' else 'confirmed' end,
+           confirmed_at = case when exists (select 1 from missing) then null else now() end
+       where id in (select id from pending)
+       returning id, status
      ), queued as (
        insert into crm_outbox (order_id)
-       select id from resolved where $3 = 'confirmed'
+       select id from resolved where status = 'confirmed'
      )
-     select id from resolved`,
-    [scope.customerId, scope.restaurantId, status, since],
+     select id, coalesce((select array_agg(distinct name) from missing), '{}') as unavailable
+     from resolved`,
+    [scope.customerId, scope.restaurantId, since],
+  );
+  return rows[0] ?? null;
+}
+
+export async function cancelPendingOrder(db: pg.Pool, scope: DialogScope, since: Date): Promise<string | null> {
+  const { rows } = await db.query<{ id: string }>(
+    `update orders
+     set status = 'cancelled'
+     where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $3
+     returning id`,
+    [scope.customerId, scope.restaurantId, since],
   );
   return rows[0]?.id ?? null;
 }

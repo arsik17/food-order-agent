@@ -7,6 +7,13 @@ export const TOO_LONG_REPLY = "Сообщение слишком длинное.
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
 export const ERROR_REPLY = "Что-то пошло не так. Попробуйте, пожалуйста, еще раз чуть позже.";
 export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
+export const TOO_MANY_MESSAGES_REPLY =
+  "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
+
+export function unavailableReply(names: string[]): string {
+  const dishes = names.map((name) => `«${name}»`).join(", ");
+  return `К сожалению, сейчас нет в наличии: ${dishes}. Заказ не подтвержден, напишите, что взять вместо.`;
+}
 
 const ALLERGEN_NAMES: Record<Allergen, string> = {
   gluten: "глютен",

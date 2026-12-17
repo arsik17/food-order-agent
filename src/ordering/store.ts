@@ -23,6 +23,12 @@ export type NewOrder = {
   items: RequestedItem[];
 };
 
+export type ConfirmedOrder = {
+  id: string;
+  // names of the dishes that are no longer available. not empty means the order was cancelled
+  unavailable: string[];
+};
+
 export type LlmCallLog = {
   call: LlmCall;
   purpose: "extract_order" | "answer_question" | "search_menu";
@@ -40,8 +46,11 @@ export interface OrderStore extends AgentData {
   loadRecentMessages(scope: DialogScope, query: HistoryQuery): Promise<DialogMessage[]>;
   // saves the order as pending and cancels the pending one it replaces
   saveOrder(order: NewOrder): Promise<string>;
-  // returns the id of the pending order it changed, or null when there was none
-  resolvePendingOrder(scope: DialogScope, status: "confirmed" | "cancelled", since: Date): Promise<string | null>;
+  // confirms the pending order and queues it for the crm. if a dish of it ran out since it was shown,
+  // the order is cancelled instead and those dishes come back. null when there was no pending order
+  confirmPendingOrder(scope: DialogScope, since: Date): Promise<ConfirmedOrder | null>;
+  // returns the id of the pending order it cancelled, or null when there was none
+  cancelPendingOrder(scope: DialogScope, since: Date): Promise<string | null>;
   // when the customer last confirmed an order here, null if never
   lastConfirmedAt(scope: DialogScope): Promise<Date | null>;
   logLlmCall(log: LlmCallLog): Promise<void>;

@@ -46,6 +46,7 @@ function fakeStore(
     pendingOrderId?: string;
     confirmedAt?: Date;
     menu?: typeof menu;
+    unavailable?: string[];
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -66,11 +67,18 @@ function fakeStore(
       return options.history ?? [];
     },
     lastConfirmedAt: async () => options.confirmedAt ?? null,
-    resolvePendingOrder: async (_scope, status) => {
+    confirmPendingOrder: async () => {
       if (!options.pendingOrderId) {
         return null;
       }
-      resolved.push(status);
+      resolved.push(options.unavailable?.length ? "cancelled" : "confirmed");
+      return { id: options.pendingOrderId, unavailable: options.unavailable ?? [] };
+    },
+    cancelPendingOrder: async () => {
+      if (!options.pendingOrderId) {
+        return null;
+      }
+      resolved.push("cancelled");
       return options.pendingOrderId;
     },
     saveOrder: async (order) => {
@@ -176,6 +184,24 @@ describe("handleMessage", () => {
       { role: "customer", text: "барбекю" },
       { role: "bot", text: result.reply },
     ]);
+  });
+
+  test("does not confirm an order whose dish ran out, and says which one", async () => {
+    const { store, resolved, messages } = fakeStore({ pendingOrderId: "order-7", unavailable: ["Плов"] });
+
+    const result = await handleMessage(
+      {
+        store,
+        provider: fakeProvider(JSON.stringify({ status: "confirm", has_question: true })),
+        model: "claude-haiku-5-5",
+      },
+      { ...message, text: "да, а сколько ждать?" },
+    );
+
+    assert.deepEqual(resolved, ["cancelled"]);
+    assert.match(result.reply, /нет в наличии: «Плов»/);
+    assert.doesNotMatch(result.reply, /подтвержден\./);
+    assert.equal(messages.at(-1)?.text, result.reply);
   });
 
   test("confirms the pending order", async () => {
