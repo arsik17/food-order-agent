@@ -72,7 +72,7 @@ export async function selectMenu(
   queries: string[],
 ): Promise<MenuSelection> {
   // one api call for all queries
-  const result = await search.embedder.embed(queries);
+  const result = await search.embedder.embed(queries, "query");
   const found = await search.index.search(
     restaurantId,
     result.vectors.map((vector, index) => ({ vector, k: index === 0 ? search.k : search.perPart })),

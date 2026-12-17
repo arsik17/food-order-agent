@@ -28,7 +28,7 @@ export function createCachedEmbedder(inner: Embedder | null, path: string): Embe
         if (!inner) {
           throw new Error(`no cached vector for "${missing[0]}" and OPENAI_API_KEY is not set`);
         }
-        const result = await inner.embed(missing);
+        const result = await inner.embed(missing, "query");
         missing.forEach((text, index) => {
           vectors.set(
             text,

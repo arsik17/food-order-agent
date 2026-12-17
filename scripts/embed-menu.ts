@@ -16,7 +16,7 @@ const embedder = createOpenAiEmbedder(config.OPENAI_API_KEY);
 
 for (const path of MENUS) {
   const menu = menuSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-  const result = await embedder.embed(menu.items.map(dishText));
+  const result = await embedder.embed(menu.items.map(dishText), "document");
   // five digits are enough to keep the order of results and make the file several times smaller
   const vectors = Object.fromEntries(
     menu.items.map((item, index) => [item.id, (result.vectors[index] ?? []).map((value) => Number(value.toFixed(5)))]),
