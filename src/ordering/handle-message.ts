@@ -140,9 +140,8 @@ async function menuForModel(
   if (!deps.menuSearch || menu.length <= FULL_MENU_LIMIT) {
     return null;
   }
-  const lastBotMessage = history.findLast((entry) => entry.role === "bot")?.text ?? null;
   try {
-    const selection = await selectMenu(deps.menuSearch, scope.restaurantId, menu, searchQueries(lastBotMessage, text));
+    const selection = await selectMenu(deps.menuSearch, scope.restaurantId, menu, searchQueries(history, text));
     if (selection.embedding) {
       await deps.store.logLlmCall({
         call: {

@@ -1,3 +1,4 @@
+import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import type { Embedder } from "../llm/embeddings.ts";
 import type { MenuEmbeddings } from "./menu-embeddings.ts";
@@ -36,19 +37,25 @@ const LIST_SEPARATOR = /,|;|\n|\+|\s+и\s+|\s+плюс\s+|\s+еще\s+|\s+ещё
 // a real order has a few items. without a cap a message of commas would turn into hundreds of searches
 const MAX_PARTS = 8;
 
-// "да" or "убери колу" finds nothing on its own, so the bot's last message, which names the dishes,
-// is searched together with the customer's answer
-export function searchQueries(lastBotMessage: string | null, message: string): string[] {
+// "да" or "острые" finds nothing on its own, so the bot's last message, which names the dishes, is searched
+// together with the customer's answer. the customer's earlier messages of the dialog are searched by parts too:
+// "крылышки и колу", then "острые" still needs the cola from the first message
+export function searchQueries(history: DialogMessage[], message: string): string[] {
+  const lastBotMessage = history.findLast((entry) => entry.role === "bot")?.text;
   const whole = lastBotMessage ? `${lastBotMessage}\n${message}` : message;
+  const customerTexts = [...history.filter((entry) => entry.role === "customer").map((entry) => entry.text), message];
   const parts = [
     ...new Set(
-      message
-        .split(LIST_SEPARATOR)
+      customerTexts
+        .flatMap((text) => text.split(LIST_SEPARATOR))
         .map((part) => part.trim())
         .filter((part) => part.length > 1),
     ),
-  ].slice(0, MAX_PARTS);
-  return parts.length > 1 ? [whole, ...parts] : [whole];
+  ]
+    // the latest message matters most, so it keeps its parts when the cap cuts
+    .reverse()
+    .slice(0, MAX_PARTS);
+  return parts.length > 1 || history.length > 0 ? [whole, ...parts.filter((part) => part !== whole)] : [whole];
 }
 
 export async function selectMenu(

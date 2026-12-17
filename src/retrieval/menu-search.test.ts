@@ -65,29 +65,41 @@ describe("selectMenu", () => {
 
 describe("searchQueries", () => {
   test("adds the bot's last message, so a short answer still finds its dishes", () => {
-    assert.deepEqual(searchQueries("Ваш заказ: Плов x1", "да"), ["Ваш заказ: Плов x1\nда"]);
+    const history = [
+      { role: "customer" as const, text: "плов" },
+      { role: "bot" as const, text: "Ваш заказ: Плов x1" },
+    ];
+    assert.deepEqual(searchQueries(history, "да"), ["Ваш заказ: Плов x1\nда", "да", "плов"]);
+  });
+
+  test("keeps searching the customer's earlier items after a bot question", () => {
+    const history = [
+      { role: "customer" as const, text: "крылышки и колу" },
+      { role: "bot" as const, text: "Уточните: Куриные крылышки или Острые крылышки?" },
+    ];
+    assert.ok(searchQueries(history, "острые").includes("колу"));
   });
 
   test("is the message alone at the start of a conversation", () => {
-    assert.deepEqual(searchQueries(null, "плов"), ["плов"]);
+    assert.deepEqual(searchQueries([], "плов"), ["плов"]);
   });
 
   test("searches every part of a list as well as the whole message", () => {
-    assert.deepEqual(searchQueries(null, "две пепперони, фри и колу"), [
+    assert.deepEqual(searchQueries([], "две пепперони, фри и колу"), [
       "две пепперони, фри и колу",
-      "две пепперони",
-      "фри",
       "колу",
+      "фри",
+      "две пепперони",
     ]);
   });
 
   test("keeps at most eight different parts, so a message of commas cannot start hundreds of searches", () => {
-    const queries = searchQueries(null, Array.from({ length: 300 }, (_, i) => `блюдо${i % 20}`).join(", "));
+    const queries = searchQueries([], Array.from({ length: 300 }, (_, i) => `блюдо${i % 20}`).join(", "));
     assert.equal(queries.length, 1 + 8);
     assert.equal(new Set(queries).size, queries.length);
   });
 
   test("does not split a word that only contains the letter и", () => {
-    assert.deepEqual(searchQueries(null, "пицца с ветчиной"), ["пицца с ветчиной"]);
+    assert.deepEqual(searchQueries([], "пицца с ветчиной"), ["пицца с ветчиной"]);
   });
 });
