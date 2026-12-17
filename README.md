@@ -1,8 +1,8 @@
 # food-order-agent
 
-A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook. Questions that are not orders, like opening hours, delivery time or "where is my order", go to an agent with read-only tools.
+A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook. Questions that are not orders, like opening hours, delivery time or "where is my order", go to an agent with read-only tools. A menu of more than 100 dishes is searched with embeddings in pgvector before the model sees it.
 
-Most of the work went into the eval harness: 74 test conversations that every model and every prompt change is measured against, including a separate count of the mistakes that could hurt a customer.
+Most of the work went into the eval harness: 74 test conversations on a 16-dish menu and 77 on a 262-dish menu that every model, prompt and search change is measured against, including a separate count of the mistakes that could hurt a customer, plus evals for the agent's answers and for the search alone.
 
 ## Results
 
@@ -18,7 +18,7 @@ Most of the work went into the eval harness: 74 test conversations that every mo
 | GPT-5.4 mini          | 93%      | 47 / 51             | 3               | $0.065                | 2.4 s       |
 | GPT-5.4 nano          | 89%      | 42 / 51             | 2               | $0.016                | 2.3 s       |
 
-Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before. After questions got their own status for the agent and fixtures from real test chats were added (prompt v8), Haiku got 74 / 74.
+Later I added 14 harder fixtures: long orders with changes in the middle, two allergens at once, Latin transliteration, Kazakh numbers, emoji, edits to a long order in a dialog. On all 65, 3 runs each, Haiku got 65 / 65 with no critical errors, GPT-5.4 mini 60 / 65 with the same 3 critical errors as before. After questions got their own status for the agent and fixtures from real test chats were added (prompt v8), Haiku got 74 / 74, and again 74 / 74 on prompt v10 with the rule for plain versions of a dish.
 
 A critical error is one of two things: the bot confirms or cancels an order the customer did not confirm or cancel, or an order goes through although it contains the customer's allergen. Asking one question too many is a mistake but not a critical one: the customer sees the order summary before confirming anything.
 
@@ -40,6 +40,56 @@ What I take from it:
 
 Raw results are in [evals/results](evals/results).
 
+## Large menus and search
+
+The demo restaurant has 16 dishes. To see what changes with a real menu, there is a second one with 262 dishes in 12 categories, with many close names on purpose: five kinds of Philadelphia, four pepperoni pizzas, three colas. Its 77 fixtures include voice text without punctuation, Kazakh lists ("үш манты мен айран"), slang ("шавуха", "айранчик"), typos and dialogs.
+
+A menu above 100 dishes is searched before the model call:
+
+1. Every dish is embedded once from its name, category and ingredients with `text-embedding-3-large`, 256 numbers per dish, and stored in a pgvector column. `npm run menu:embed` does it after a menu change.
+2. The message is embedded together with the bot's last message, so "да" or "острые" still finds the dishes being talked about. Every word and pair of words of the customer's messages is embedded too, all in one API call.
+3. One SQL statement finds the 20 dishes closest to the whole message and the 5 closest to each word window. On average the model sees 29 dishes instead of 262. The JSON schema of the answer is still built from the whole menu, and the order is checked against the whole menu.
+
+What I measured, with Haiku and prompt v10:
+
+| Dishes | Whole menu: accuracy | Cost per 100 | Tokens in | Search: accuracy | Cost per 100 | Tokens in |
+| ------ | -------------------- | ------------ | --------- | ---------------- | ------------ | --------- |
+| 100    | 99%                  | $0.020       | 10.7k     | 98%              | $0.027       | 7.5k      |
+| 150    | 99%                  | $0.023       | 14.4k     | 97%              | $0.029       | 9.1k      |
+| 200    | 97%                  | $0.027       | 18.2k     | 100%             | $0.031       | 10.6k     |
+| 250    | 99%                  | $0.031       | 21.9k     | 99%              | $0.033       | 12.2k     |
+
+77 fixtures, 2 runs, cuts of the large menu that keep every dish the fixtures need, so the 96 dishes they refer to set the smallest size. The cache was warm, because eval calls follow each other. With the cache turned off, as in a quiet restaurant where the 5-minute cache runs out between orders, the 250-dish menu cost $0.228 per 100 messages whole and $0.130 with search.
+
+What I take from it:
+
+- Up to 250 dishes search does not make Haiku more accurate. The differences in the table are one or two answers out of 154.
+- With a warm cache the whole menu is even a little cheaper: it is read from the cache at a tenth of the price, while the found dishes change with every message and are paid in full. With a cold cache search is 43% cheaper. I kept search above 100 dishes: it costs about the same in a busy restaurant and less in a quiet one, and it uses half the tokens.
+- The first test set misled me. On 31 fixtures search looked better (100% against 97%). On 77 it was worse until I changed how queries are built, see below.
+- On the 16-dish menu a narrow search of 5 dishes lost dishes from voice messages and cost more, so a small menu always goes whole.
+
+How to build the queries, measured with `npm run eval:search` on the search alone (did the dishes the answer needs reach the model), large menu:
+
+| Queries                                 | Recall | Fixtures with a missed dish | Dishes shown |
+| --------------------------------------- | ------ | --------------------------- | ------------ |
+| the whole message                       | 89.7%  | 13                          | 20           |
+| split by commas and "и"                 | 97.9%  | 3                           | 22           |
+| split, plus Kazakh "мен", "пен", "және" | 98.7%  | 2                           | 23           |
+| word windows, 5 dishes each (the bot)   | 100%   | 0                           | 29           |
+
+One query for "пепперони острые и колу" finds pizzas and loses the cola. Splitting by commas and conjunctions helped, but voice text has neither, and "три чизбургера две колы" still lost the cola. Searching every word and pair of words needs no punctuation and works the same for Kazakh.
+
+Embedding models on the same search, `npm run eval:embeddings`:
+
+| Model                  | Size | Recall, bot settings | Recall, k=10 and 2 per window | Cost of the run |
+| ---------------------- | ---- | -------------------- | ----------------------------- | --------------- |
+| text-embedding-3-small | 256  | 94.6%                | 94.6%                         | $0.0006         |
+| text-embedding-3-large | 256  | 100%                 | 96.9%                         | $0.004          |
+| gemini-embedding-001   | 256  | 100%                 | 100%                          | not reported    |
+| gemini-embedding-001   | 768  | 100%                 | 100%                          | not reported    |
+
+The small OpenAI model missed slang and Latin names: "фила" found rolls with tuna, "колу" found cocoa. Gemini embeds a query and a searched document differently, which is likely why it holds up with fewer dishes. I kept the large OpenAI model: it finds everything with the bot's settings and has one provider for the whole search. Gemini does not return a token count for embeddings, so its cost is not shown; the price is $0.15 per 1M tokens.
+
 ## How a message is handled
 
 ```
@@ -50,10 +100,10 @@ Telegram ──► bot ──► handleMessage ──► model ──► decideO
 
 1. **Bot** ([src/bot.ts](src/bot.ts)). Takes an update from the Telegram webhook (or from long polling in local development). Each update id is stored, so a message Telegram resends is handled once.
 2. **Context** ([src/ordering/handle-message.ts](src/ordering/handle-message.ts)). Loads the menu, the customer and the current conversation: messages since their last confirmed order, from the past 30 minutes at most. A confirmed order is not shown to the model again, so its dishes cannot slip into the next order.
-3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens) and the conversation, and returns one of seven shapes: order, ambiguous, not in menu, question, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
+3. **Model** ([src/extraction](src/extraction)). Gets the rules, the menu (names and ingredients, no prices, no allergens; for a menu above 100 dishes only the dishes found by search, see above) and the conversation, and returns one of seven shapes: order, ambiguous, not in menu, question, not an order, confirm, cancel. The API enforces a JSON schema built from the menu ids, and the answer is validated again with Zod, so a dish that is not on the menu cannot get through.
 4. **Rules** ([src/domain/order.ts](src/domain/order.ts)). Plain TypeScript with unit tests, no model: allergen checks against the profile and anything said in the conversation, a substitute from the same category with the most shared ingredients, which ingredients can actually be removed.
-5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
-6. **Questions and small talk** ([src/agent](src/agent)). A question, a greeting or thanks goes to an agent loop: the model can call `get_menu`, `get_restaurant_info` (hours, the local time now, payment, delivery zones) and `get_order_status`, gets the results and answers. Up to 5 model calls per question. A pending order is left alone, so "how long is delivery to my district?" in the middle of an order does not confirm or cancel it.
+5. **Confirmation.** An order is saved as pending and shown to the customer. "Yes" confirms it, unless a dish of it ran out in the meantime: then the order is cancelled and the customer is told which dish. Any clarifying question cancels the pending order, so it cannot be confirmed later with an allergen still in it.
+6. **Questions and small talk** ([src/agent](src/agent)). A question, a greeting or thanks goes to an agent loop: the model can call `get_menu`, `get_restaurant_info` (hours, the local time now, payment, delivery zones) and `get_order_status`, and on a large menu `search_menu`, gets the results and answers. On a large menu `get_menu` without a category returns the list of categories instead of 262 dishes. Up to 5 model calls per question. A pending order is left alone, so "how long is delivery to my district?" in the middle of an order does not confirm or cancel it.
 7. **CRM** ([src/crm](src/crm)). Confirming an order and queuing it for the CRM happen in one SQL statement. A worker sends queued orders to the webhook with an idempotency key and an HMAC signature, and retries with backoff (5 s, 10 s, 20 s ... up to an hour, 8 attempts). Several workers can run at once: rows are claimed with `for update skip locked` and a one-minute lease.
 
 Every model call is logged to `llm_calls` with provider, model, prompt version, tokens (including cache reads and writes), latency and cost.
@@ -66,7 +116,9 @@ Every model call is logged to `llm_calls` with provider, model, prompt version, 
 - **The history goes to the model as text in one user turn**, not as alternating roles. The bot's replies are plain Russian text while the model answers in JSON, and some providers reject a history that starts with an assistant turn.
 - **A fallback model from another provider.** Every model call times out after 40 s with one retry. If the provider still fails, the same message goes to `FALLBACK_MODEL`, for the order step and the agent alike: all three adapters support tool calls. A bad answer is not a failure: it is logged as one and the customer is asked to repeat, it is not sent to another model.
 - **No web framework, no Telegram library.** `node:http` and `fetch` are enough for three routes and two Bot API methods.
-- **Cheap limits before the model.** Messages over 1000 characters and Telegram commands like `/start` are answered without a model call.
+- **Cheap limits before the model.** Messages over 1000 characters, Telegram commands like `/start` and an eleventh message from one chat within a minute are answered without a model call. The per-minute count is in the database, so it holds for several server instances.
+- **A dish the search cannot find by its vector is always shown.** A dish added after the last `npm run menu:embed`, or embedded with another model, would otherwise be missing from the menu without any error. Each dish keeps the name of the model that embedded it.
+- **The customer names a dish plainly, the bot takes the plain version.** "колу" is Coca-Cola 0.5 when there is also a 1 l and a Zero. The customer sees the order before confirming it. Real POS systems model this as one dish with a size modifier and a default; here the variants are separate dishes.
 - **Greetings and thanks go to the agent too, not to a fixed text.** A fixed reply said "Здравствуйте" to a "спасибо" at the end of an order. The agent sees the conversation, and the extra call costs about $0.0001.
 
 ## Running it
@@ -80,9 +132,9 @@ supabase db reset
 cp .env.example .env
 ```
 
-Put `ANTHROPIC_API_KEY` into `.env`. Gemini and OpenAI keys are only needed for evals on those models.
+Put `ANTHROPIC_API_KEY` into `.env`. `OPENAI_API_KEY` is needed for the menu search of the large restaurant; without it the large menu goes to the model whole. Gemini keys are only needed for evals on those models.
 
-`data/` is the demo restaurant: its menu, hours and delivery zones. `supabase db reset` loads it through the generated `supabase/seed.sql`, and tests and evals read the same files, because they run without a database. The bot itself reads only the database. In a real deployment the menu would come from the restaurant's POS system and the files would stay as test data.
+`data/` holds the two demo restaurants, `demo-almaty` (16 dishes) and `demo-almaty-large` (262 dishes): menus, hours, delivery zones and the dish embeddings. `supabase db reset` loads it through the generated `supabase/seed.sql`, and tests and evals read the same files, because they run without a database. The bot itself reads only the database. In a real deployment the menu would come from the restaurant's POS system and the files would stay as test data.
 
 ```bash
 npm test
@@ -118,9 +170,13 @@ npm run eval                                   # Haiku, 1 run, about 1 cent
 npm run eval -- --models claude-haiku-5-5,gpt-5.4-mini --runs 3
 npm run eval -- --cache off                    # without prompt caching
 npm run eval:report -- evals/results/<file>    # rescore a saved run without calling models
+npm run eval -- --menu large --search on       # 262 dishes, the model sees found dishes
+npm run eval -- --menu large --menu-size 150   # a cut of the large menu
+npm run eval:search                            # the search alone, no model calls
+npm run eval:embeddings                        # embedding models on the search alone
 ```
 
-Each fixture in [evals/fixtures](evals/fixtures) is a message, an optional conversation history, the customer's allergy profile and the expected decision. Expected decisions were produced by running the domain rules on what an ideal model should return, then checked by hand.
+Each fixture in [evals/fixtures](evals/fixtures) and [evals/fixtures-large](evals/fixtures-large) is a message, an optional conversation history, the customer's allergy profile and the expected decision. Expected decisions were produced by running the domain rules on what an ideal model should return, then checked by hand.
 
 The scorer ([src/evals/score.ts](src/evals/score.ts)) compares the decision with the expected one and names the first thing that differs: status, dishes, quantities, modifiers, candidates, allergens, missing items. Order of lines does not matter. Free text from the customer, like the name of a dish that is not on the menu, is compared by count only, because "шаурму большую" and "шаурма большая" are the same answer.
 
@@ -150,7 +206,11 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 
 ## Limitations
 
-- The menu has 16 dishes and the whole menu goes into the prompt. A menu of a few hundred items needs search before the model call. Not built yet.
+- Both menus were generated by me, with close names on purpose but no real restaurant's data. A real menu with thousands of items, like a grocery catalog, was not tested.
+- With the plain version rule Haiku is still not fully stable on a few names: on "крылышки", "круассан" and "сок" it sometimes asks instead of taking the plain one, or forgets "Фреш апельсиновый" among the juices.
+- The search adds one embeddings call of 0.2 to 0.7 s before the model call. The eval latency columns do not include it, because the eval queries come from a cache.
+- Eval costs are measured with a warm prompt cache. A quiet restaurant pays more, see the cold cache numbers above.
+- In some agent eval runs a few answers took 42 or 86 s: the provider stalled, the 40 s timeout fired once or twice and the retry answered at once. The timeout is set for the first call with a new JSON schema, which can take 25 s; agent calls have no schema and could use a much shorter one.
 - The agent's answers are checked by rules only: required tools, required facts and forbidden phrases. A made up detail in new words, like "payment is chosen when ordering" from a manual test, passes the rules. That needs a judge model that compares the reply with the tool results.
 - An allergy mentioned in a message is used for that conversation but is not saved to the customer's profile. Saving it without asking would be wrong when someone orders for a friend.
 - A conversation ends after 30 minutes of the window or with a confirmed order, and it is capped at 50 messages to bound the cost. A customer who orders slowly over more than 30 minutes starts over.
@@ -160,7 +220,6 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
-- No limit on how many messages one chat can send per minute, and every message costs a model call.
 - Logs are plain `console` output, not structured logs with chat and order ids.
 - The SQL in the repositories was checked by hand against a local database, there are no automated integration tests for it yet.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
