@@ -82,6 +82,8 @@ cp .env.example .env
 
 Put `ANTHROPIC_API_KEY` into `.env`. Gemini and OpenAI keys are only needed for evals on those models.
 
+`data/` is the demo restaurant: its menu, hours and delivery zones. `supabase db reset` loads it through the generated `supabase/seed.sql`, and tests and evals read the same files, because they run without a database. The bot itself reads only the database. In a real deployment the menu would come from the restaurant's POS system and the files would stay as test data.
+
 ```bash
 npm test
 npm run typecheck
