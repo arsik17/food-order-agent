@@ -6,11 +6,7 @@
   "opens_at": "10:00",
   "closes_at": "23:00",
   "min_order": 3000,
-  "payment_methods": [
-    "наличными курьеру",
-    "картой курьеру",
-    "переводом Kaspi"
-  ],
+  "payment_methods": ["наличными курьеру", "картой курьеру", "переводом Kaspi"],
   "delivery_zones": [
     {
       "district": "Алмалинский",
