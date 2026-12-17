@@ -69,7 +69,7 @@ describe("searchQueries", () => {
       { role: "customer" as const, text: "плов" },
       { role: "bot" as const, text: "Ваш заказ: Плов x1" },
     ];
-    assert.deepEqual(searchQueries(history, "да"), ["Ваш заказ: Плов x1\nда", "да", "плов"]);
+    assert.equal(searchQueries(history, "да")[0], "Ваш заказ: Плов x1\nда");
   });
 
   test("keeps searching the customer's earlier items after a bot question", () => {
@@ -80,26 +80,26 @@ describe("searchQueries", () => {
     assert.ok(searchQueries(history, "острые").includes("колу"));
   });
 
-  test("is the message alone at the start of a conversation", () => {
+  test("is the message alone when it is one short word", () => {
     assert.deepEqual(searchQueries([], "плов"), ["плов"]);
   });
 
-  test("searches every part of a list as well as the whole message", () => {
-    assert.deepEqual(searchQueries([], "две пепперони, фри и колу"), [
-      "две пепперони, фри и колу",
-      "колу",
-      "фри",
-      "две пепперони",
-    ]);
+  test("searches every word and pair of words, so a list needs no commas", () => {
+    const queries = searchQueries([], "три чизбургера две колы");
+    for (const expected of ["три чизбургера две колы", "колы", "две колы", "чизбургера"]) {
+      assert.ok(queries.includes(expected), expected);
+    }
   });
 
-  test("keeps at most eight different parts, so a message of commas cannot start hundreds of searches", () => {
-    const queries = searchQueries([], Array.from({ length: 300 }, (_, i) => `блюдо${i % 20}`).join(", "));
-    assert.equal(queries.length, 1 + 8);
+  test("works the same for a kazakh list", () => {
+    assert.ok(searchQueries([], "үш манты мен айран").includes("манты"));
+  });
+
+  test("searches the newest message first and keeps at most 20 windows", () => {
+    const history = [{ role: "customer" as const, text: Array.from({ length: 40 }, (_, i) => `слово${i}`).join(" ") }];
+    const queries = searchQueries(history, "колу и фри");
+    assert.equal(queries.length, 1 + 20);
+    assert.deepEqual(queries.slice(1, 4), ["колу фри", "колу", "фри"]);
     assert.equal(new Set(queries).size, queries.length);
-  });
-
-  test("does not split a word that only contains the letter и", () => {
-    assert.deepEqual(searchQueries([], "пицца с ветчиной"), ["пицца с ветчиной"]);
   });
 });
