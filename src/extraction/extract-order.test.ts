@@ -34,6 +34,7 @@ const plov = JSON.stringify({
   items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
   allergies: [],
   other_allergies: [],
+  has_question: false,
 });
 
 describe("extractOrder", () => {
@@ -69,6 +70,7 @@ describe("extractOrder", () => {
       items: [{ menu_item_id: "shawarma", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
     const outcome = await extractOrder(provider(invented), "claude-haiku-5-5", { menu, message: "шаурму" });
     assert.ok(!outcome.ok);
@@ -80,6 +82,7 @@ describe("extractOrder", () => {
       items: [{ menu_item_id: "plov", quantity: 0, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
     const outcome = await extractOrder(provider(zero), "claude-haiku-5-5", { menu, message: "плов" });
     assert.ok(!outcome.ok);
@@ -111,6 +114,7 @@ describe("extractOrder", () => {
       items: [{ menu_item_id: "drink_cola", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
     const found = menu.filter((item) => item.id === "plov");
     const outcome = await extractOrder(provider(cola), "claude-haiku-5-5", {

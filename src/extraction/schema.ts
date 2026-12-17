@@ -12,6 +12,7 @@ export function buildExtractionSchema(menuItemIds: string[]) {
   const allergyFields = {
     allergies: z.array(allergenSchema),
     other_allergies: z.array(z.string()),
+    has_question: z.boolean(),
   };
   return z.discriminatedUnion("status", [
     z.object({

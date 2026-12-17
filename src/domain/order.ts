@@ -6,16 +6,18 @@ export type RequestedItem = {
   removed_ingredients: string[];
 };
 
-type MentionedAllergies = {
+type OrderExtras = {
   allergies: Allergen[];
   other_allergies: string[];
+  // the message also asks something, like "плов, и через сколько привезете?". the question is answered after the order part
+  has_question: boolean;
 };
 
 // what the customer asked for, as understood from the message
 export type CustomerRequest =
-  | ({ status: "order"; items: RequestedItem[] } & MentionedAllergies)
-  | ({ status: "ambiguous"; candidates: string[] } & MentionedAllergies)
-  | ({ status: "not_in_menu"; absent_items: string[] } & MentionedAllergies)
+  | ({ status: "order"; items: RequestedItem[] } & OrderExtras)
+  | ({ status: "ambiguous"; candidates: string[] } & OrderExtras)
+  | ({ status: "not_in_menu"; absent_items: string[] } & OrderExtras)
   | { status: "not_order" }
   | { status: "question" }
   // has_question: the "yes" comes with a question, like "да, а сколько ждать?", which is answered after confirming

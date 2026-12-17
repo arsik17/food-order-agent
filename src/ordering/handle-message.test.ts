@@ -111,6 +111,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
@@ -129,6 +130,7 @@ describe("handleMessage", () => {
       candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
@@ -156,6 +158,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     await assert.rejects(
@@ -177,6 +180,7 @@ describe("handleMessage", () => {
         items: [{ menu_item_id: "pizza_chicken_bbq", quantity: 2, removed_ingredients: [] }],
         allergies: [],
         other_allergies: [],
+        has_question: false,
       }),
     );
 
@@ -234,6 +238,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "drink_ayran", quantity: 1, removed_ingredients: [] }],
       allergies: ["milk"],
       other_allergies: [],
+      has_question: false,
     });
 
     const result = await handleMessage(
@@ -309,6 +314,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     const result = await handleMessage(
@@ -454,6 +460,43 @@ describe("handleMessage", () => {
     assert.equal(logged.mock.callCount(), 1);
   });
 
+  test("answers a question asked together with an order", async () => {
+    const { store, saved } = fakeStore();
+    const answers = [
+      JSON.stringify({
+        status: "order",
+        items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+        allergies: [],
+        other_allergies: [],
+        has_question: true,
+      }),
+      "В Медеуский район около 45 минут.",
+    ];
+    let call = 0;
+    const provider: LlmProvider = {
+      name: "anthropic",
+      complete: async () => ({
+        text: answers[call++] ?? "",
+        stopReason: "end",
+        inputTokens: 1,
+        outputTokens: 1,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: 1,
+        toolCalls: [],
+      }),
+    };
+
+    const result = await handleMessage(
+      { store, provider, model: "claude-haiku-5-5" },
+      { ...message, text: "плов, и через сколько привезете в Медеуский?" },
+    );
+
+    assert.equal(saved.length, 1);
+    assert.match(result.reply, /^Ваш заказ:/);
+    assert.match(result.reply, /около 45 минут\.$/);
+  });
+
   test("does not save an order while the restaurant is closed", async () => {
     const { store, saved, messages } = fakeStore({ restaurant });
     const reply = JSON.stringify({
@@ -461,6 +504,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     const result = await handleMessage(
@@ -498,6 +542,7 @@ describe("handleMessage", () => {
       items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     });
 
     await handleMessage(

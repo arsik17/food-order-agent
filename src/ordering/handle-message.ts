@@ -155,8 +155,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   if (unavailable.length > 0) {
     reply = unavailableReply(unavailable);
   }
-  // "да, а сколько ждать?" confirms first, then the question gets its answer in the same reply
-  if (decision.status === "confirm" && decision.has_question && unavailable.length === 0) {
+  // "да, а сколько ждать?" or "плов, и через сколько привезете?": the order part is handled first,
+  // then the question gets its answer in the same reply
+  const asksToo = "has_question" in outcome.extraction && outcome.extraction.has_question;
+  if (asksToo && !nothingToResolve && unavailable.length === 0) {
     reply = `${reply}\n\n${await answerQuestion(deps, scope, menu, history, message.text)}`;
   }
   await store.saveMessage(scope, { role: "bot", text: reply });

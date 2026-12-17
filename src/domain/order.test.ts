@@ -19,6 +19,7 @@ function order(
     })),
     allergies,
     other_allergies: [],
+    has_question: false,
   };
 }
 
@@ -118,6 +119,7 @@ describe("decideOrder", () => {
       candidates: ["pizza_chicken_bbq", "pizza_pesto_chicken"],
       allergies: ["nuts"],
       other_allergies: [],
+      has_question: false,
     };
     assert.deepEqual(decideOrder(request, menu, []), {
       status: "clarify",
@@ -132,6 +134,7 @@ describe("decideOrder", () => {
       items: [{ menu_item_id: "roll_philadelphia", quantity: 1, removed_ingredients: [] }],
       allergies: [],
       other_allergies: ["клубника"],
+      has_question: false,
     };
     assert.deepEqual(decideOrder(request, menu, []), {
       status: "clarify",
@@ -146,6 +149,7 @@ describe("decideOrder", () => {
       absent_items: ["шаурма"],
       allergies: [],
       other_allergies: [],
+      has_question: false,
     };
     assert.deepEqual(decideOrder(notInMenu, menu, []), {
       status: "clarify",
