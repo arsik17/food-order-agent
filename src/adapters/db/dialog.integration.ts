@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
 import { findOrCreateCustomer } from "./customer-repo.ts";
+import { costSince, logLlmCall } from "./llm-call-repo.ts";
 import { countCustomerMessages, loadRecentMessages, saveMessage } from "./message-repo.ts";
 import { minutesAgo, newScope, randomChatId, testDb } from "./test-support.ts";
 import { createPgUpdateLog } from "./update-log.ts";
@@ -49,6 +50,27 @@ describe("messages", () => {
     await saveMessage(db, scope, { role: "bot", text: "Ваш заказ" });
     await saveMessage(db, scope, { role: "customer", text: "да" });
     assert.equal(await countCustomerMessages(db, scope, minutesAgo(1)), 2);
+  });
+});
+
+describe("model spend", () => {
+  test("sums the cost of the calls since a moment", async () => {
+    const before = await costSince(db, minutesAgo(1));
+    const call = {
+      provider: "anthropic" as const,
+      model: "claude-haiku-5-5" as const,
+      promptVersion: "test",
+      inputTokens: 1,
+      outputTokens: 1,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+      latencyMs: 1,
+      costUsd: 0.000005,
+      response: "{}",
+    };
+    await logLlmCall(db, { call, purpose: "extract_order", orderId: null, error: null });
+    await logLlmCall(db, { call, purpose: "answer_question", orderId: null, error: null });
+    assert.ok(Math.abs((await costSince(db, minutesAgo(1))) - before - 0.00001) < 1e-9);
   });
 });
 

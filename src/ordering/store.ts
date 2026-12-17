@@ -55,4 +55,6 @@ export interface OrderStore extends AgentData {
   // when the customer last confirmed an order here, null if never
   lastConfirmedAt(scope: DialogScope): Promise<Date | null>;
   logLlmCall(log: LlmCallLog): Promise<void>;
+  // what all model calls cost since this moment, in dollars
+  costSince(since: Date): Promise<number>;
 }

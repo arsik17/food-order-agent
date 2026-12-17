@@ -1,7 +1,7 @@
 import type pg from "pg";
 import type { OrderStore } from "../../ordering/store.ts";
 import { findOrCreateCustomer } from "./customer-repo.ts";
-import { logLlmCall } from "./llm-call-repo.ts";
+import { costSince, logLlmCall } from "./llm-call-repo.ts";
 import { loadMenu } from "./menu-repo.ts";
 import { countCustomerMessages, loadRecentMessages, saveMessage } from "./message-repo.ts";
 import { cancelPendingOrder, confirmPendingOrder, lastConfirmedAt, saveOrder } from "./order-repo.ts";
@@ -19,6 +19,7 @@ export function createPgStore(db: pg.Pool): OrderStore {
     cancelPendingOrder: (scope, since) => cancelPendingOrder(db, scope, since),
     lastConfirmedAt: (scope) => lastConfirmedAt(db, scope),
     logLlmCall: (log) => logLlmCall(db, log),
+    costSince: (since) => costSince(db, since),
     loadRestaurantInfo: (restaurantId) => loadRestaurantInfo(db, restaurantId),
     latestOrder: (scope) => latestOrder(db, scope),
   };

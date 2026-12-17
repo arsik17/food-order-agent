@@ -27,3 +27,12 @@ export async function logLlmCall(db: pg.Pool, log: LlmCallLog): Promise<void> {
     ],
   );
 }
+
+// what all model calls cost since a moment, across restaurants: the budget is one api account
+export async function costSince(db: pg.Pool, since: Date): Promise<number> {
+  const { rows } = await db.query<{ total: string | null }>(
+    "select sum(cost_usd) as total from llm_calls where created_at > $1",
+    [since],
+  );
+  return Number(rows[0]?.total ?? 0);
+}

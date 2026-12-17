@@ -24,6 +24,7 @@ export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chat
     ...(config.FALLBACK_MODEL && {
       fallback: { provider: createProvider(MODELS[config.FALLBACK_MODEL].provider), model: config.FALLBACK_MODEL },
     }),
+    ...(config.DAILY_BUDGET_USD !== undefined && { dailyBudgetUsd: config.DAILY_BUDGET_USD }),
     // a large menu without a search key still works, it just goes into the prompt whole
     ...(config.OPENAI_API_KEY && {
       menuSearch: {

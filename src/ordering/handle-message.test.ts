@@ -9,7 +9,7 @@ import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/ty
 import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
-import { NO_PENDING_ORDER_REPLY, TOO_MANY_MESSAGES_REPLY } from "./reply.ts";
+import { NO_PENDING_ORDER_REPLY, PAUSED_REPLY, TOO_MANY_MESSAGES_REPLY } from "./reply.ts";
 import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
@@ -48,6 +48,7 @@ function fakeStore(
     menu?: typeof menu;
     unavailable?: string[];
     recentMessages?: number;
+    spentUsd?: number;
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -69,6 +70,7 @@ function fakeStore(
     },
     lastConfirmedAt: async () => options.confirmedAt ?? null,
     countCustomerMessages: async () => options.recentMessages ?? 0,
+    costSince: async () => options.spentUsd ?? 0,
     confirmPendingOrder: async () => {
       if (!options.pendingOrderId) {
         return null;
@@ -448,6 +450,27 @@ describe("handleMessage", () => {
 
     assert.ok(provider.requests[0]?.system.includes("big_hot_plov"));
     assert.equal(logged.mock.callCount(), 1);
+  });
+
+  test("stops calling the model once the daily budget is spent", async (t) => {
+    t.mock.method(console, "error", () => {});
+    const { store, messages } = fakeStore({ spentUsd: 5 });
+    const provider = fakeProvider("{}");
+
+    const result = await handleMessage({ store, provider, model: "claude-haiku-5-5", dailyBudgetUsd: 5 }, message);
+
+    assert.equal(result.reply, PAUSED_REPLY);
+    assert.equal(provider.requests.length, 0);
+    assert.deepEqual(messages, []);
+  });
+
+  test("keeps answering under the daily budget", async () => {
+    const { store } = fakeStore({ spentUsd: 4.99 });
+    const provider = fakeProvider(JSON.stringify({ status: "not_order" }));
+
+    await handleMessage({ store, provider, model: "claude-haiku-5-5", dailyBudgetUsd: 5 }, message);
+
+    assert.ok(provider.requests.length > 0);
   });
 
   test("refuses an eleventh message in a minute without calling the model or saving it", async () => {

@@ -14,6 +14,7 @@ import {
   FAILED_REPLY,
   formatReply,
   NO_PENDING_ORDER_REPLY,
+  PAUSED_REPLY,
   TOO_LONG_REPLY,
   TOO_MANY_MESSAGES_REPLY,
   unavailableReply,
@@ -45,6 +46,8 @@ export type Deps = {
   fallback?: { provider: LlmProvider; model: ModelId };
   // without it every menu goes into the prompt whole
   menuSearch?: MenuSearch;
+  // the most all model calls may cost in 24 hours. a public bot without it is an open wallet
+  dailyBudgetUsd?: number;
 };
 
 export type IncomingMessage = {
@@ -61,6 +64,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   if (message.text.length > MAX_MESSAGE_LENGTH) {
     return { ok: false, error: "message is too long", reply: TOO_LONG_REPLY };
+  }
+  if (deps.dailyBudgetUsd !== undefined) {
+    const spent = await store.costSince(new Date(Date.now() - 24 * 60 * 60 * 1000));
+    if (spent >= deps.dailyBudgetUsd) {
+      log.warn("daily budget is spent, not calling the model", { spent, budget: deps.dailyBudgetUsd });
+      return { ok: false, error: "daily budget is spent", reply: PAUSED_REPLY };
+    }
   }
 
   const menu = await store.loadMenu(message.restaurantId);
