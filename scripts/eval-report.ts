@@ -10,14 +10,22 @@ if (files.length === 0) {
   throw new Error("usage: npm run eval:report -- evals/results/<file>.json [...]");
 }
 
-const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
-const fixtures = new Map(loadFixtures("evals/fixtures", menu).map((fixture) => [fixture.id, fixture]));
+type SavedRun = { menu?: "small" | "large"; runs: number; results: Record<string, CaseResult[]> };
 
-type SavedRun = { runs: number; results: Record<string, CaseResult[]> };
+// runs saved before the large menu existed have no menu field and used the small one
+function fixturesFor(menuName: "small" | "large") {
+  const paths =
+    menuName === "large"
+      ? { menu: "data/menu.large.json", fixtures: "evals/fixtures-large" }
+      : { menu: "data/menu.json", fixtures: "evals/fixtures" };
+  const menu = menuSchema.parse(JSON.parse(readFileSync(paths.menu, "utf8"))).items;
+  return new Map(loadFixtures(paths.fixtures, menu).map((fixture) => [fixture.id, fixture]));
+}
 
 const summaries: ModelSummary[] = [];
 for (const file of files) {
   const saved = JSON.parse(readFileSync(file, "utf8")) as SavedRun;
+  const fixtures = fixturesFor(saved.menu ?? "small");
   for (const results of Object.values(saved.results)) {
     const rescored = results.map((result) => {
       const fixture = fixtures.get(result.fixtureId);

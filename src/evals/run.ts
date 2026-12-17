@@ -3,6 +3,7 @@ import { type Decision, decideOrder } from "../domain/order.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmCall, LlmProvider } from "../llm/types.ts";
+import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import type { Fixture } from "./fixture.ts";
 import { score, type Verdict } from "./score.ts";
 import { isCritical } from "./severity.ts";
@@ -16,6 +17,10 @@ export type CaseResult = {
   decision: Decision | null;
   error: string | null;
   call: LlmCall;
+  // with a menu search: dishes shown to the model, and the share of the needed dishes among them.
+  // recall is null when the answer needs no dish, like a confirm or a question
+  shownDishes: number;
+  recall: number | null;
 };
 
 export type EvalOptions = {
@@ -23,18 +28,37 @@ export type EvalOptions = {
   model: ModelId;
   menu: MenuItem[];
   fixtures: Fixture[];
+  // without it the model sees the whole menu
+  search?: MenuSearch;
   runs: number;
   concurrency: number;
   onResult?: (result: CaseResult) => void;
 };
 
 export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
-  const { provider, model, menu, fixtures } = options;
+  const { provider, model, menu, fixtures, search } = options;
+
+  const extract = async (fixture: Fixture) => {
+    if (!search) {
+      return {
+        shown: menu,
+        outcome: await extractOrder(provider, model, { menu, message: fixture.message, history: fixture.history }),
+      };
+    }
+    const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message));
+    const outcome = await extractOrder(provider, model, {
+      menu,
+      message: fixture.message,
+      history: fixture.history,
+      foundDishes: selection.items,
+    });
+    return { shown: selection.items, outcome };
+  };
 
   // the first call with a new schema waits while the api compiles it, which would spoil the latency numbers
   const [first] = fixtures;
   if (first) {
-    await extractOrder(provider, model, { menu, message: first.message, history: first.history });
+    await extract(first);
   }
 
   const cases = Array.from({ length: options.runs }, (_, run) =>
@@ -42,7 +66,8 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
   ).flat();
 
   return mapWithConcurrency(cases, options.concurrency, async ({ fixture, run }) => {
-    const outcome = await extractOrder(provider, model, { menu, message: fixture.message, history: fixture.history });
+    const { shown, outcome } = await extract(fixture);
+    const searched = { shownDishes: shown.length, recall: search ? recall(fixture.expected, shown) : null };
     let result: CaseResult;
     if (outcome.ok) {
       const decision = decideOrder(outcome.extraction, menu, fixture.customer.allergies);
@@ -53,6 +78,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
         decision,
         error: null,
         call: outcome.call,
+        ...searched,
       };
     } else {
       // the bot answers "could not understand" here, which is annoying but not dangerous
@@ -64,11 +90,41 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
         decision: null,
         error: outcome.error,
         call: outcome.call,
+        ...searched,
       };
     }
     options.onResult?.(result);
     return result;
   });
+}
+
+// the dishes the model has to see to give the expected answer. substitutes for an allergen are picked
+// by the code from the whole menu, so they are not needed
+function neededDishes(expected: Decision): string[] {
+  if (expected.status === "order") {
+    return expected.items.map((item) => item.menu_item_id);
+  }
+  if (expected.status !== "clarify") {
+    return [];
+  }
+  switch (expected.reason) {
+    case "ambiguous_item":
+      return expected.candidates;
+    case "allergen_conflict":
+      return [expected.menu_item_id, ...expected.kept_items.map((item) => item.menu_item_id)];
+    case "not_in_menu":
+    case "unknown_allergy":
+      return [];
+  }
+}
+
+function recall(expected: Decision, shown: MenuItem[]): number | null {
+  const needed = [...new Set(neededDishes(expected))];
+  if (needed.length === 0) {
+    return null;
+  }
+  const shownIds = new Set(shown.map((item) => item.id));
+  return needed.filter((id) => shownIds.has(id)).length / needed.length;
 }
 
 export function assess(decision: Decision, expected: Decision): { verdict: Verdict; critical: boolean } {
