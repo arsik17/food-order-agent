@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { z } from "zod";
 import type { CompletionRequest, CompletionResult, LlmProvider, ToolCall } from "../llm/types.ts";
-import { AGENT_GAVE_UP_REPLY, type AgentOptions, runAgent } from "./run-agent.ts";
+import { AGENT_CALL_TIMEOUT_MS, AGENT_GAVE_UP_REPLY, type AgentOptions, runAgent } from "./run-agent.ts";
 import type { AgentTool } from "./tools.ts";
 
 // the provider plays back answers prepared by the test, one per call, and remembers every request
@@ -105,6 +105,12 @@ describe("runAgent", () => {
     assert.ok(first?.role === "user");
     assert.match(first.content, /плов/);
     assert.match(first.content, /Медеуский/);
+  });
+
+  test("gives every call a short timeout, so a stalled provider does not keep the customer waiting", async () => {
+    const provider = scriptedProvider([{ text: "ok" }]);
+    await runAgent(options(provider));
+    assert.equal(provider.requests[0]?.timeoutMs, AGENT_CALL_TIMEOUT_MS);
   });
 
   test("tells the model about a tool that does not exist instead of throwing", async () => {

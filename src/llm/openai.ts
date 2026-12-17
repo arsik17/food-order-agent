@@ -102,27 +102,35 @@ export function createOpenAiProvider(apiKey: string): LlmProvider {
 
     async complete(request: CompletionRequest): Promise<CompletionResult> {
       const startedAt = performance.now();
-      const response = await client.responses.create({
-        model: request.model,
-        instructions: request.system,
-        input: toInput(request.messages),
-        max_output_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
-        ...(request.tools && {
-          tools: request.tools.map((tool) => ({
-            type: "function" as const,
-            name: tool.name,
-            description: tool.description,
-            parameters: z.toJSONSchema(tool.inputSchema, { reused: "inline" }) as Record<string, unknown>,
-            // strict mode wants every field required. our tools check their input with zod anyway
-            strict: false,
-          })),
-        }),
-        ...(request.outputSchema && {
-          text: {
-            format: { type: "json_schema", name: "answer", strict: true, schema: toStrictSchema(request.outputSchema) },
-          },
-        }),
-      });
+      const response = await client.responses.create(
+        {
+          model: request.model,
+          instructions: request.system,
+          input: toInput(request.messages),
+          max_output_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
+          ...(request.tools && {
+            tools: request.tools.map((tool) => ({
+              type: "function" as const,
+              name: tool.name,
+              description: tool.description,
+              parameters: z.toJSONSchema(tool.inputSchema, { reused: "inline" }) as Record<string, unknown>,
+              // strict mode wants every field required. our tools check their input with zod anyway
+              strict: false,
+            })),
+          }),
+          ...(request.outputSchema && {
+            text: {
+              format: {
+                type: "json_schema",
+                name: "answer",
+                strict: true,
+                schema: toStrictSchema(request.outputSchema),
+              },
+            },
+          }),
+        },
+        { timeout: request.timeoutMs ?? REQUEST_TIMEOUT_MS },
+      );
       const latencyMs = Math.round(performance.now() - startedAt);
 
       const toolCalls = toToolCalls(response);

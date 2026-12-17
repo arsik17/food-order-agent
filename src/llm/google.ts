@@ -101,6 +101,11 @@ export function createGoogleProvider(apiKey: string): LlmProvider {
         model: request.model,
         contents: toContents(request.messages),
         config: {
+          // per request options may replace the client ones, so the retry is repeated here
+          httpOptions: {
+            timeout: request.timeoutMs ?? REQUEST_TIMEOUT_MS,
+            retryOptions: { attempts: MAX_RETRIES + 1 },
+          },
           systemInstruction: request.system,
           maxOutputTokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
           ...(request.tools && {

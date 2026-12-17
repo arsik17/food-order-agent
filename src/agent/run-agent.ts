@@ -8,6 +8,10 @@ import type { AgentTool } from "./tools.ts";
 
 export const AGENT_GAVE_UP_REPLY = "Не получилось найти ответ. Попробуйте, пожалуйста, спросить по-другому.";
 
+// an agent call has no json schema to compile and answers in a few seconds. the default 40 s timeout is there for
+// the first schema call, and on an agent call it kept customers waiting 42 s when the provider stalled
+export const AGENT_CALL_TIMEOUT_MS = 15_000;
+
 export type AgentOptions = {
   provider: LlmProvider;
   model: ModelId;
@@ -38,6 +42,7 @@ export async function runAgent(options: AgentOptions): Promise<AgentRun> {
       system: options.system,
       messages,
       tools: options.tools,
+      timeoutMs: AGENT_CALL_TIMEOUT_MS,
     });
 
     calls.push(toLlmCall(options.provider, options.model, AGENT_PROMPT_VERSION, result));

@@ -77,24 +77,27 @@ export function createAnthropicProvider(apiKey: string, options: { cacheSystem?:
 
     async complete(request: CompletionRequest): Promise<CompletionResult> {
       const startedAt = performance.now();
-      const response = await client.messages.create({
-        model: request.model,
-        max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
-        system: cacheSystem
-          ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }]
-          : request.system,
-        messages: request.messages.map(toMessageParam),
-        ...(request.tools && {
-          tools: request.tools.map((tool) => ({
-            name: tool.name,
-            description: tool.description,
-            input_schema: z.toJSONSchema(tool.inputSchema, { reused: "inline" }) as Anthropic.Tool.InputSchema,
-          })),
-        }),
-        ...(request.outputSchema && {
-          output_config: { format: toOutputFormat(request.outputSchema) },
-        }),
-      });
+      const response = await client.messages.create(
+        {
+          model: request.model,
+          max_tokens: request.maxTokens ?? DEFAULT_MAX_TOKENS,
+          system: cacheSystem
+            ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }]
+            : request.system,
+          messages: request.messages.map(toMessageParam),
+          ...(request.tools && {
+            tools: request.tools.map((tool) => ({
+              name: tool.name,
+              description: tool.description,
+              input_schema: z.toJSONSchema(tool.inputSchema, { reused: "inline" }) as Anthropic.Tool.InputSchema,
+            })),
+          }),
+          ...(request.outputSchema && {
+            output_config: { format: toOutputFormat(request.outputSchema) },
+          }),
+        },
+        { timeout: request.timeoutMs ?? REQUEST_TIMEOUT_MS },
+      );
       const latencyMs = Math.round(performance.now() - startedAt);
 
       const text = response.content

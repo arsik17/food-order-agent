@@ -45,6 +45,8 @@ export type CompletionRequest = {
   maxTokens?: number;
   // provider forces the reply into this shape, the caller still validates it
   outputSchema?: z.ZodType;
+  // replaces REQUEST_TIMEOUT_MS for this call, for calls that should give up sooner
+  timeoutMs?: number;
   tools?: ToolDefinition[];
 };
 
