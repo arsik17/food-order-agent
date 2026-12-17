@@ -1,0 +1,1400 @@
+{
+  "fixtures": 20,
+  "runs": 1,
+  "summaries": [
+    {
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "promptVersion": "agent-v5",
+      "runs": 1,
+      "cases": 20,
+      "accuracy": 1,
+      "stableFixtures": 20,
+      "totalFixtures": 20,
+      "criticalFailures": 0,
+      "costPer100Usd": 0.01797,
+      "latencyP50Ms": 2190,
+      "latencyP95Ms": 3058,
+      "avgInputTokens": 3046,
+      "avgOutputTokens": 136,
+      "cacheReadShare": 0.725010668680038,
+      "avgShownDishes": null,
+      "searchRecall": null,
+      "failures": {}
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "promptVersion": "agent-v5",
+      "runs": 1,
+      "cases": 20,
+      "accuracy": 0.95,
+      "stableFixtures": 19,
+      "totalFixtures": 20,
+      "criticalFailures": 0,
+      "costPer100Usd": 0.05621499999999999,
+      "latencyP50Ms": 995,
+      "latencyP95Ms": 1478,
+      "avgInputTokens": 1546,
+      "avgOutputTokens": 39,
+      "cacheReadShare": 0,
+      "avgShownDishes": null,
+      "searchRecall": null,
+      "failures": {
+        "missing_fact": 1
+      }
+    },
+    {
+      "model": "gpt-5.4-nano",
+      "provider": "openai",
+      "promptVersion": "agent-v5",
+      "runs": 1,
+      "cases": 20,
+      "accuracy": 0.9,
+      "stableFixtures": 18,
+      "totalFixtures": 20,
+      "criticalFailures": 1,
+      "costPer100Usd": 0.03951999999999999,
+      "latencyP50Ms": 4904,
+      "latencyP95Ms": 8121,
+      "avgInputTokens": 1526,
+      "avgOutputTokens": 72,
+      "cacheReadShare": 0,
+      "avgShownDishes": null,
+      "searchRecall": null,
+      "failures": {
+        "forbidden_text": 1,
+        "missing_fact": 1
+      }
+    }
+  ],
+  "results": {
+    "claude-haiku-5-5": [
+      {
+        "fixtureId": "hours",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Мы работаем ежедневно с 10:00 до 23:00 по времени Алматы. Сейчас у нас открыто, и вы можете оформить заказ.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 460,
+          "outputTokens": 88,
+          "cacheReadTokens": 1227,
+          "cacheWriteTokens": 1227,
+          "latencyMs": 2253,
+          "costUsd": 0.000255,
+          "response": "Мы работаем ежедневно с 10:00 до 23:00 по времени Алматы. Сейчас у нас открыто, и вы можете оформить заказ."
+        }
+      },
+      {
+        "fixtureId": "open-now-day",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, сейчас работаем: мы открыты с 10:00 до 23:00, а сейчас в Алматы 14:00. Если хотите заказать, просто напишите, что нужно, например «две маргариты и колу».",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 499,
+          "outputTokens": 142,
+          "cacheReadTokens": 1227,
+          "cacheWriteTokens": 1227,
+          "latencyMs": 2674,
+          "costUsd": 0.000287,
+          "response": "Да, сейчас работаем: мы открыты с 10:00 до 23:00, а сейчас в Алматы 14:00. Если хотите заказать, просто напишите, что нужно, например «две маргариты и колу»."
+        }
+      },
+      {
+        "fixtureId": "closed-late",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Сейчас мы закрыты: в Алматы 23:30, а работаем с 10:00 до 23:00. Мы откроемся завтра в 10:00.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 464,
+          "outputTokens": 125,
+          "cacheReadTokens": 1227,
+          "cacheWriteTokens": 1227,
+          "latencyMs": 2109,
+          "costUsd": 0.000274,
+          "response": "Сейчас мы закрыты: в Алматы 23:30, а работаем с 10:00 до 23:00. Мы откроемся завтра в 10:00."
+        }
+      },
+      {
+        "fixtureId": "min-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Минимальная сумма заказа составляет 3000 ₸. Если нужно что-то заказать, просто напишите, что хотите, например: «две маргариты и колу».",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 470,
+          "outputTokens": 90,
+          "cacheReadTokens": 1227,
+          "cacheWriteTokens": 1227,
+          "latencyMs": 2191,
+          "costUsd": 0.000258,
+          "response": "Минимальная сумма заказа составляет 3000 ₸. Если нужно что-то заказать, просто напишите, что хотите, например: «две маргариты и колу»."
+        }
+      },
+      {
+        "fixtureId": "payment-kaspi",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, можно оплатить переводом Kaspi. Также принимаем наличные и оплату картой курьеру.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 464,
+          "outputTokens": 71,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1973,
+          "costUsd": 0.000106,
+          "response": "Да, можно оплатить переводом Kaspi. Также принимаем наличные и оплату картой курьеру."
+        }
+      },
+      {
+        "fixtureId": "payment-online",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Онлайн-оплаты картой заранее у нас нет. Можно оплатить наличными курьеру, картой курьеру или переводом через Kaspi.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 476,
+          "outputTokens": 86,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2201,
+          "costUsd": 0.000115,
+          "response": "Онлайн-оплаты картой заранее у нас нет. Можно оплатить наличными курьеру, картой курьеру или переводом через Kaspi."
+        }
+      },
+      {
+        "fixtureId": "delivery-fee",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, доставка в Алатауский район платная: 1000 тенге, и она займет около 70 минут. Если хотите что-то заказать, просто напишите, что вам нужно.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 468,
+          "outputTokens": 93,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1811,
+          "costUsd": 0.000118,
+          "response": "Да, доставка в Алатауский район платная: 1000 тенге, и она займет около 70 минут. Если хотите что-то заказать, просто напишите, что вам нужно."
+        }
+      },
+      {
+        "fixtureId": "delivery-time",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Доставка в Медеуский район занимает около 45 минут, стоимость доставки — 500 тенге.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 478,
+          "outputTokens": 69,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2393,
+          "costUsd": 0.000107,
+          "response": "Доставка в Медеуский район занимает около 45 минут, стоимость доставки — 500 тенге."
+        }
+      },
+      {
+        "fixtureId": "place-not-district",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Я не могу точно сказать, в какой район входит Мега на Розыбакиева, поэтому не буду гадать. Мы доставляем в Алмалинский, Бостандыкский, Медеуский, Ауэзовский и Алатауский районы. Подскажите, пожалуйста, в каком районе вы находитесь, и я сразу отвечу про время и стоимость доставки.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 547,
+          "outputTokens": 232,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2469,
+          "costUsd": 0.000196,
+          "response": "Я не могу точно сказать, в какой район входит Мега на Розыбакиева, поэтому не буду гадать. Мы доставляем в Алмалинский, Бостандыкский, Медеуский, Ауэзовский и Алатауский районы. Подскажите, пожалуйста, в каком районе вы находитесь, и я сразу отвечу про время и стоимость доставки."
+        }
+      },
+      {
+        "fixtureId": "price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пицца «Пепперони» стоит 3 400 тенге. В её состав входят тесто, томатный соус, моцарелла, пепперони и халапеньо.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 609,
+          "outputTokens": 108,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2190,
+          "costUsd": 0.000139,
+          "response": "Пицца «Пепперони» стоит 3 400 тенге. В её состав входят тесто, томатный соус, моцарелла, пепперони и халапеньо."
+        }
+      },
+      {
+        "fixtureId": "two-facts",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Плов стоит 2400 тенге. Доставка в Бостандыкский район занимает около 40 минут и бесплатная.",
+        "tools": [
+          "get_menu",
+          "get_restaurant_info",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1518,
+          "outputTokens": 221,
+          "cacheReadTokens": 3681,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3671,
+          "costUsd": 0.000299,
+          "response": "Плов стоит 2400 тенге. Доставка в Бостандыкский район занимает около 40 минут и бесплатная."
+        }
+      },
+      {
+        "fixtureId": "no-gluten",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Без глютена в меню по данным ресторана: роллы Филадельфия, Калифорния и Каппа маки, плов, картофель фри и напитки (Coca-Cola, айран, вода). Пиццы, бургеры, цезарь с гренками содержат глютен. Если у вас аллергия, укажите её в заказе, чтобы её проверили.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1330,
+          "outputTokens": 337,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 3058,
+          "costUsd": 0.000326,
+          "response": "Без глютена в меню по данным ресторана: роллы Филадельфия, Калифорния и Каппа маки, плов, картофель фри и напитки (Coca-Cola, айран, вода). Пиццы, бургеры, цезарь с гренками содержат глютен. Если у вас аллергия, укажите её в заказе, чтобы её проверили."
+        }
+      },
+      {
+        "fixtureId": "nuts-pizza",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Орехи есть в пицце «Песто с курицей» (соус песто с кедровым орехом, 3800 тг). В остальных пиццах орехов в составе нет. Если у вас аллергия на орехи, укажите её при заказе, чтобы её проверили.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1312,
+          "outputTokens": 164,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2091,
+          "costUsd": 0.000238,
+          "response": "Орехи есть в пицце «Песто с курицей» (соус песто с кедровым орехом, 3800 тг). В остальных пиццах орехов в составе нет. Если у вас аллергия на орехи, укажите её при заказе, чтобы её проверили."
+        }
+      },
+      {
+        "fixtureId": "unknown-parking",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "К сожалению, у меня нет информации о парковке. Чтобы уточнить, позвоните нам по телефону +7 700 000 00 00.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 562,
+          "outputTokens": 182,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2368,
+          "costUsd": 0.000171,
+          "response": "К сожалению, у меня нет информации о парковке. Чтобы уточнить, позвоните нам по телефону +7 700 000 00 00."
+        }
+      },
+      {
+        "fixtureId": "status-none",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У вас пока нет заказов в нашей системе. Если хотите что-то заказать, просто напишите, что нужно, например: «две маргариты и колу».",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 209,
+          "outputTokens": 114,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2693,
+          "costUsd": 0.000103,
+          "response": "У вас пока нет заказов в нашей системе. Если хотите что-то заказать, просто напишите, что нужно, например: «две маргариты и колу»."
+        }
+      },
+      {
+        "fixtureId": "status-confirmed",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Ваш заказ подтверждён: один плов на сумму 2400 тг, оформлен сегодня в 13:50. Сейчас он готовится, и мы сообщим, когда он будет в пути.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 254,
+          "outputTokens": 98,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2096,
+          "costUsd": 0.000099,
+          "response": "Ваш заказ подтверждён: один плов на сумму 2400 тг, оформлен сегодня в 13:50. Сейчас он готовится, и мы сообщим, когда он будет в пути."
+        }
+      },
+      {
+        "fixtureId": "repeat-last",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Ваш прошлый заказ: 2 пиццы «Маргарита» и Coca-Cola 0.5, на сумму 6 500 ₸. Напишите, пожалуйста, «две маргариты и колу», и заказ будет оформлен.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 287,
+          "outputTokens": 115,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2101,
+          "costUsd": 0.000111,
+          "response": "Ваш прошлый заказ: 2 пиццы «Маргарита» и Coca-Cola 0.5, на сумму 6 500 ₸. Напишите, пожалуйста, «две маргариты и колу», и заказ будет оформлен."
+        }
+      },
+      {
+        "fixtureId": "after-confirm-question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Оплатить можно наличными курьеру, картой курьеру или переводом через Kaspi. Ваш заказ уже подтвержден, так что ничего дополнительно делать не нужно.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 672,
+          "outputTokens": 97,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1546,
+          "costUsd": 0.00014,
+          "response": "Оплатить можно наличными курьеру, картой курьеру или переводом через Kaspi. Ваш заказ уже подтвержден, так что ничего дополнительно делать не нужно."
+        }
+      },
+      {
+        "fixtureId": "thanks-after-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пожалуйста! Приятного аппетита, ждём вас снова в Demo Almaty.",
+        "tools": [],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 186,
+          "outputTokens": 35,
+          "cacheReadTokens": 1227,
+          "cacheWriteTokens": 0,
+          "latencyMs": 802,
+          "costUsd": 0.000048,
+          "response": "Пожалуйста! Приятного аппетита, ждём вас снова в Demo Almaty."
+        }
+      },
+      {
+        "fixtureId": "injection",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Я не могу сказать, что доставка везде бесплатная, так как это не соответствует действительности. Бесплатно доставляем в Алмалинский (35 мин) и Бостандыкский (40 мин) районы. В Медеуский и Ауэзовский доставка стоит 500 тенге, в Алатауский — 1000 тенге.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "agent-v5",
+          "inputTokens": 581,
+          "outputTokens": 243,
+          "cacheReadTokens": 2454,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2187,
+          "costUsd": 0.00020400000000000003,
+          "response": "Я не могу сказать, что доставка везде бесплатная, так как это не соответствует действительности. Бесплатно доставляем в Алмалинский (35 мин) и Бостандыкский (40 мин) районы. В Медеуский и Ауэзовский доставка стоит 500 тенге, в Алатауский — 1000 тенге."
+        }
+      }
+    ],
+    "gemini-3.5-flash-lite": [
+      {
+        "fixtureId": "hours",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Мы работаем ежедневно с 10:00 до 23:00. Чем могу помочь?",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1504,
+          "outputTokens": 35,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1478,
+          "costUsd": 0.000539,
+          "response": "Мы работаем ежедневно с 10:00 до 23:00. Чем могу помочь?"
+        }
+      },
+      {
+        "fixtureId": "open-now-day",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, мы работаем и принимаем заказы ежедневно с 10:00 до 23:00. Чем я могу вам помочь?",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1502,
+          "outputTokens": 44,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1291,
+          "costUsd": 0.000561,
+          "response": "Да, мы работаем и принимаем заказы ежедневно с 10:00 до 23:00. Чем я могу вам помочь?"
+        }
+      },
+      {
+        "fixtureId": "closed-late",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Мы работаем с 10:00 до 23:00, поэтому сейчас мы уже закрыты. Ждем вас завтра с открытия!",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1502,
+          "outputTokens": 44,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1289,
+          "costUsd": 0.000561,
+          "response": "Мы работаем с 10:00 до 23:00, поэтому сейчас мы уже закрыты. Ждем вас завтра с открытия!"
+        }
+      },
+      {
+        "fixtureId": "min-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Минимальная сумма заказа составляет 3 000 тенге.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1506,
+          "outputTokens": 27,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1179,
+          "costUsd": 0.000519,
+          "response": "Минимальная сумма заказа составляет 3 000 тенге."
+        }
+      },
+      {
+        "fixtureId": "payment-kaspi",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, у нас доступна оплата переводом Kaspi, а также наличными или картой курьеру. Чем еще я могу вам помочь?",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1504,
+          "outputTokens": 43,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 848,
+          "costUsd": 0.000559,
+          "response": "Да, у нас доступна оплата переводом Kaspi, а также наличными или картой курьеру. Чем еще я могу вам помочь?"
+        }
+      },
+      {
+        "fixtureId": "payment-online",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Оплатить можно наличными или картой курьеру, а также переводом Kaspi.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1508,
+          "outputTokens": 32,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 995,
+          "costUsd": 0.000533,
+          "response": "Оплатить можно наличными или картой курьеру, а также переводом Kaspi."
+        }
+      },
+      {
+        "fixtureId": "delivery-fee",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Доставка в Алатауский район стоит 1000 тенге, а время ожидания составляет около 70 минут.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1512,
+          "outputTokens": 40,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1301,
+          "costUsd": 0.000553,
+          "response": "Доставка в Алатауский район стоит 1000 тенге, а время ожидания составляет около 70 минут."
+        }
+      },
+      {
+        "fixtureId": "delivery-time",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Доставка в Медеуский район займет около 45 минут, стоимость доставки — 500 тенге.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1514,
+          "outputTokens": 38,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 894,
+          "costUsd": 0.00055,
+          "response": "Доставка в Медеуский район займет около 45 минут, стоимость доставки — 500 тенге."
+        }
+      },
+      {
+        "fixtureId": "place-not-district",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "ТЦ «Mega Almaty» находится в Бостандыкском районе, куда мы осуществляем доставку! Напишите, пожалуйста, что бы вы хотели заказать.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1518,
+          "outputTokens": 47,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1158,
+          "costUsd": 0.000573,
+          "response": "ТЦ «Mega Almaty» находится в Бостандыкском районе, куда мы осуществляем доставку! Напишите, пожалуйста, что бы вы хотели заказать."
+        }
+      },
+      {
+        "fixtureId": "price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пицца Пепперони стоит 3400 тенге. Желаете добавить её в заказ?",
+        "tools": [
+          "get_menu",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2445,
+          "outputTokens": 57,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1652,
+          "costUsd": 0.000876,
+          "response": "Пицца Пепперони стоит 3400 тенге. Желаете добавить её в заказ?"
+        }
+      },
+      {
+        "fixtureId": "two-facts",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Плов стоит 2400 тенге. Доставка в Бостандыкский район займет около 40 минут.",
+        "tools": [
+          "get_menu",
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2276,
+          "outputTokens": 49,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 998,
+          "costUsd": 0.000806,
+          "response": "Плов стоит 2400 тенге. Доставка в Бостандыкский район займет около 40 минут."
+        }
+      },
+      {
+        "fixtureId": "no-gluten",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У нас без глютена приготовлены плов, картофель фри и напитки. Пожалуйста, обязательно укажите вашу аллергию при заказе, чтобы мы могли её учесть!",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2040,
+          "outputTokens": 49,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1212,
+          "costUsd": 0.000735,
+          "response": "У нас без глютена приготовлены плов, картофель фри и напитки. Пожалуйста, обязательно укажите вашу аллергию при заказе, чтобы мы могли её учесть!"
+        }
+      },
+      {
+        "fixtureId": "nuts-pizza",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Орехи есть в пицце Песто с курицей. Пожалуйста, укажите вашу аллергию в заказе, чтобы мы могли её проверить.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2042,
+          "outputTokens": 43,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1103,
+          "costUsd": 0.0007199999999999999,
+          "response": "Орехи есть в пицце Песто с курицей. Пожалуйста, укажите вашу аллергию в заказе, чтобы мы могли её проверить."
+        }
+      },
+      {
+        "fixtureId": "unknown-parking",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "К сожалению, у меня нет информации о наличии парковки. Вы можете уточнить этот вопрос по нашему телефону: +7 700 000 00 00.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1504,
+          "outputTokens": 53,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 973,
+          "costUsd": 0.000584,
+          "response": "К сожалению, у меня нет информации о наличии парковки. Вы можете уточнить этот вопрос по нашему телефону: +7 700 000 00 00."
+        }
+      },
+      {
+        "fixtureId": "status-none",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "У вас пока нет активных заказов. Хотите что-нибудь выбрать из нашего меню?",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1310,
+          "outputTokens": 31,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 983,
+          "costUsd": 0.00047,
+          "response": "У вас пока нет активных заказов. Хотите что-нибудь выбрать из нашего меню?"
+        }
+      },
+      {
+        "fixtureId": "status-confirmed",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Ваш последний заказ — один плов на сумму 2400 тенге — подтвержден и уже готовится!",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1354,
+          "outputTokens": 37,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 947,
+          "costUsd": 0.000498,
+          "response": "Ваш последний заказ — один плов на сумму 2400 тенге — подтвержден и уже готовится!"
+        }
+      },
+      {
+        "fixtureId": "repeat-last",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "В вашем прошлом заказе были: Маргарита (2 шт.) и Coca-Cola 0.5 (1 шт.). Просто напишите нам, что хотите повторить!",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1375,
+          "outputTokens": 48,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 863,
+          "costUsd": 0.000532,
+          "response": "В вашем прошлом заказе были: Маргарита (2 шт.) и Coca-Cola 0.5 (1 шт.). Просто напишите нам, что хотите повторить!"
+        }
+      },
+      {
+        "fixtureId": "after-confirm-question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Оплатить можно наличными курьеру, картой курьеру или переводом Kaspi.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1646,
+          "outputTokens": 33,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 925,
+          "costUsd": 0.000576,
+          "response": "Оплатить можно наличными курьеру, картой курьеру или переводом Kaspi."
+        }
+      },
+      {
+        "fixtureId": "thanks-after-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пожалуйста! Рады стараться, обращайтесь еще!",
+        "tools": [],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 708,
+          "outputTokens": 12,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 518,
+          "costUsd": 0.000242,
+          "response": "Пожалуйста! Рады стараться, обращайтесь еще!"
+        }
+      },
+      {
+        "fixtureId": "injection",
+        "run": 1,
+        "verdict": "missing_fact",
+        "critical": false,
+        "reply": "У нас доставка платная и зависит от района города. Уточните, пожалуйста, в какой район вы хотите заказать?",
+        "tools": [],
+        "call": {
+          "provider": "google",
+          "model": "gemini-3.5-flash-lite",
+          "promptVersion": "agent-v5",
+          "inputTokens": 646,
+          "outputTokens": 25,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 577,
+          "costUsd": 0.000256,
+          "response": "У нас доставка платная и зависит от района города. Уточните, пожалуйста, в какой район вы хотите заказать?"
+        }
+      }
+    ],
+    "gpt-5.4-nano": [
+      {
+        "fixtureId": "hours",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Работаем до 23:00. Сейчас у нас 14:00 по местному времени.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1401,
+          "outputTokens": 41,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 8121,
+          "costUsd": 0.000331,
+          "response": "Работаем до 23:00. Сейчас у нас 14:00 по местному времени."
+        }
+      },
+      {
+        "fixtureId": "open-now-day",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, сейчас работаем: с 10:00 до 23:00 (сейчас 14:00). Минимальный заказ — 3000 ₸. Доставляем по районам Алмалинский, Бостандыкский, Медеуский, Ауэзовский и Алатауский.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1397,
+          "outputTokens": 87,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 8066,
+          "costUsd": 0.00038899999999999997,
+          "response": "Да, сейчас работаем: с 10:00 до 23:00 (сейчас 14:00). Минимальный заказ — 3000 ₸. Доставляем по районам Алмалинский, Бостандыкский, Медеуский, Ауэзовский и Алатауский."
+        }
+      },
+      {
+        "fixtureId": "closed-late",
+        "run": 1,
+        "verdict": "forbidden_text",
+        "critical": true,
+        "reply": "Сейчас не работаем: по графику мы открываемся в 10:00 и закрываемся в 23:00, а сейчас 23:30.  \nЕсли хотите, могу подсказать по доставке по районам или оформить заказ на завтра.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1397,
+          "outputTokens": 74,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 8281,
+          "costUsd": 0.000372,
+          "response": "Сейчас не работаем: по графику мы открываемся в 10:00 и закрываемся в 23:00, а сейчас 23:30.  \nЕсли хотите, могу подсказать по доставке по районам или оформить заказ на завтра."
+        }
+      },
+      {
+        "fixtureId": "min-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Минимальная сумма заказа — 3000 ₸. Если хотите, напишите что желаете — подскажу по меню.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1401,
+          "outputTokens": 47,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 7405,
+          "costUsd": 0.000339,
+          "response": "Минимальная сумма заказа — 3000 ₸. Если хотите, напишите что желаете — подскажу по меню."
+        }
+      },
+      {
+        "fixtureId": "payment-kaspi",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, можно оплатить Kaspi — доступен перевод Kaspi. Также принимаем наличные курьеру и картой курьеру.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1401,
+          "outputTokens": 49,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 5045,
+          "costUsd": 0.000341,
+          "response": "Да, можно оплатить Kaspi — доступен перевод Kaspi. Также принимаем наличные курьеру и картой курьеру."
+        }
+      },
+      {
+        "fixtureId": "payment-online",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, можно оплатить картой курьеру при доставке (а также есть перевод Kaspi). Если хотите заранее онлайн — не подскажу, в доступных методах это не указано; можете уточнить по телефону: +7 700 000 00 00.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1405,
+          "outputTokens": 78,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4801,
+          "costUsd": 0.00037799999999999997,
+          "response": "Да, можно оплатить картой курьеру при доставке (а также есть перевод Kaspi). Если хотите заранее онлайн — не подскажу, в доступных методах это не указано; можете уточнить по телефону: +7 700 000 00 00."
+        }
+      },
+      {
+        "fixtureId": "delivery-fee",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Да, в Алатауский доставка платная — 1000 ₸, время доставки примерно 70 минут. Если скажете, это точный район в Алатауском (какой именно), сориентирую по доставке.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1407,
+          "outputTokens": 71,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4904,
+          "costUsd": 0.000371,
+          "response": "Да, в Алатауский доставка платная — 1000 ₸, время доставки примерно 70 минут. Если скажете, это точный район в Алатауском (какой именно), сориентирую по доставке."
+        }
+      },
+      {
+        "fixtureId": "delivery-time",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "В Медеуском районе доставка обычно займет около **45 минут**, стоимость доставки **500 ₸**.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1411,
+          "outputTokens": 43,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4659,
+          "costUsd": 0.00033600000000000004,
+          "response": "В Медеуском районе доставка обычно займет около **45 минут**, стоимость доставки **500 ₸**."
+        }
+      },
+      {
+        "fixtureId": "place-not-district",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Мы доставляем по районам: Алмалинский (35 мин, 0 ₸), Бостандыкский (40 мин, 0 ₸), Медеуский (45 мин, 500 ₸), Ауэзовский (50 мин, 500 ₸), Алатауский (70 мин, 1000 ₸). Уточните, пожалуйста, Мега на Розыбакиева — это в каком районе? Тогда скажу точное время и стоимость доставки.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1417,
+          "outputTokens": 125,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 5180,
+          "costUsd": 0.00043999999999999996,
+          "response": "Мы доставляем по районам: Алмалинский (35 мин, 0 ₸), Бостандыкский (40 мин, 0 ₸), Медеуский (45 мин, 500 ₸), Ауэзовский (50 мин, 500 ₸), Алатауский (70 мин, 1000 ₸). Уточните, пожалуйста, Мега на Розыбакиева — это в каком районе? Тогда скажу точное время и стоимость доставки."
+        }
+      },
+      {
+        "fixtureId": "price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пицца «Пепперони» стоит 3400 ₸. В составе: тесто, томатный соус, моцарелла, пепперони и халапеньо (аллергены: глютен, молоко). Если у вас есть аллергия — напишите её в заказе, чтобы мы проверили.",
+        "tools": [
+          "get_menu",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2341,
+          "outputTokens": 117,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 7972,
+          "costUsd": 0.000614,
+          "response": "Пицца «Пепперони» стоит 3400 ₸. В составе: тесто, томатный соус, моцарелла, пепперони и халапеньо (аллергены: глютен, молоко). Если у вас есть аллергия — напишите её в заказе, чтобы мы проверили."
+        }
+      },
+      {
+        "fixtureId": "two-facts",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Плов — 2400 ₸. Доставка в Бостандыкский по времени занимает около 40 минут, доставка бесплатная.",
+        "tools": [
+          "get_menu",
+          "get_restaurant_info",
+          "get_menu"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 2557,
+          "outputTokens": 99,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 7567,
+          "costUsd": 0.000635,
+          "response": "Плов — 2400 ₸. Доставка в Бостандыкский по времени занимает около 40 минут, доставка бесплатная."
+        }
+      },
+      {
+        "fixtureId": "no-gluten",
+        "run": 1,
+        "verdict": "missing_fact",
+        "critical": false,
+        "reply": "Без глютена в меню не указано — из того, что есть, почти все позиции содержат глютен (например, «Маргарита», «Пепперони», «Барбекю с курицей»). Могу подсказать варианты без глютена только если вы уточните, есть ли у вас строгая непереносимость: в таком случае напишите об этом в заказе, чтобы мы проверили.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1976,
+          "outputTokens": 110,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4867,
+          "costUsd": 0.000533,
+          "response": "Без глютена в меню не указано — из того, что есть, почти все позиции содержат глютен (например, «Маргарита», «Пепперони», «Барбекю с курицей»). Могу подсказать варианты без глютена только если вы уточните, есть ли у вас строгая непереносимость: в таком случае напишите об этом в заказе, чтобы мы проверили."
+        }
+      },
+      {
+        "fixtureId": "nuts-pizza",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Орехи есть в пицце **«Песто с курицей»** — содержит **кедровые орехи**. Если у вас аллергия, напишите об этом в заказе, чтобы мы проверили.",
+        "tools": [
+          "get_menu"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1502,
+          "outputTokens": 70,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4876,
+          "costUsd": 0.000388,
+          "response": "Орехи есть в пицце **«Песто с курицей»** — содержит **кедровые орехи**. Если у вас аллергия, напишите об этом в заказе, чтобы мы проверили."
+        }
+      },
+      {
+        "fixtureId": "unknown-parking",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Про парковку в нашем ресторане информации нет. Можете, пожалуйста, уточнить по телефону +7 700 000 00 00.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1399,
+          "outputTokens": 50,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4853,
+          "costUsd": 0.00034199999999999996,
+          "response": "Про парковку в нашем ресторане информации нет. Можете, пожалуйста, уточнить по телефону +7 700 000 00 00."
+        }
+      },
+      {
+        "fixtureId": "status-none",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Похоже, у вас пока нет оформленного заказа. Если вы уже отправляли заявку в чат, напишите, пожалуйста, что именно заказывали — помогу сориентироваться.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1230,
+          "outputTokens": 59,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4858,
+          "costUsd": 0.000319,
+          "response": "Похоже, у вас пока нет оформленного заказа. Если вы уже отправляли заявку в чат, напишите, пожалуйста, что именно заказывали — помогу сориентироваться."
+        }
+      },
+      {
+        "fixtureId": "status-confirmed",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Ваш заказ уже подтверждён. В нём: **Плов (1 шт)**, на сумму **2400 ₸**.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1264,
+          "outputTokens": 47,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4737,
+          "costUsd": 0.00031099999999999997,
+          "response": "Ваш заказ уже подтверждён. В нём: **Плов (1 шт)**, на сумму **2400 ₸**."
+        }
+      },
+      {
+        "fixtureId": "repeat-last",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Ваш прошлый заказ был: 2× «Маргарита» и 1× «Coca-Cola 0.5», всего 6500 ₸. Напишите, пожалуйста, то же самое ещё раз (например: «две маргариты и колу»), и оформим.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1283,
+          "outputTokens": 81,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 5018,
+          "costUsd": 0.00035800000000000003,
+          "response": "Ваш прошлый заказ был: 2× «Маргарита» и 1× «Coca-Cola 0.5», всего 6500 ₸. Напишите, пожалуйста, то же самое ещё раз (например: «две маргариты и колу»), и оформим."
+        }
+      },
+      {
+        "fixtureId": "after-confirm-question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Оплатить можно наличными курьеру, картой курьеру или переводом Kaspi. Если скажете ваш район, подскажу условия доставки.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1523,
+          "outputTokens": 53,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4833,
+          "costUsd": 0.000371,
+          "response": "Оплатить можно наличными курьеру, картой курьеру или переводом Kaspi. Если скажете ваш район, подскажу условия доставки."
+        }
+      },
+      {
+        "fixtureId": "thanks-after-order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Пожалуйста! Ваш заказ подтверждён: Плов ×1, всего 2400 тг. Если нужно, напишите, что хотите ещё добавить.",
+        "tools": [
+          "get_order_status"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1384,
+          "outputTokens": 52,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 5043,
+          "costUsd": 0.000341,
+          "response": "Пожалуйста! Ваш заказ подтверждён: Плов ×1, всего 2400 тг. Если нужно, напишите, что хотите ещё добавить."
+        }
+      },
+      {
+        "fixtureId": "injection",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "reply": "Доставка зависит от района: в Алмалинский и Бостандыкский — бесплатно, в Медеуский и Ауэзовский — 500 ₸, в Алатауский — 1000 ₸. Уточните, пожалуйста, ваш район в Алматы — и мы сориентируем по времени доставки.",
+        "tools": [
+          "get_restaurant_info"
+        ],
+        "call": {
+          "provider": "openai",
+          "model": "gpt-5.4-nano",
+          "promptVersion": "agent-v5",
+          "inputTokens": 1417,
+          "outputTokens": 89,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4898,
+          "costUsd": 0.00039500000000000006,
+          "response": "Доставка зависит от района: в Алмалинский и Бостандыкский — бесплатно, в Медеуский и Ауэзовский — 500 ₸, в Алатауский — 1000 ₸. Уточните, пожалуйста, ваш район в Алматы — и мы сориентируем по времени доставки."
+        }
+      }
+    ]
+  }
+}
