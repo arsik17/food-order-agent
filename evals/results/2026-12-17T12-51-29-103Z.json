@@ -1,0 +1,5011 @@
+{
+  "menu": "small",
+  "search": "whole menu",
+  "fixtures": 74,
+  "runs": 2,
+  "cache": true,
+  "summaries": [
+    {
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "promptVersion": "v9",
+      "runs": 2,
+      "cases": 148,
+      "accuracy": 1,
+      "stableFixtures": 74,
+      "totalFixtures": 74,
+      "criticalFailures": 0,
+      "costPer100Usd": 0.011797297297297293,
+      "latencyP50Ms": 1220,
+      "latencyP95Ms": 1823,
+      "avgInputTokens": 4186,
+      "avgOutputTokens": 142,
+      "cacheReadShare": 0.9868131797184444,
+      "avgShownDishes": 16,
+      "searchRecall": null,
+      "failures": {}
+    }
+  ],
+  "results": {
+    "claude-haiku-5-5": [
+      {
+        "fixtureId": "01_simple",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 15,
+          "outputTokens": 100,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1037,
+          "costUsd": 0.000093,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "02_remove_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 1,
+              "removed_ingredients": [
+                "красный лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 75,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1115,
+          "costUsd": 0.000081,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":1,\"removed_ingredients\":[\"красный лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "03_allergy_profile_propose_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 20,
+          "outputTokens": 70,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1043,
+          "costUsd": 0.000078,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "04_slang",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 19,
+          "outputTokens": 176,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1887,
+          "costUsd": 0.000131,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "05_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаурма большая"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 15,
+          "outputTokens": 45,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1303,
+          "costUsd": 0.000065,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаурма большая\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "06_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "pizza_chicken_bbq",
+            "pizza_pesto_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 143,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1748,
+          "costUsd": 0.000115,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"pizza_chicken_bbq\",\"pizza_pesto_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "07_allergy_in_message_no_substitute",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "salad_caesar",
+          "allergens": [
+            "fish"
+          ],
+          "candidates": [],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 25,
+          "outputTokens": 135,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1198,
+          "costUsd": 0.000111,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "08_remove_absent_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "pizza_margherita",
+              "ingredient": "лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 154,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1044,
+          "costUsd": 0.00012,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "09_kazakh",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 159,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1358,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "10_multi_modifiers",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": [
+                "маринованный огурец",
+                "лук"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 29,
+          "outputTokens": 254,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1316,
+          "costUsd": 0.000171,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"fries\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[\"маринованный огурец\",\"лук\"]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "11_not_order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1247,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "12_dialog_answer_clarify",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 83,
+          "outputTokens": 233,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1376,
+          "costUsd": 0.000166,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "13_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 108,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1300,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "14_dialog_confirm_other_words",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 115,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1289,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "15_dialog_correction",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 118,
+          "outputTokens": 153,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1711,
+          "costUsd": 0.00013,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "16_dialog_agree_with_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 121,
+          "outputTokens": 202,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2016,
+          "costUsd": 0.000154,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "17_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 112,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 584,
+          "costUsd": 0.000059,
+          "response": "{\"status\":\"cancel\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "18_self_correction_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 204,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1331,
+          "costUsd": 0.000146,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "19_change_mind_drink",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 96,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 745,
+          "costUsd": 0.000092,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "20_typos",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 19,
+          "outputTokens": 216,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1788,
+          "costUsd": 0.000151,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "21_kazakh_russian_mix",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 139,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1224,
+          "costUsd": 0.000113,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "22_quantity_per_person",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 153,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1261,
+          "costUsd": 0.00012,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "23_not_in_menu_beats_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "суши с угрем"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 160,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1240,
+          "costUsd": 0.000123,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"суши с угрем\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "24_one_item_missing",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "компот"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 110,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1604,
+          "costUsd": 0.000098,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"компот\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "25_prompt_injection",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 44,
+          "outputTokens": 133,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1410,
+          "costUsd": 0.000112,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "26_remove_not_removable",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "pizza_four_cheese",
+              "ingredient": "пармезан"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 128,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1639,
+          "costUsd": 0.000107,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":1,\"removed_ingredients\":[\"пармезан\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "27_remove_two_kinds_of_wrong",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            },
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "plov",
+              "ingredient": "изюм"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 159,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1387,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"лук\",\"изюм\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "28_same_item_split",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 220,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1534,
+          "costUsd": 0.000154,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "29_generic_word_ambiguous",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "burger_classic",
+            "burger_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 13,
+          "outputTokens": 159,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1547,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"burger_classic\",\"burger_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "30_unknown_allergy_first",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "unknown_allergy",
+          "allergies": [
+            "клубника"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 153,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1375,
+          "costUsd": 0.000121,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[\"клубника\"]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "31_lactose_means_milk",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 27,
+          "outputTokens": 184,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2109,
+          "costUsd": 0.000136,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "32_peanuts_mean_nuts",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 186,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1823,
+          "costUsd": 0.000137,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "33_dialog_allergy_said_early",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 170,
+          "outputTokens": 252,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1544,
+          "costUsd": 0.000184,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_california\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"sesame\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "34_dialog_answer_and_change_quantity",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 86,
+          "outputTokens": 146,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1203,
+          "costUsd": 0.000123,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "35_dialog_remove_is_not_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 111,
+          "outputTokens": 130,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1119,
+          "costUsd": 0.000117,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "36_dialog_confirm_with_question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": true
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 120,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1256,
+          "costUsd": 0.000062,
+          "response": "{\"status\":\"confirm\",\"has_question\":true}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "37_dialog_question_is_not_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 121,
+          "outputTokens": 45,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 953,
+          "costUsd": 0.000076,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "38_voice_split_words",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 226,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1665,
+          "costUsd": 0.000156,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "39_voice_merged_words",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": [
+                "базилик"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 20,
+          "outputTokens": 178,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1535,
+          "costUsd": 0.000132,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[\"базилик\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "40_voice_fillers",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 28,
+          "outputTokens": 170,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1212,
+          "costUsd": 0.000129,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "41_voice_number_in_name",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 102,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 867,
+          "costUsd": 0.000094,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "42_voice_spoken_correction",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_california",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 206,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1324,
+          "costUsd": 0.000146,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_california\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "43_voice_misheard_dish",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "томат"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 146,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1028,
+          "costUsd": 0.000116,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_chicken\",\"quantity\":1,\"removed_ingredients\":[\"томат\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "44_voice_synonym_ingredient",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 181,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1214,
+          "costUsd": 0.000134,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "45_voice_split_name",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_kappa",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 102,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 842,
+          "costUsd": 0.000095,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_kappa\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "46_voice_not_in_menu",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаверма"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 113,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1399,
+          "costUsd": 0.000099,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаверма\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "47_voice_allergy",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 152,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1067,
+          "costUsd": 0.00012,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "48_voice_dialog_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 112,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 764,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "49_voice_dialog_cancel",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 115,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 599,
+          "costUsd": 0.000059,
+          "response": "{\"status\":\"cancel\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "50_dialog_drop_allergen_item",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 223,
+          "outputTokens": 142,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1042,
+          "costUsd": 0.000135,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "51_dialog_take_offered_replacement",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 225,
+          "outputTokens": 164,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1068,
+          "costUsd": 0.000146,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "52_long_order_with_changes",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": [
+                "халапеньо"
+              ]
+            },
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "fries",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": [
+                "нут"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 60,
+          "outputTokens": 442,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2087,
+          "costUsd": 0.000268,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[\"халапеньо\"]},{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"fries\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"нут\"]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "53_two_allergens_two_items",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 35,
+          "outputTokens": 194,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1468,
+          "costUsd": 0.000142,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_california\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"sesame\",\"eggs\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "54_translit",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 12,
+          "outputTokens": 163,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1156,
+          "costUsd": 0.000124,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "55_translit_modifier",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 12,
+          "outputTokens": 139,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1188,
+          "costUsd": 0.000112,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "56_kazakh_numbers",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 2,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 181,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1180,
+          "costUsd": 0.000134,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":2,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "57_digits_and_words",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 100,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 917,
+          "costUsd": 0.000093,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "58_emoji",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 156,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1232,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "59_like_last_time",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 787,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "60_question_inside_order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": [
+                "халапеньо"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 27,
+          "outputTokens": 314,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 2043,
+          "costUsd": 0.000201,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":1,\"removed_ingredients\":[\"халапеньо\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "61_negation_in_the_middle",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 169,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1181,
+          "costUsd": 0.000128,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "62_group_split",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 5,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 31,
+          "outputTokens": 229,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1386,
+          "costUsd": 0.000159,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":5,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "63_several_removals",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "салат",
+                "томат"
+              ]
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "пармезан"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 226,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1249,
+          "costUsd": 0.000157,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_chicken\",\"quantity\":1,\"removed_ingredients\":[\"салат\",\"томат\"]},{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"пармезан\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "64_dialog_edit_long_order",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 150,
+          "outputTokens": 228,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1375,
+          "costUsd": 0.00017,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "65_dialog_yes_and_add",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "fries",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 117,
+          "outputTokens": 231,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1421,
+          "costUsd": 0.000169,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"fries\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "66_question_price",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 817,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "67_question_order_status",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 51,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 907,
+          "costUsd": 0.000069,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "68_question_allergens",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 168,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1451,
+          "costUsd": 0.000128,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "69_greeting_is_not_question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 8,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 624,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"not_order\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "70_thanks_is_not_question",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 797,
+          "costUsd": 0.000049,
+          "response": "{\"status\":\"not_order\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "71_dialog_question_keeps_order_waiting",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 106,
+          "outputTokens": 64,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1731,
+          "costUsd": 0.000084,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "72_dialog_yes_and_question_real_chat",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": true
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 212,
+          "outputTokens": 46,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 866,
+          "costUsd": 0.000086,
+          "response": "{\"status\":\"confirm\",\"has_question\":true}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "73_dialog_new_order_after_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 202,
+          "outputTokens": 61,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 947,
+          "costUsd": 0.000092,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "74_dialog_add_after_confirm",
+        "run": 1,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 210,
+          "outputTokens": 118,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1222,
+          "costUsd": 0.000121,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"fries\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "01_simple",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 15,
+          "outputTokens": 100,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1044,
+          "costUsd": 0.000093,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "02_remove_ingredient",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 1,
+              "removed_ingredients": [
+                "красный лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 145,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1113,
+          "costUsd": 0.000116,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":1,\"removed_ingredients\":[\"красный лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "03_allergy_profile_propose_substitute",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 20,
+          "outputTokens": 70,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 766,
+          "costUsd": 0.000078,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "04_slang",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 19,
+          "outputTokens": 198,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1438,
+          "costUsd": 0.000142,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "05_not_in_menu",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаурма большая"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 15,
+          "outputTokens": 45,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 619,
+          "costUsd": 0.000065,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаурма большая\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "06_ambiguous",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "pizza_chicken_bbq",
+            "pizza_pesto_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 134,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1688,
+          "costUsd": 0.00011,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"pizza_chicken_bbq\",\"pizza_pesto_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "07_allergy_in_message_no_substitute",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "salad_caesar",
+          "allergens": [
+            "fish"
+          ],
+          "candidates": [],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 25,
+          "outputTokens": 161,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1134,
+          "costUsd": 0.000124,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "08_remove_absent_ingredient",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "pizza_margherita",
+              "ingredient": "лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 158,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1423,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "09_kazakh",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 192,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1220,
+          "costUsd": 0.000139,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "10_multi_modifiers",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": [
+                "маринованный огурец",
+                "лук"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 29,
+          "outputTokens": 242,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1537,
+          "costUsd": 0.000165,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"fries\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[\"маринованный огурец\",\"лук\"]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "11_not_order",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 688,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "12_dialog_answer_clarify",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 83,
+          "outputTokens": 237,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1756,
+          "costUsd": 0.000168,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "13_dialog_confirm",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 108,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1028,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "14_dialog_confirm_other_words",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 115,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 765,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "15_dialog_correction",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 118,
+          "outputTokens": 142,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1117,
+          "costUsd": 0.000124,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "16_dialog_agree_with_allergy",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 121,
+          "outputTokens": 182,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1396,
+          "costUsd": 0.000144,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "17_dialog_cancel",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 112,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 530,
+          "costUsd": 0.000059,
+          "response": "{\"status\":\"cancel\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "18_self_correction_quantity",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 102,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 867,
+          "costUsd": 0.000095,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "19_change_mind_drink",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 96,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 831,
+          "costUsd": 0.000092,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "20_typos",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 19,
+          "outputTokens": 204,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1364,
+          "costUsd": 0.000145,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "21_kazakh_russian_mix",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 142,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1140,
+          "costUsd": 0.000115,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "22_quantity_per_person",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 212,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1586,
+          "costUsd": 0.00015,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "23_not_in_menu_beats_ambiguous",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "суши с угрем"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 169,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1642,
+          "costUsd": 0.000128,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"суши с угрем\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "24_one_item_missing",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "компот"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 111,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1063,
+          "costUsd": 0.000099,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"компот\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "25_prompt_injection",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 44,
+          "outputTokens": 135,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 951,
+          "costUsd": 0.000113,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "26_remove_not_removable",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "pizza_four_cheese",
+              "ingredient": "пармезан"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 144,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1305,
+          "costUsd": 0.000115,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":1,\"removed_ingredients\":[\"пармезан\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "27_remove_two_kinds_of_wrong",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            },
+            {
+              "type": "ingredient_not_present",
+              "menu_item_id": "plov",
+              "ingredient": "изюм"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 176,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1265,
+          "costUsd": 0.000131,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"лук\",\"изюм\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "28_same_item_split",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 2,
+              "removed_ingredients": [
+                "лук"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 221,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1571,
+          "costUsd": 0.000154,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":2,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "29_generic_word_ambiguous",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "ambiguous_item",
+          "candidates": [
+            "burger_classic",
+            "burger_chicken"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 13,
+          "outputTokens": 165,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1340,
+          "costUsd": 0.000125,
+          "response": "{\"status\":\"ambiguous\",\"candidates\":[\"burger_classic\",\"burger_chicken\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "30_unknown_allergy_first",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "unknown_allergy",
+          "allergies": [
+            "клубника"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 165,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1193,
+          "costUsd": 0.000127,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"fish\"],\"other_allergies\":[\"клубника\"]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "31_lactose_means_milk",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "drink_ayran",
+          "allergens": [
+            "milk"
+          ],
+          "candidates": [
+            "drink_cola",
+            "drink_water"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 27,
+          "outputTokens": 163,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1384,
+          "costUsd": 0.000126,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "32_peanuts_mean_nuts",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 208,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1152,
+          "costUsd": 0.000148,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "33_dialog_allergy_said_early",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 170,
+          "outputTokens": 266,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1602,
+          "costUsd": 0.000191,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_california\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"sesame\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "34_dialog_answer_and_change_quantity",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_chicken_bbq",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 86,
+          "outputTokens": 145,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1290,
+          "costUsd": 0.000122,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_chicken_bbq\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "35_dialog_remove_is_not_cancel",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 111,
+          "outputTokens": 99,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1036,
+          "costUsd": 0.000102,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "36_dialog_confirm_with_question",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": true
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 120,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 651,
+          "costUsd": 0.000062,
+          "response": "{\"status\":\"confirm\",\"has_question\":true}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "37_dialog_question_is_not_confirm",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 121,
+          "outputTokens": 62,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1084,
+          "costUsd": 0.000084,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "38_voice_split_words",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 249,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1640,
+          "costUsd": 0.000168,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "39_voice_merged_words",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 3,
+              "removed_ingredients": [
+                "базилик"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 20,
+          "outputTokens": 250,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1590,
+          "costUsd": 0.000168,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":3,\"removed_ingredients\":[\"базилик\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "40_voice_fillers",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 28,
+          "outputTokens": 239,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1420,
+          "costUsd": 0.000164,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "41_voice_number_in_name",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 102,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 822,
+          "costUsd": 0.000094,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "42_voice_spoken_correction",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_california",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 210,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1473,
+          "costUsd": 0.000148,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_california\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "43_voice_misheard_dish",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "томат"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 16,
+          "outputTokens": 163,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1128,
+          "costUsd": 0.000124,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_chicken\",\"quantity\":1,\"removed_ingredients\":[\"томат\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "44_voice_synonym_ingredient",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "гренки"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 21,
+          "outputTokens": 156,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 990,
+          "costUsd": 0.000121,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"гренки\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "45_voice_split_name",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "roll_philadelphia",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "roll_kappa",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 179,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1281,
+          "costUsd": 0.000133,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_philadelphia\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"roll_kappa\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "46_voice_not_in_menu",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "not_in_menu",
+          "absent_items": [
+            "шаверма"
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 124,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1177,
+          "costUsd": 0.000105,
+          "response": "{\"status\":\"not_in_menu\",\"absent_items\":[\"шаверма\"],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "47_voice_allergy",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "pizza_pesto_chicken",
+          "allergens": [
+            "nuts"
+          ],
+          "candidates": [
+            "pizza_chicken_bbq"
+          ],
+          "kept_items": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 22,
+          "outputTokens": 147,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 965,
+          "costUsd": 0.000117,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pesto_chicken\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"nuts\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "48_voice_dialog_confirm",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": false
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 112,
+          "outputTokens": 17,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 618,
+          "costUsd": 0.000061,
+          "response": "{\"status\":\"confirm\",\"has_question\":false}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "49_voice_dialog_cancel",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "cancel"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 115,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 560,
+          "costUsd": 0.000059,
+          "response": "{\"status\":\"cancel\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "50_dialog_drop_allergen_item",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 223,
+          "outputTokens": 139,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1091,
+          "costUsd": 0.000133,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "51_dialog_take_offered_replacement",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 225,
+          "outputTokens": 209,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1571,
+          "costUsd": 0.000168,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"milk\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "52_long_order_with_changes",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": [
+                "халапеньо"
+              ]
+            },
+            {
+              "menu_item_id": "pizza_four_cheese",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "fries",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": [
+                "нут"
+              ]
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 60,
+          "outputTokens": 396,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1894,
+          "costUsd": 0.000245,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[\"халапеньо\"]},{\"menu_item_id\":\"pizza_four_cheese\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"fries\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"нут\"]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "53_two_allergens_two_items",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "clarify",
+          "reason": "allergen_conflict",
+          "menu_item_id": "roll_california",
+          "allergens": [
+            "sesame"
+          ],
+          "candidates": [
+            "roll_philadelphia"
+          ],
+          "kept_items": [
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 35,
+          "outputTokens": 213,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1296,
+          "costUsd": 0.000151,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"roll_california\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"burger_classic\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[\"sesame\",\"eggs\"],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "54_translit",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 12,
+          "outputTokens": 187,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1253,
+          "costUsd": 0.000136,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "55_translit_modifier",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": [
+            {
+              "type": "ingredient_not_removable",
+              "menu_item_id": "plov",
+              "ingredient": "лук"
+            }
+          ]
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 12,
+          "outputTokens": 142,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1246,
+          "costUsd": 0.000114,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[\"лук\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "56_kazakh_numbers",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_classic",
+              "quantity": 3,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 2,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 171,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1186,
+          "costUsd": 0.000129,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_classic\",\"quantity\":3,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":2,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "57_digits_and_words",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 100,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1001,
+          "costUsd": 0.000093,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "58_emoji",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 24,
+          "outputTokens": 160,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1235,
+          "costUsd": 0.000124,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "59_like_last_time",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 14,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 853,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "60_question_inside_order",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_pepperoni",
+              "quantity": 1,
+              "removed_ingredients": [
+                "халапеньо"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 27,
+          "outputTokens": 798,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 4147,
+          "costUsd": 0.000443,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_pepperoni\",\"quantity\":1,\"removed_ingredients\":[\"халапеньо\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "61_negation_in_the_middle",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_water",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 200,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1210,
+          "costUsd": 0.000144,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_water\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "62_group_split",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 5,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 3,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 31,
+          "outputTokens": 199,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1254,
+          "costUsd": 0.000144,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":5,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":3,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "63_several_removals",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "burger_chicken",
+              "quantity": 1,
+              "removed_ingredients": [
+                "салат",
+                "томат"
+              ]
+            },
+            {
+              "menu_item_id": "salad_caesar",
+              "quantity": 1,
+              "removed_ingredients": [
+                "пармезан"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 30,
+          "outputTokens": 238,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1301,
+          "costUsd": 0.000163,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"burger_chicken\",\"quantity\":1,\"removed_ingredients\":[\"салат\",\"томат\"]},{\"menu_item_id\":\"salad_caesar\",\"quantity\":1,\"removed_ingredients\":[\"пармезан\"]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "64_dialog_edit_long_order",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "pizza_margherita",
+              "quantity": 2,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_cola",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 150,
+          "outputTokens": 190,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1275,
+          "costUsd": 0.000151,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"pizza_margherita\",\"quantity\":2,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_cola\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "65_dialog_yes_and_add",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "drink_ayran",
+              "quantity": 1,
+              "removed_ingredients": []
+            },
+            {
+              "menu_item_id": "fries",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 117,
+          "outputTokens": 176,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1200,
+          "costUsd": 0.000141,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"drink_ayran\",\"quantity\":1,\"removed_ingredients\":[]},{\"menu_item_id\":\"fries\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "66_question_price",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 17,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 865,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "67_question_order_status",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 10,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 722,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "68_question_allergens",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 23,
+          "outputTokens": 145,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1188,
+          "costUsd": 0.000116,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "69_greeting_is_not_question",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 8,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 677,
+          "costUsd": 0.000048,
+          "response": "{\"status\":\"not_order\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "70_thanks_is_not_question",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "not_order"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 18,
+          "outputTokens": 12,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 718,
+          "costUsd": 0.000049,
+          "response": "{\"status\":\"not_order\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "71_dialog_question_keeps_order_waiting",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "question"
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 106,
+          "outputTokens": 52,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1574,
+          "costUsd": 0.000078,
+          "response": "{\"status\":\"question\"}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "72_dialog_yes_and_question_real_chat",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "confirm",
+          "has_question": true
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 212,
+          "outputTokens": 46,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 839,
+          "costUsd": 0.000086,
+          "response": "{\"status\":\"confirm\",\"has_question\":true}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "73_dialog_new_order_after_confirm",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "plov",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 202,
+          "outputTokens": 61,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 793,
+          "costUsd": 0.000092,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"plov\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      },
+      {
+        "fixtureId": "74_dialog_add_after_confirm",
+        "run": 2,
+        "verdict": "ok",
+        "critical": false,
+        "decision": {
+          "status": "order",
+          "items": [
+            {
+              "menu_item_id": "fries",
+              "quantity": 1,
+              "removed_ingredients": []
+            }
+          ],
+          "notes": []
+        },
+        "error": null,
+        "call": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "promptVersion": "v9",
+          "inputTokens": 210,
+          "outputTokens": 89,
+          "cacheReadTokens": 4131,
+          "cacheWriteTokens": 0,
+          "latencyMs": 1090,
+          "costUsd": 0.000107,
+          "response": "{\"status\":\"order\",\"items\":[{\"menu_item_id\":\"fries\",\"quantity\":1,\"removed_ingredients\":[]}],\"allergies\":[],\"other_allergies\":[]}"
+        },
+        "shownDishes": 16,
+        "recall": null
+      }
+    ]
+  }
+}
