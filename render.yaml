@@ -1,0 +1,32 @@
+# one free web service: the telegram webhook, and the crm worker inside it when RUN_CRM_WORKER is true.
+# secrets are not in this file: render asks for every sync: false value when the blueprint is created
+services:
+  - type: web
+    name: food-order-agent
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      # the large menu shows the search; demo-almaty is the 16-dish one
+      - key: TELEGRAM_RESTAURANT_ID
+        value: demo-almaty-large
+      # a public bot needs a ceiling on what the models may cost per day, in dollars
+      - key: DAILY_BUDGET_USD
+        value: "1"
+      - key: RUN_CRM_WORKER
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # for the menu search of the large restaurant
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false

@@ -122,6 +122,7 @@ Logs are one JSON object per line. Each line written while a message is handled 
 - **The history goes to the model as text in one user turn**, not as alternating roles. The bot's replies are plain Russian text while the model answers in JSON, and some providers reject a history that starts with an assistant turn.
 - **A fallback model from another provider.** A model call times out after 40 s with one retry, because the first call with a new JSON schema can take 25 s. Agent calls have no schema and time out after 15 s: in some eval runs the provider stalled and a 40 s timeout kept an answer waiting 42 or 86 s. If the provider still fails, the same message goes to `FALLBACK_MODEL`, for the order step and the agent alike: all three adapters support tool calls. A bad answer is not a failure: it is logged as one and the customer is asked to repeat, it is not sent to another model.
 - **No web framework, no Telegram library.** `node:http` and `fetch` are enough for three routes and two Bot API methods.
+- **A daily budget.** Before every model call the bot sums what all calls cost in the last 24 hours, and over `DAILY_BUDGET_USD` it answers that it is not taking orders right now. A public bot without it is an open wallet.
 - **Cheap limits before the model.** Messages over 1000 characters, Telegram commands like `/start` and an eleventh message from one chat within a minute are answered without a model call. The per-minute count is in the database, so it holds for several server instances.
 - **A dish the search cannot find by its vector is always shown.** A dish added after the last `npm run menu:embed`, or embedded with another model, would otherwise be missing from the menu without any error. Each dish keeps the name of the model that embedded it.
 - **The customer names a dish plainly, the bot takes the plain version.** "колу" is Coca-Cola 0.5 when there is also a 1 l and a Zero. The customer sees the order before confirming it. Real POS systems model this as one dish with a size modifier and a default; here the variants are separate dishes.
@@ -171,6 +172,28 @@ Send confirmed orders to a local mock CRM that fails half of the requests on pur
 FAIL_RATE=0.5 npm run crm:mock
 npm run crm:worker
 ```
+
+## Deploying
+
+[render.yaml](render.yaml) describes one free Render web service; the database is a free Supabase project. Both need no card. What I would do, in order:
+
+1. Create a Supabase project, then apply the migrations and the seed from this repo:
+
+   ```bash
+   supabase link --project-ref <project ref>
+   supabase db push --include-seed
+   ```
+
+2. In Render, create a Blueprint from the repo. It asks for `DATABASE_URL` (the session pooler string from the Supabase "Connect" dialog, it works over IPv4), the API keys, the bot token and a webhook secret (`openssl rand -hex 32`).
+3. Point the bot at the service, with the same token and secret in the local `.env`:
+
+   ```bash
+   npm run telegram:webhook -- https://<service>.onrender.com/telegram
+   ```
+
+   `npm run telegram:webhook -- --delete` turns it off, so `npm run telegram:poll` works again.
+
+Free plans have limits that matter here. A free Render service sleeps after 15 minutes without requests and takes about a minute to wake, and a free Supabase project pauses after a week of low activity. An external ping of `/health` every 10 minutes keeps both awake, because the health check queries the database. `DAILY_BUDGET_USD` stops model calls once a day's spend reaches it, and the provider's own spend limit is worth setting as well.
 
 ## Evals
 
@@ -225,7 +248,7 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - The fixtures were written by me. On the 51 used for the table one mistake moves accuracy by about 2 percentage points, so small differences between models mean little.
 - Model prices in [src/llm/models.ts](src/llm/models.ts) are set by hand. Gemini 3.6 Flash prices double on 2027-01-01.
 - Messages, including allergies, are kept forever. A real deployment needs a retention job.
-- Not deployed. The webhook route and its secret check were tested with curl, the bot itself through long polling.
+- Not deployed yet. The deploy files are ready but untested on Render: the webhook route and its secret check were tested with curl, the bot itself through long polling.
 - An allergy mentioned after an order is confirmed does not touch that order. The agent lists where the allergen is, but the confirmed order is already on its way: a code check of the confirmed order and a clear warning with the phone number are still to do.
 - Messages of one chat are handled one at a time by a queue in memory. That holds for one process: several instances would need a lock in the database or a queue keyed by chat.
 - Saved eval runs made before the `kept_items` field was added cannot be rescored with the current scorer.
