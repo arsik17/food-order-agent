@@ -97,7 +97,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   // the agent answers them, because it sees the conversation and a fixed text cannot fit every moment of it
   if (decision.status === "question" || decision.status === "not_order") {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
-    const reply = await answerQuestion(deps, scope, history, message.text);
+    const reply = await answerQuestion(deps, scope, menu, history, message.text);
     await store.saveMessage(scope, { role: "bot", text: reply });
     return { ok: true, decision, orderId: null, reply };
   }
@@ -130,7 +130,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   }
   // "да, а сколько ждать?" confirms first, then the question gets its answer in the same reply
   if (decision.status === "confirm" && decision.has_question && unavailable.length === 0) {
-    reply = `${reply}\n\n${await answerQuestion(deps, scope, history, message.text)}`;
+    reply = `${reply}\n\n${await answerQuestion(deps, scope, menu, history, message.text)}`;
   }
   await store.saveMessage(scope, { role: "bot", text: reply });
 
@@ -163,27 +163,7 @@ async function menuForModel(
     return null;
   }
   try {
-    const selection = await selectMenu(deps.menuSearch, scope.restaurantId, menu, searchQueries(history, text));
-    if (selection.embedding) {
-      await deps.store.logLlmCall({
-        call: {
-          provider: deps.menuSearch.embedder.provider,
-          model: EMBEDDING_MODEL,
-          promptVersion: "embedding",
-          inputTokens: selection.embedding.tokens,
-          outputTokens: 0,
-          cacheReadTokens: 0,
-          cacheWriteTokens: 0,
-          latencyMs: selection.embedding.latencyMs,
-          costUsd: selection.embedding.costUsd,
-          response: selection.items.map((item) => item.id).join(","),
-        },
-        purpose: "search_menu",
-        orderId: null,
-        error: null,
-      });
-    }
-    return selection.items;
+    return await searchAndLog(deps, deps.menuSearch, scope, menu, searchQueries(history, text));
   } catch (error) {
     // the whole menu costs more but still works, so a failed search does not stop the order
     console.error("menu search failed, sending the whole menu", error);
@@ -191,8 +171,51 @@ async function menuForModel(
   }
 }
 
-async function answerQuestion(deps: Deps, scope: DialogScope, history: DialogMessage[], text: string): Promise<string> {
+// the embedding call is paid too, so it is logged like the model calls
+async function searchAndLog(
+  deps: Deps,
+  search: MenuSearch,
+  scope: DialogScope,
+  menu: MenuItem[],
+  queries: string[],
+): Promise<MenuItem[]> {
+  const selection = await selectMenu(search, scope.restaurantId, menu, queries);
+  if (selection.embedding) {
+    await deps.store.logLlmCall({
+      call: {
+        provider: search.embedder.provider,
+        model: EMBEDDING_MODEL,
+        promptVersion: "embedding",
+        inputTokens: selection.embedding.tokens,
+        outputTokens: 0,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        latencyMs: selection.embedding.latencyMs,
+        costUsd: selection.embedding.costUsd,
+        response: selection.items.map((item) => item.id).join(","),
+      },
+      purpose: "search_menu",
+      orderId: null,
+      error: null,
+    });
+  }
+  return selection.items;
+}
+
+async function answerQuestion(
+  deps: Deps,
+  scope: DialogScope,
+  menu: MenuItem[],
+  history: DialogMessage[],
+  text: string,
+): Promise<string> {
   const info = await deps.store.loadRestaurantInfo(scope.restaurantId);
+  const search = deps.menuSearch;
+  // a small menu is read whole with get_menu, a large one also gets a search by meaning
+  const searchMenu =
+    search && menu.length > FULL_MENU_LIMIT
+      ? (query: string) => searchAndLog(deps, search, scope, menu, searchQueries([], query))
+      : undefined;
   const run = await withFallback(deps, (provider, model) =>
     runAgent({
       provider,
@@ -200,7 +223,7 @@ async function answerQuestion(deps: Deps, scope: DialogScope, history: DialogMes
       system: buildAgentSystem(info.name),
       history,
       question: text,
-      tools: createTools(deps.store, scope),
+      tools: createTools(deps.store, scope, searchMenu ? { searchMenu } : {}),
       maxSteps: AGENT_MAX_STEPS,
     }),
   );

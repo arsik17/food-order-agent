@@ -24,30 +24,66 @@ export type AgentTool = ToolDefinition & {
 };
 
 const noInput = z.object({});
+// a whole menu up to this size fits in one tool result. a larger one is returned as its categories,
+// so the agent asks for one category or searches instead of reading hundreds of dishes
+const WHOLE_MENU_LIMIT = 60;
 
-export function createTools(data: AgentData, scope: DialogScope, now: () => Date = () => new Date()): AgentTool[] {
+export type ToolOptions = {
+  // the clock the tools see, fixed in evals
+  now?: () => Date;
+  // finds dishes by meaning. without it the agent reads the menu by category
+  searchMenu?: (query: string) => Promise<MenuItem[]>;
+};
+
+function dishes(items: MenuItem[]): string {
+  return JSON.stringify(
+    items.map(({ name, category, price, ingredients, allergens }) => ({
+      name,
+      category,
+      price,
+      ingredients,
+      allergens,
+    })),
+  );
+}
+
+export function createTools(data: AgentData, scope: DialogScope, options: ToolOptions = {}): AgentTool[] {
+  const now = options.now ?? (() => new Date());
   const menuInput = z.object({ category: z.string().optional() });
+  const searchInput = z.object({ query: z.string().min(1).max(200) });
 
-  return [
+  const tools: AgentTool[] = [
     {
       name: "get_menu",
       description:
         "The restaurant's available dishes with category, price in tenge, ingredients and allergens. " +
-        "Pass a category (pizza, rolls, burgers, hot, salads, sides, drinks) to get only that part.",
+        "Pass a category to get only that part. A large menu without a category comes back as its list of categories.",
       inputSchema: menuInput,
       async run(input) {
         const { category } = menuInput.parse(input);
         const menu = await data.loadMenu(scope.restaurantId);
-        const items = category ? menu.filter((item) => item.category === category) : menu;
-        return JSON.stringify(
-          items.map(({ name, category, price, ingredients, allergens }) => ({
-            name,
-            category,
-            price,
-            ingredients,
-            allergens,
-          })),
-        );
+        const categories = () =>
+          [...Map.groupBy(menu, (item) => item.category)].map(([name, items]) => ({
+            category: name,
+            dishes: items.length,
+          }));
+        if (category) {
+          const found = menu.filter((item) => item.category === category);
+          // the model may guess a category in russian, so it is told the real ones instead of getting nothing
+          return found.length > 0
+            ? dishes(found)
+            : JSON.stringify({
+                note: `There is no category "${category}". Use one of these.`,
+                categories: categories(),
+              });
+        }
+        if (menu.length <= WHOLE_MENU_LIMIT) {
+          return dishes(menu);
+        }
+        return JSON.stringify({
+          note: "The menu is large. Call get_menu with one of these categories, or search_menu if it is available.",
+          categories: categories(),
+        });
       },
     },
     {
@@ -78,4 +114,21 @@ export function createTools(data: AgentData, scope: DialogScope, now: () => Date
       },
     },
   ];
+
+  const { searchMenu } = options;
+  if (searchMenu) {
+    tools.push({
+      name: "search_menu",
+      description:
+        'Finds dishes close in meaning to a short query, like "острое с курицей" or "что-нибудь сладкое", ' +
+        "with price, ingredients and allergens. It finds by meaning, so check ingredients and allergens before " +
+        "saying a dish fits: a search for a dish without something can still return dishes with it.",
+      inputSchema: searchInput,
+      async run(input) {
+        const { query } = searchInput.parse(input);
+        return dishes(await searchMenu(query));
+      },
+    });
+  }
+  return tools;
 }

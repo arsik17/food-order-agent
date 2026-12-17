@@ -50,7 +50,7 @@ export async function runAgentEval(options: AgentEvalOptions): Promise<AgentCase
       system: buildAgentSystem(options.restaurant.name),
       history: fixture.history,
       question: fixture.question,
-      tools: createTools(data, scope, () => new Date(fixture.now)),
+      tools: createTools(data, scope, { now: () => new Date(fixture.now) }),
       maxSteps: MAX_STEPS,
     });
     const verdict = checkAnswer(answer, fixture.expected);
