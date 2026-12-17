@@ -12,3 +12,16 @@ export async function loadMenu(db: pg.Pool, restaurantId: string): Promise<MenuI
   );
   return rows;
 }
+
+// <=> is the cosine distance from pgvector: the smaller, the closer
+export async function searchMenu(db: pg.Pool, restaurantId: string, vector: number[], k: number): Promise<string[]> {
+  const { rows } = await db.query<{ id: string }>(
+    `select id
+     from menu_items
+     where restaurant_id = $1 and is_available and embedding is not null
+     order by embedding <=> $2::extensions.vector
+     limit $3`,
+    [restaurantId, JSON.stringify(vector), k],
+  );
+  return rows.map((row) => row.id);
+}
