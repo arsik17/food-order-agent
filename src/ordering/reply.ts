@@ -1,4 +1,4 @@
-import type { Allergen, MenuItem } from "../domain/menu.ts";
+import { type Allergen, categoryName, type MenuItem } from "../domain/menu.ts";
 import type { Decision, OrderNote } from "../domain/order.ts";
 
 export const WELCOME_REPLY =
@@ -7,22 +7,6 @@ export const TOO_LONG_REPLY = "Сообщение слишком длинное.
 export const FAILED_REPLY = "Не получилось разобрать сообщение. Напишите, пожалуйста, заказ еще раз.";
 export const ERROR_REPLY = "Что-то пошло не так. Попробуйте, пожалуйста, еще раз чуть позже.";
 export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
-
-// categories come from the menu data, so an unknown one falls back to its id
-const CATEGORY_NAMES: Record<string, string> = {
-  pizza: "пицца",
-  rolls: "роллы",
-  burgers: "бургеры",
-  hot: "горячее",
-  salads: "салаты",
-  sides: "гарниры",
-  drinks: "напитки",
-  sushi: "суши и сеты",
-  shawarma: "шаурма",
-  soups: "супы",
-  desserts: "десерты",
-  breakfast: "завтраки",
-};
 
 const ALLERGEN_NAMES: Record<Allergen, string> = {
   gluten: "глютен",
@@ -82,8 +66,7 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
         return `Уточните, пожалуйста, какое блюдо: ${orList(decision.candidates.map((id) => item(id).name))}?`;
       }
       const lines = [...groups].map(
-        ([category, items]) =>
-          `${CATEGORY_NAMES[category] ?? category}: ${orList(items.map((candidate) => candidate.name))}`,
+        ([category, items]) => `${categoryName(category)}: ${orList(items.map((candidate) => candidate.name))}`,
       );
       return ["Уточните, пожалуйста, что именно:", ...lines].join("\n");
     }

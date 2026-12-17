@@ -23,3 +23,23 @@ export const menuSchema = z.object({
 export type Allergen = z.infer<typeof allergenSchema>;
 export type MenuItem = z.infer<typeof menuItemSchema>;
 export type Menu = z.infer<typeof menuSchema>;
+
+// categories come from the menu data, so an unknown one falls back to its id
+const CATEGORY_NAMES: Record<string, string> = {
+  pizza: "пицца",
+  rolls: "роллы",
+  burgers: "бургеры",
+  hot: "горячее",
+  salads: "салаты",
+  sides: "гарниры",
+  drinks: "напитки",
+  sushi: "суши и сеты",
+  shawarma: "шаурма",
+  soups: "супы",
+  desserts: "десерты",
+  breakfast: "завтраки",
+};
+
+export function categoryName(category: string): string {
+  return CATEGORY_NAMES[category] ?? category;
+}
