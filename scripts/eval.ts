@@ -4,6 +4,7 @@ import { config } from "../src/config.ts";
 import { menuSchema } from "../src/domain/menu.ts";
 import { createCachedEmbedder } from "../src/evals/cached-embedder.ts";
 import { loadFixtures } from "../src/evals/fixture.ts";
+import { menuSubset } from "../src/evals/menu-subset.ts";
 import { type ModelSummary, summarize, toMarkdown } from "../src/evals/report.ts";
 import { type CaseResult, runEval } from "../src/evals/run.ts";
 import { DEFAULT_MODEL, MODELS, type ModelId } from "../src/llm/models.ts";
@@ -24,6 +25,8 @@ const { values } = parseArgs({
     search: { type: "string", default: "off" },
     k: { type: "string", default: "20" },
     "per-part": { type: "string", default: "5" },
+    // cuts the menu down to this many dishes, keeping every dish the fixtures need
+    "menu-size": { type: "string" },
   },
 });
 
@@ -52,8 +55,9 @@ if (values.cache !== "on" && values.cache !== "off") {
 }
 const cache = values.cache === "on";
 
-const menu = menuSchema.parse(JSON.parse(readFileSync(paths.menu, "utf8"))).items;
-const fixtures = loadFixtures(paths.fixtures, menu);
+const fullMenu = menuSchema.parse(JSON.parse(readFileSync(paths.menu, "utf8"))).items;
+const fixtures = loadFixtures(paths.fixtures, fullMenu);
+const menu = values["menu-size"] ? menuSubset(fullMenu, fixtures, Number(values["menu-size"])) : fullMenu;
 const embedder = createCachedEmbedder(
   config.OPENAI_API_KEY ? createOpenAiEmbedder(config.OPENAI_API_KEY) : null,
   "evals/embeddings-cache.json",
@@ -62,14 +66,14 @@ const search: MenuSearch | undefined =
   values.search === "on"
     ? {
         embedder,
-        index: createMemoryIndex(menu, loadMenuEmbeddings(embeddingsPath(paths.menu), menu)),
+        index: createMemoryIndex(menu, loadMenuEmbeddings(embeddingsPath(paths.menu), fullMenu)),
         k: Number(values.k),
         perPart: Number(values["per-part"]),
       }
     : undefined;
 const searchLabel = search ? `search k=${search.k} per part=${search.perPart}` : "whole menu";
 console.log(
-  `${fixtures.length} fixtures x ${runs} runs x ${models.length} models, ${values.menu} menu, ${searchLabel}, cache ${values.cache}\n`,
+  `${fixtures.length} fixtures x ${runs} runs x ${models.length} models, ${values.menu} menu of ${menu.length} dishes, ${searchLabel}, cache ${values.cache}\n`,
 );
 
 const summaries: ModelSummary[] = [];
@@ -112,6 +116,6 @@ mkdirSync("evals/results", { recursive: true });
 const file = `evals/results/${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
 writeFileSync(
   file,
-  `${JSON.stringify({ menu: values.menu, search: searchLabel, fixtures: fixtures.length, runs, cache, summaries, results: allResults }, null, 2)}\n`,
+  `${JSON.stringify({ menu: values.menu, menuSize: menu.length, search: searchLabel, fixtures: fixtures.length, runs, cache, summaries, results: allResults }, null, 2)}\n`,
 );
 console.log(`saved ${file}`);

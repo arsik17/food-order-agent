@@ -90,7 +90,7 @@ export function loadFixtures(dir: string, menu: MenuItem[]): Fixture[] {
   return fixtures;
 }
 
-function referencedIds(decision: Decision): string[] {
+export function referencedIds(decision: Decision): string[] {
   if (decision.status === "order") {
     return [...decision.items, ...decision.notes].map((entry) => entry.menu_item_id);
   }
