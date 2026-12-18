@@ -10,7 +10,7 @@ import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
 import { addLogContext, log } from "../logger.ts";
-import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
+import { type MenuSearch, type SearchQuery, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
   ALLERGY_QUESTION,
   belowMinimumReply,
@@ -207,7 +207,7 @@ async function menuForModel(
     return null;
   }
   try {
-    return await searchAndLog(deps, deps.menuSearch, scope, menu, searchQueries(history, text));
+    return await searchAndLog(deps, deps.menuSearch, scope, menu, searchQueries(history, text, deps.menuSearch));
   } catch (error) {
     // the whole menu costs more but still works, so a failed search does not stop the order
     log.error("menu search failed, sending the whole menu", error);
@@ -221,7 +221,7 @@ async function searchAndLog(
   search: MenuSearch,
   scope: DialogScope,
   menu: MenuItem[],
-  queries: string[],
+  queries: SearchQuery[],
 ): Promise<MenuItem[]> {
   const selection = await selectMenu(search, scope.restaurantId, menu, queries);
   if (selection.embedding) {
@@ -259,7 +259,7 @@ async function answerQuestion(
   // a small menu is read whole with get_menu, a large one also gets a search by meaning
   const searchMenu =
     search && menu.length > FULL_MENU_LIMIT
-      ? (query: string) => searchAndLog(deps, search, scope, menu, searchQueries([], query))
+      ? (query: string) => searchAndLog(deps, search, scope, menu, searchQueries([], query, search))
       : undefined;
   const run = await withFallback(deps, (provider, model) =>
     runAgent({

@@ -58,7 +58,7 @@ export async function runAgentEval(options: AgentEvalOptions): Promise<AgentCase
         now: () => new Date(fixture.now),
         ...(search && {
           searchMenu: async (query: string) =>
-            (await selectMenu(search, scope.restaurantId, options.menu, searchQueries([], query))).items,
+            (await selectMenu(search, scope.restaurantId, options.menu, searchQueries([], query, search))).items,
         }),
       }),
       maxSteps: MAX_STEPS,

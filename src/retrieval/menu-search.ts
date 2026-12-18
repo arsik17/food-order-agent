@@ -40,42 +40,64 @@ export type MenuSelection = {
 // measured with npm run eval:search: splitting by commas and "и" missed 3 of 77 large menu fixtures, windows none
 const MAX_WINDOWS = 20;
 
+// a text to search and how many dishes to take for it
+export type SearchQuery = { text: string; k: number };
+
+// dishes taken for each word window of an earlier message. with 5, as for the latest message, a long dialog
+// showed the model 60 to 70 dishes out of 262; the dishes asked for earlier are already in the bot's last message
+const PER_EARLIER_WINDOW = 2;
+
 // "да" or "острые" finds nothing on its own, so the bot's last message, which names the dishes, is searched
 // together with the customer's answer. the customer's earlier messages count too: "крылышки и колу",
 // then "острые" still needs the cola. the newest message goes first, so the cap cuts the oldest words
-export function searchQueries(history: DialogMessage[], message: string): string[] {
+export function searchQueries(
+  history: DialogMessage[],
+  message: string,
+  sizes: Pick<MenuSearch, "k" | "perPart">,
+): SearchQuery[] {
   const lastBotMessage = history.findLast((entry) => entry.role === "bot")?.text;
   const whole = lastBotMessage ? `${lastBotMessage}\n${message}` : message;
-  const customerTexts = [...history.filter((entry) => entry.role === "customer").map((entry) => entry.text), message];
-  const windows: string[] = [];
-  for (const text of customerTexts.toReversed()) {
-    const words = text
-      .toLowerCase()
-      .split(/[^\p{L}\p{N}-]+/u)
-      .filter((word) => word.length > 1);
-    words.forEach((word, i) => {
-      const next = words[i + 1];
-      if (next) {
-        windows.push(`${word} ${next}`);
-      }
-      windows.push(word);
-    });
-  }
-  const unique = [...new Set(windows.filter((window) => window.length > 2 && window !== whole))];
-  return [whole, ...unique.slice(0, MAX_WINDOWS)];
+  const earlier = history.filter((entry) => entry.role === "customer").toReversed();
+  const windows = [
+    ...wordWindows(message).map((text) => ({ text, k: sizes.perPart })),
+    ...earlier.flatMap((entry) => wordWindows(entry.text).map((text) => ({ text, k: PER_EARLIER_WINDOW }))),
+  ];
+  const seen = new Set([whole]);
+  const unique = windows.filter((query) => {
+    if (query.text.length <= 2 || seen.has(query.text)) {
+      return false;
+    }
+    seen.add(query.text);
+    return true;
+  });
+  return [{ text: whole, k: sizes.k }, ...unique.slice(0, MAX_WINDOWS)];
+}
+
+function wordWindows(text: string): string[] {
+  const words = text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}-]+/u)
+    .filter((word) => word.length > 1);
+  return words.flatMap((word, i) => {
+    const next = words[i + 1];
+    return next ? [`${word} ${next}`, word] : [word];
+  });
 }
 
 export async function selectMenu(
   search: MenuSearch,
   restaurantId: string,
   menu: MenuItem[],
-  queries: string[],
+  queries: SearchQuery[],
 ): Promise<MenuSelection> {
   // one api call for all queries
-  const result = await search.embedder.embed(queries, "query");
+  const result = await search.embedder.embed(
+    queries.map((query) => query.text),
+    "query",
+  );
   const found = await search.index.search(
     restaurantId,
-    result.vectors.map((vector, index) => ({ vector, k: index === 0 ? search.k : search.perPart })),
+    result.vectors.map((vector, index) => ({ vector, k: queries[index]?.k ?? search.perPart })),
   );
   const ids = new Set(found);
   return {

@@ -65,7 +65,14 @@ for (const candidate of CANDIDATES) {
     const fixtures = loadFixtures(paths.fixtures, menu);
 
     const dishes = await embedder.embed(menu.map(dishText), "document");
-    const queries = [...new Set(fixtures.flatMap((fixture) => searchQueries(fixture.history, fixture.message)))];
+    const sizes = { k: paths.k, perPart: paths.perPart };
+    const queries = [
+      ...new Set(
+        fixtures.flatMap((fixture) =>
+          searchQueries(fixture.history, fixture.message, sizes).map((query) => query.text),
+        ),
+      ),
+    ];
     const asked = await embedder.embed(queries, "query");
     tokens += dishes.tokens + asked.tokens;
     cost += dishes.costUsd + asked.costUsd;
@@ -85,7 +92,7 @@ for (const candidate of CANDIDATES) {
     const recalls: number[] = [];
     const missed: string[] = [];
     for (const fixture of fixtures) {
-      const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message));
+      const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message, sizes));
       const recall = searchRecall(fixture.expected, selection.items);
       if (recall !== null) {
         recalls.push(recall);

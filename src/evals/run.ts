@@ -47,7 +47,7 @@ export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
         outcome: await extractOrder(provider, model, { menu, message: fixture.message, history: fixture.history }),
       };
     }
-    const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message));
+    const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message, search));
     const outcome = await extractOrder(provider, model, {
       menu,
       message: fixture.message,

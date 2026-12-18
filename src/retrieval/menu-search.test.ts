@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import type { Embedder } from "../llm/embeddings.ts";
 import { createMemoryIndex, searchQueries, selectMenu } from "./menu-search.ts";
@@ -33,7 +34,7 @@ describe("selectMenu", () => {
   test("keeps the k closest dishes in menu order", async () => {
     const index = createMemoryIndex(menu, embeddings);
     const embedder = fakeEmbedder({ пицца: [0.9, 0.4] });
-    const selection = await selectMenu({ embedder, index, k: 2, perPart: 1 }, "demo", menu, ["пицца"]);
+    const selection = await selectMenu({ embedder, index, k: 2, perPart: 1 }, "demo", menu, [{ text: "пицца", k: 2 }]);
     assert.deepEqual(
       selection.items.map((item) => item.id),
       ["margherita", "pepperoni"],
@@ -43,7 +44,7 @@ describe("selectMenu", () => {
   test("reports the embedding call so it can be logged", async () => {
     const index = createMemoryIndex(menu, embeddings);
     const embedder = fakeEmbedder({ айран: [0.1, 0.9] });
-    const selection = await selectMenu({ embedder, index, k: 1, perPart: 1 }, "demo", menu, ["айран"]);
+    const selection = await selectMenu({ embedder, index, k: 1, perPart: 1 }, "demo", menu, [{ text: "айран", k: 1 }]);
     assert.equal(selection.embedding?.tokens, 5);
   });
 
@@ -51,9 +52,9 @@ describe("selectMenu", () => {
     const embedder = fakeEmbedder({ "пепперони и айран": [0.9, 0.4], пепперони: [0.8, 0.5], айран: [0.1, 0.9] });
     const index = createMemoryIndex(menu, embeddings);
     const selection = await selectMenu({ embedder, index, k: 1, perPart: 1 }, "demo", menu, [
-      "пепперони и айран",
-      "пепперони",
-      "айран",
+      { text: "пепперони и айран", k: 1 },
+      { text: "пепперони", k: 1 },
+      { text: "айран", k: 1 },
     ]);
     assert.deepEqual(
       selection.items.map((item) => item.id),
@@ -63,13 +64,17 @@ describe("selectMenu", () => {
   });
 });
 
+const SIZES = { k: 20, perPart: 5 };
+const texts = (history: DialogMessage[], message: string) =>
+  searchQueries(history, message, SIZES).map((query) => query.text);
+
 describe("searchQueries", () => {
   test("adds the bot's last message, so a short answer still finds its dishes", () => {
     const history = [
       { role: "customer" as const, text: "плов" },
       { role: "bot" as const, text: "Ваш заказ: Плов x1" },
     ];
-    assert.equal(searchQueries(history, "да")[0], "Ваш заказ: Плов x1\nда");
+    assert.equal(texts(history, "да")[0], "Ваш заказ: Плов x1\nда");
   });
 
   test("keeps searching the customer's earlier items after a bot question", () => {
@@ -77,29 +82,37 @@ describe("searchQueries", () => {
       { role: "customer" as const, text: "крылышки и колу" },
       { role: "bot" as const, text: "Уточните: Куриные крылышки или Острые крылышки?" },
     ];
-    assert.ok(searchQueries(history, "острые").includes("колу"));
+    assert.ok(texts(history, "острые").includes("колу"));
   });
 
   test("is the message alone when it is one short word", () => {
-    assert.deepEqual(searchQueries([], "плов"), ["плов"]);
+    assert.deepEqual(texts([], "плов"), ["плов"]);
   });
 
   test("searches every word and pair of words, so a list needs no commas", () => {
-    const queries = searchQueries([], "три чизбургера две колы");
+    const queries = texts([], "три чизбургера две колы");
     for (const expected of ["три чизбургера две колы", "колы", "две колы", "чизбургера"]) {
       assert.ok(queries.includes(expected), expected);
     }
   });
 
   test("works the same for a kazakh list", () => {
-    assert.ok(searchQueries([], "үш манты мен айран").includes("манты"));
+    assert.ok(texts([], "үш манты мен айран").includes("манты"));
   });
 
   test("searches the newest message first and keeps at most 20 windows", () => {
     const history = [{ role: "customer" as const, text: Array.from({ length: 40 }, (_, i) => `слово${i}`).join(" ") }];
-    const queries = searchQueries(history, "колу и фри");
+    const queries = texts(history, "колу и фри");
     assert.equal(queries.length, 1 + 20);
     assert.deepEqual(queries.slice(1, 4), ["колу фри", "колу", "фри"]);
     assert.equal(new Set(queries).size, queries.length);
+  });
+
+  test("takes fewer dishes for the words of earlier messages", () => {
+    const history = [{ role: "customer" as const, text: "крылышки и колу" }];
+    const queries = searchQueries(history, "острые две", SIZES);
+    assert.deepEqual(queries.find((query) => query.text === "острые")?.k, 5);
+    assert.deepEqual(queries.find((query) => query.text === "колу")?.k, 2);
+    assert.equal(queries[0]?.k, 20);
   });
 });
