@@ -17,7 +17,8 @@ const deal: Deal = {
   restaurant_id: "demo-almaty",
   telegram_chat_id: 42,
   items: [{ menu_item_id: "plov", name: "Плов", quantity: 1, unit_price: 2400, removed_ingredients: [] }],
-  total: 2400,
+  delivery: { address: "Абая 10", district: "Медеуский", fee: 500, minutes: 45 },
+  total: 2900,
   currency: "KZT",
   confirmed_at: "2026-12-16T10:00:00.000Z",
 };

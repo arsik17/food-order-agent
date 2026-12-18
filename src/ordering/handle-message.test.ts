@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
-import type { RequestedItem } from "../domain/order.ts";
+import type { Delivery } from "../domain/restaurant.ts";
 import { restaurantInfoSchema } from "../domain/restaurant.ts";
 import type { Embedder } from "../llm/embeddings.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
@@ -11,12 +11,13 @@ import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import { NO_PENDING_ORDER_REPLY, PAUSED_REPLY, TOO_MANY_MESSAGES_REPLY } from "./reply.ts";
-import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore } from "./store.ts";
+import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore, PendingOrder } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 const largeMenu = menuSchema.parse(JSON.parse(readFileSync("data/menu.large.json", "utf8"))).items;
 const largeEmbeddings = loadMenuEmbeddings("data/menu.large.embeddings.json", largeMenu);
 const restaurant = restaurantInfoSchema.parse(JSON.parse(readFileSync("data/restaurant.json", "utf8")));
+const delivery: Delivery = { address: "Абая 10", district: "Медеуский", fee: 500, minutes: 45 };
 
 // the provider answers with fixed text, so no model is called. requests are kept to check what the model was sent
 function fakeProvider(text: string, stopReason: CompletionResult["stopReason"] = "end") {
@@ -51,7 +52,8 @@ function fakeStore(
     recentMessages?: number;
     spentUsd?: number;
     restaurant?: typeof restaurant;
-    pendingItems?: RequestedItem[];
+    // the order waiting for a "yes". left out, a test with pendingOrderId gets one that already has an address
+    pending?: PendingOrder | null;
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -59,6 +61,7 @@ function fakeStore(
   const messages: DialogMessage[] = [];
   const resolved: string[] = [];
   const historyQueries: HistoryQuery[] = [];
+  const deliveries: Delivery[] = [];
   const store: OrderStore = {
     loadMenu: async (restaurantId) => (restaurantId === "demo-almaty" ? (options.menu ?? menu) : []),
     // open all day unless a test asks for real hours, so the tests do not depend on when they run
@@ -83,7 +86,12 @@ function fakeStore(
       resolved.push(options.unavailable?.length ? "cancelled" : "confirmed");
       return { id: options.pendingOrderId, unavailable: options.unavailable ?? [] };
     },
-    loadPendingItems: async () => options.pendingItems ?? null,
+    loadPendingOrder: async () =>
+      options.pending !== undefined ? options.pending : options.pendingOrderId ? { items: [], delivery } : null,
+    setPendingDelivery: async (_scope, _since, given) => {
+      deliveries.push(given);
+      return Boolean(options.pending);
+    },
     cancelPendingOrder: async () => {
       if (!options.pendingOrderId) {
         return null;
@@ -102,7 +110,7 @@ function fakeStore(
       logs.push(log);
     },
   };
-  return { store, saved, logs, messages, resolved, historyQueries };
+  return { store, saved, logs, messages, resolved, historyQueries, deliveries };
 }
 
 const message = { restaurantId: "demo-almaty", chatId: 42, text: "две маргариты" };
@@ -128,9 +136,12 @@ describe("handleMessage", () => {
   });
 
   test("says what changed in the order shown before", async () => {
-    const pendingItems = [{ menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: [] }];
+    const pending = {
+      items: [{ menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: [] }],
+      delivery: null,
+    };
     const { store } = fakeStore({
-      pendingItems,
+      pending,
       history: [{ role: "bot", text: "Если у кого-то есть аллергия, напишите, я проверю блюда." }],
     });
     const reply = JSON.stringify({
@@ -251,7 +262,7 @@ describe("handleMessage", () => {
 
     assert.deepEqual(resolved, ["confirmed"]);
     assert.equal(result.ok && result.orderId, "order-7");
-    assert.equal(result.reply, "Спасибо, заказ подтвержден.");
+    assert.equal(result.reply, "Спасибо, заказ подтвержден. Привезем примерно через 45 минут.");
   });
 
   test("cancels the pending order when it has to ask again", async () => {
@@ -301,11 +312,71 @@ describe("handleMessage", () => {
     );
 
     assert.deepEqual(resolved, ["confirmed"]);
-    assert.equal(result.reply, "Спасибо, заказ подтвержден.\n\nОколо 40 минут.");
+    assert.equal(result.reply, "Спасибо, заказ подтвержден. Привезем примерно через 45 минут.\n\nОколо 40 минут.");
     assert.deepEqual(
       logs.map((log) => log.purpose),
       ["extract_order", "answer_question"],
     );
+  });
+
+  test("asks for the address instead of confirming an order without one", async () => {
+    const { store, resolved } = fakeStore({
+      pending: { items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }], delivery: null },
+    });
+    const reply = JSON.stringify({ status: "confirm", has_question: false });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(resolved, []);
+    assert.ok(result.reply.startsWith("Куда доставить?"), result.reply);
+  });
+
+  test("puts the address on the pending order and shows the total with delivery", async () => {
+    const { store, deliveries } = fakeStore({
+      pending: { items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }], delivery: null },
+    });
+    const reply = JSON.stringify({
+      status: "address",
+      address: "Абая 10, кв 5",
+      district: "Медеуский",
+      has_question: false,
+    });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(deliveries, [{ address: "Абая 10, кв 5", district: "Медеуский", fee: 500, minutes: 45 }]);
+    assert.match(result.reply, /Доставка, Медеуский район: 500 тг\nИтого: 5300 тг\nАдрес: Абая 10, кв 5/);
+  });
+
+  test("asks again when the address has no district the restaurant delivers to", async () => {
+    const { store, deliveries } = fakeStore({
+      pending: { items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }], delivery: null },
+    });
+    const reply = JSON.stringify({ status: "address", address: "Абая 10", district: "unknown", has_question: false });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(deliveries, []);
+    assert.ok(result.reply.startsWith("Не нашел в адресе район"), result.reply);
+  });
+
+  test("keeps the address when the order changes", async () => {
+    const { store, saved } = fakeStore({
+      pending: { items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }], delivery },
+      history: [{ role: "bot", text: "Если у кого-то есть аллергия, напишите, я проверю блюда." }],
+    });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 3, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(saved[0]?.delivery, delivery);
+    assert.match(result.reply, /Адрес: Абая 10/);
   });
 
   test("says so when there is nothing to confirm", async () => {

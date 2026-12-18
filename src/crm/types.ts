@@ -10,6 +10,8 @@ export type Deal = {
     unit_price: number;
     removed_ingredients: string[];
   }[];
+  delivery: { address: string; district: string; fee: number; minutes: number };
+  // the dishes and the delivery together
   total: number;
   currency: "KZT";
   confirmed_at: string;

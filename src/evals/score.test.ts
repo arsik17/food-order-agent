@@ -173,3 +173,16 @@ describe("score: clarify", () => {
     assert.equal(score({ ...actual, allergies: ["клубника", "киви"] }, expected), "wrong_allergens");
   });
 });
+
+describe("score an address", () => {
+  const expected = { status: "address" as const, address: "Абая 10, кв 5", district: "Медеуский", has_question: false };
+
+  test("accepts the same numbers written another way", () => {
+    assert.equal(score({ ...expected, address: "ул. Абая, дом 10, квартира 5" }, expected), "ok");
+  });
+
+  test("catches a wrong district and a lost flat number", () => {
+    assert.equal(score({ ...expected, district: "Алмалинский" }, expected), "wrong_district");
+    assert.equal(score({ ...expected, address: "Абая 10" }, expected), "wrong_address");
+  });
+});

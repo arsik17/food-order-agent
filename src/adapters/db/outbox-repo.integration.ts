@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
 import { confirmPendingOrder, saveOrder } from "./order-repo.ts";
 import { createPgOutbox } from "./outbox-repo.ts";
-import { item, minutesAgo, newScope, testDb } from "./test-support.ts";
+import { delivery, item, minutesAgo, newScope, testDb } from "./test-support.ts";
 
 // claimDue takes every due entry in the database, so on a local database in use it may also claim
 // leftover entries of earlier runs. the checks below only look at the entries these tests made
@@ -12,7 +12,7 @@ const outbox = createPgOutbox(db);
 
 async function confirmedOrder(): Promise<string> {
   const scope = await newScope(db);
-  await saveOrder(db, { ...scope, rawMessage: "плов и колу", items: [item("plov", 2), item("drink_cola")] });
+  await saveOrder(db, { ...scope, delivery, rawMessage: "плов и колу", items: [item("plov", 2), item("drink_cola")] });
   const confirmed = await confirmPendingOrder(db, scope, minutesAgo(30));
   if (!confirmed) {
     throw new Error("no order was confirmed");
@@ -52,7 +52,8 @@ describe("crm outbox", () => {
   test("builds the deal from the prices saved with the order", async () => {
     const orderId = await confirmedOrder();
     const deal = await outbox.loadDeal(orderId);
-    assert.equal(deal.total, 2 * 2400 + 700);
+    assert.equal(deal.total, 2 * 2400 + 700 + delivery.fee);
+    assert.deepEqual(deal.delivery, delivery);
     assert.equal(deal.items.length, 2);
     assert.equal(typeof deal.telegram_chat_id, "number");
   });

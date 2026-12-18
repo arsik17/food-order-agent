@@ -22,6 +22,8 @@ export type CustomerRequest =
   | { status: "question" }
   // has_question: the "yes" comes with a question, like "да, а сколько ждать?", which is answered after confirming
   | { status: "confirm"; has_question: boolean }
+  // a delivery address. district is one of the restaurant's zones, or anything else when the customer named none
+  | { status: "address"; address: string; district: string; has_question: boolean }
   | { status: "cancel" };
 
 export type OrderNote = {
@@ -47,12 +49,16 @@ export type Decision =
   | { status: "not_order" }
   | { status: "question" }
   | { status: "confirm"; has_question: boolean }
+  | { status: "address"; address: string; district: string; has_question: boolean }
   | { status: "cancel" };
 
 export function decideOrder(request: CustomerRequest, menu: MenuItem[], customerAllergies: Allergen[]): Decision {
   // these carry no items: the service handles them against the pending order or hands them to the agent
   if (request.status === "confirm") {
     return { status: "confirm", has_question: request.has_question };
+  }
+  if (request.status === "address") {
+    return request;
   }
   if (request.status === "not_order" || request.status === "question" || request.status === "cancel") {
     return { status: request.status };

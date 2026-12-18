@@ -2,7 +2,10 @@ import { z } from "zod";
 import { allergenSchema } from "../domain/menu.ts";
 import type { CustomerRequest } from "../domain/order.ts";
 
-export function buildExtractionSchema(menuItemIds: string[]) {
+// a district the customer did not name or that has no zone. the code then asks again with the list of zones
+export const UNKNOWN_DISTRICT = "unknown";
+
+export function buildExtractionSchema(menuItemIds: string[], districts: string[]) {
   const itemSchema = z.object({
     menu_item_id: z.enum(menuItemIds),
     quantity: z.number().int().positive(),
@@ -38,6 +41,12 @@ export function buildExtractionSchema(menuItemIds: string[]) {
     }),
     z.object({
       status: z.literal("confirm"),
+      has_question: z.boolean(),
+    }),
+    z.object({
+      status: z.literal("address"),
+      address: z.string().min(1),
+      district: z.enum([...districts, UNKNOWN_DISTRICT]),
       has_question: z.boolean(),
     }),
     z.object({

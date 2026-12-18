@@ -3,8 +3,8 @@ import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { type Decision, decideOrder, orderTotal, type RequestedItem } from "../domain/order.ts";
-import { isOpen } from "../domain/restaurant.ts";
+import { type Decision, decideOrder, orderTotal } from "../domain/order.ts";
+import { type Delivery, deliveryTo, isOpen, type RestaurantInfo } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
@@ -12,7 +12,9 @@ import type { LlmProvider } from "../llm/types.ts";
 import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, type SearchQuery, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
+  ADDRESS_BEFORE_ORDER_REPLY,
   ALLERGY_QUESTION,
+  askAddressReply,
   belowMinimumReply,
   changeLines,
   closedReply,
@@ -23,8 +25,9 @@ import {
   TOO_LONG_REPLY,
   TOO_MANY_MESSAGES_REPLY,
   unavailableReply,
+  unknownDistrictReply,
 } from "./reply.ts";
-import type { DialogScope, OrderStore } from "./store.ts";
+import type { DialogScope, OrderStore, PendingOrder } from "./store.ts";
 
 // a dialog ends with a confirmed order, so this is only a cap on the cost of a very long one
 const HISTORY_LIMIT = 50;
@@ -100,9 +103,17 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const history = await store.loadRecentMessages(scope, { since: dialogStart, limit: HISTORY_LIMIT });
   await store.saveMessage(scope, { role: "customer", text: message.text });
 
+  const info = await store.loadRestaurantInfo(scope.restaurantId);
+  const districts = info.delivery_zones.map((zone) => zone.district);
   const shown = await menuForModel(deps, scope, menu, history, message.text);
   const outcome = await withFallback(deps, (provider, model) =>
-    extractOrder(provider, model, { menu, message: message.text, history, ...(shown && { foundDishes: shown }) }),
+    extractOrder(provider, model, {
+      menu,
+      districts,
+      message: message.text,
+      history,
+      ...(shown && { foundDishes: shown }),
+    }),
   );
   if (!outcome.ok) {
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: outcome.error });
@@ -123,7 +134,6 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   // an order outside opening hours would reach the crm at night, so it is neither saved nor confirmed
   if (decision.status === "order" || decision.status === "confirm") {
-    const info = await store.loadRestaurantInfo(scope.restaurantId);
     if (!isOpen(info, (deps.now ?? (() => new Date()))())) {
       await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
       const reply = closedReply(info);
@@ -143,15 +153,33 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   let orderId: string | null = null;
   let unavailable: string[] = [];
-  let shownBefore: RequestedItem[] | null = null;
+  let pending: PendingOrder | null = null;
+  // the delivery of the address in this message, null when there is none or its district has no zone
+  let delivery: Delivery | null = null;
   try {
     if (decision.status === "order") {
-      shownBefore = await store.loadPendingItems(scope, since);
-      orderId = await store.saveOrder({ ...scope, rawMessage: message.text, items: decision.items });
+      pending = await store.loadPendingOrder(scope, since);
+      // a changed order keeps the address given for the one it replaces
+      orderId = await store.saveOrder({
+        ...scope,
+        rawMessage: message.text,
+        items: decision.items,
+        delivery: pending?.delivery ?? null,
+      });
     } else if (decision.status === "confirm") {
-      const confirmed = await store.confirmPendingOrder(scope, since);
-      orderId = confirmed?.id ?? null;
-      unavailable = confirmed?.unavailable ?? [];
+      pending = await store.loadPendingOrder(scope, since);
+      // without an address there is nowhere to deliver, so the "yes" waits for one
+      if (pending?.delivery) {
+        const confirmed = await store.confirmPendingOrder(scope, since);
+        orderId = confirmed?.id ?? null;
+        unavailable = confirmed?.unavailable ?? [];
+      }
+    } else if (decision.status === "address") {
+      pending = await store.loadPendingOrder(scope, since);
+      delivery = deliveryTo(info, decision.address, decision.district);
+      if (pending && delivery) {
+        await store.setPendingDelivery(scope, since, delivery);
+      }
     } else if (decision.status === "cancel") {
       orderId = await store.cancelPendingOrder(scope, since);
     } else if (decision.status === "clarify") {
@@ -164,13 +192,24 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId, error: null });
   }
 
-  const nothingToResolve = (decision.status === "confirm" || decision.status === "cancel") && orderId === null;
-  let reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
+  const needsAddress = decision.status === "confirm" && pending !== null && pending.delivery === null;
+  const nothingToResolve =
+    (decision.status === "confirm" || decision.status === "cancel") && orderId === null && !needsAddress;
+  let reply: string;
+  if (nothingToResolve) {
+    reply = NO_PENDING_ORDER_REPLY;
+  } else if (needsAddress) {
+    reply = askAddressReply(info);
+  } else if (decision.status === "address") {
+    reply = addressReply(pending, delivery, menu, info);
+  } else {
+    reply = formatReply(decision, menu, pending?.delivery ?? null);
+  }
   if (unavailable.length > 0) {
     reply = unavailableReply(unavailable);
   }
-  if (decision.status === "order" && shownBefore) {
-    const changes = changeLines(shownBefore, decision.items, menu);
+  if (decision.status === "order" && pending) {
+    const changes = changeLines(pending.items, decision.items, menu);
     if (changes.length > 0) {
       reply = `${changes.join("\n")}\n\n${reply}`;
     }
@@ -188,6 +227,21 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   await store.saveMessage(scope, { role: "bot", text: reply });
 
   return { ok: true, decision, orderId, reply };
+}
+
+function addressReply(
+  pending: PendingOrder | null,
+  delivery: Delivery | null,
+  menu: MenuItem[],
+  info: RestaurantInfo,
+): string {
+  if (!delivery) {
+    return unknownDistrictReply(info);
+  }
+  if (!pending) {
+    return ADDRESS_BEFORE_ORDER_REPLY;
+  }
+  return formatReply({ status: "order", items: pending.items, notes: [] }, menu, delivery);
 }
 
 // only a failed call goes to the fallback: timeouts, network errors, a provider that is down.

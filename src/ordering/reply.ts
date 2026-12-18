@@ -1,5 +1,6 @@
 import { allergenName, categoryName, type MenuItem } from "../domain/menu.ts";
 import { type Decision, type OrderNote, orderTotal, type RequestedItem } from "../domain/order.ts";
+import type { Delivery, RestaurantInfo } from "../domain/restaurant.ts";
 
 export const WELCOME_REPLY =
   "Здравствуйте! Я принимаю заказы и отвечаю на вопросы о меню и доставке. Напишите, что хотите заказать, например: «две маргариты и колу» или «плов без лука».";
@@ -12,6 +13,21 @@ export const PAUSED_REPLY = "Сейчас бот не принимает зак�
 export const ALLERGY_QUESTION = "Если у кого-то есть аллергия, напишите, я проверю блюда.";
 export const TOO_MANY_MESSAGES_REPLY =
   "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
+
+export const ADDRESS_BEFORE_ORDER_REPLY =
+  "Сначала напишите, что хотите заказать, а адрес я спрошу перед подтверждением.";
+
+export function askAddressReply(info: Pick<RestaurantInfo, "delivery_zones">): string {
+  return `Куда доставить? Напишите адрес и район. Мы доставляем в районы: ${districtList(info)}.`;
+}
+
+export function unknownDistrictReply(info: Pick<RestaurantInfo, "delivery_zones">): string {
+  return `Не нашел в адресе район, куда мы доставляем. Наши районы: ${districtList(info)}. Напишите, пожалуйста, адрес вместе с районом.`;
+}
+
+function districtList(info: Pick<RestaurantInfo, "delivery_zones">): string {
+  return info.delivery_zones.map((zone) => zone.district).join(", ");
+}
 
 export function closedReply(info: { opens_at: string; closes_at: string }): string {
   return `Сейчас ресторан закрыт, мы работаем с ${info.opens_at} до ${info.closes_at}. Напишите, пожалуйста, в это время, и я приму заказ.`;
@@ -76,12 +92,27 @@ export function changeLines(before: RequestedItem[], after: RequestedItem[], men
   });
 }
 
+export function orderSummary(items: RequestedItem[], menu: MenuItem[], delivery: Delivery | null): string[] {
+  if (!delivery) {
+    return ["Ваш заказ:", ...orderLines(items, menu), `Итого: ${orderTotal(items, menu)} тг`];
+  }
+  const fee = delivery.fee === 0 ? "бесплатно" : `${delivery.fee} тг`;
+  return [
+    "Ваш заказ:",
+    ...orderLines(items, menu),
+    `Доставка, ${delivery.district} район: ${fee}`,
+    `Итого: ${orderTotal(items, menu) + delivery.fee} тг`,
+    `Адрес: ${delivery.address}`,
+  ];
+}
+
 export function unavailableReply(names: string[]): string {
   const dishes = names.map((name) => `«${name}»`).join(", ");
   return `К сожалению, сейчас нет в наличии: ${dishes}. Заказ не подтвержден, напишите, что взять вместо.`;
 }
 
-export function formatReply(decision: Decision, menu: MenuItem[]): string {
+// delivery is the address of the pending order, null until the customer gives one
+export function formatReply(decision: Decision, menu: MenuItem[], delivery: Delivery | null = null): string {
   const item = (id: string) => {
     const found = menu.find((menuItem) => menuItem.id === id);
     if (!found) {
@@ -93,9 +124,14 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
   if (decision.status === "question" || decision.status === "not_order") {
     throw new Error(`${decision.status} is answered by the agent, not by a fixed reply`);
   }
+  if (decision.status === "address") {
+    throw new Error("an address is answered with the order it goes to");
+  }
 
   if (decision.status === "confirm") {
-    return "Спасибо, заказ подтвержден.";
+    return delivery
+      ? `Спасибо, заказ подтвержден. Привезем примерно через ${delivery.minutes} минут.`
+      : "Спасибо, заказ подтвержден.";
   }
 
   if (decision.status === "cancel") {
@@ -105,9 +141,7 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
   if (decision.status === "order") {
     const notes = decision.notes.map((note) => noteText(note, item(note.menu_item_id).name));
     return [
-      "Ваш заказ:",
-      ...orderLines(decision.items, menu),
-      `Итого: ${orderTotal(decision.items, menu)} тг`,
+      ...orderSummary(decision.items, menu, delivery),
       ...notes,
       "Все верно? Напишите «да», чтобы подтвердить.",
     ].join("\n");

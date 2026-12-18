@@ -40,3 +40,21 @@ export function isOpen(info: Pick<RestaurantInfo, "timezone" | "opens_at" | "clo
   }
   return opens < closes ? local >= opens && local < closes : local >= opens || local < closes;
 }
+
+// where an order goes and what the zone of that district costs and takes
+export type Delivery = {
+  address: string;
+  district: string;
+  fee: number;
+  minutes: number;
+};
+
+// null when the restaurant does not deliver to that district
+export function deliveryTo(
+  info: Pick<RestaurantInfo, "delivery_zones">,
+  address: string,
+  district: string,
+): Delivery | null {
+  const zone = info.delivery_zones.find((entry) => entry.district === district);
+  return zone ? { address, district, fee: zone.fee, minutes: zone.minutes } : null;
+}

@@ -39,27 +39,43 @@ const plov = JSON.stringify({
 
 describe("extractOrder", () => {
   test("returns the parsed request and the call for the log", async () => {
-    const outcome = await extractOrder(provider(plov), "claude-haiku-5-5", { menu, message: "плов" });
+    const outcome = await extractOrder(provider(plov), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+    });
     assert.ok(outcome.ok);
     assert.equal(outcome.extraction.status, "order");
     assert.equal(outcome.call.inputTokens, 10);
   });
 
   test("reports a model that stopped early, keeping the paid call", async () => {
-    const outcome = await extractOrder(provider(plov, "max_tokens"), "claude-haiku-5-5", { menu, message: "плов" });
+    const outcome = await extractOrder(provider(plov, "max_tokens"), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+    });
     assert.ok(!outcome.ok);
     assert.match(outcome.error, /max_tokens/);
     assert.equal(outcome.call.outputTokens, 5);
   });
 
   test("reports a refusal", async () => {
-    const outcome = await extractOrder(provider("", "refusal"), "claude-haiku-5-5", { menu, message: "плов" });
+    const outcome = await extractOrder(provider("", "refusal"), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+    });
     assert.ok(!outcome.ok);
     assert.match(outcome.error, /refusal/);
   });
 
   test("reports an answer that is not json", async () => {
-    const outcome = await extractOrder(provider("плов, 1 шт"), "claude-haiku-5-5", { menu, message: "плов" });
+    const outcome = await extractOrder(provider("плов, 1 шт"), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+    });
     assert.ok(!outcome.ok);
     assert.match(outcome.error, /not valid json/);
   });
@@ -72,7 +88,11 @@ describe("extractOrder", () => {
       other_allergies: [],
       has_question: false,
     });
-    const outcome = await extractOrder(provider(invented), "claude-haiku-5-5", { menu, message: "шаурму" });
+    const outcome = await extractOrder(provider(invented), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "шаурму",
+    });
     assert.ok(!outcome.ok);
   });
 
@@ -84,13 +104,17 @@ describe("extractOrder", () => {
       other_allergies: [],
       has_question: false,
     });
-    const outcome = await extractOrder(provider(zero), "claude-haiku-5-5", { menu, message: "плов" });
+    const outcome = await extractOrder(provider(zero), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+    });
     assert.ok(!outcome.ok);
   });
 
   test("puts the whole menu into the system prompt and asks for the schema", async () => {
     const fake = provider(plov);
-    await extractOrder(fake, "claude-haiku-5-5", { menu, message: "плов" });
+    await extractOrder(fake, "claude-haiku-5-5", { menu, districts: ["Медеуский"], message: "плов" });
     const [request] = fake.requests;
     assert.ok(request?.system.includes("plov | Плов"));
     assert.ok(request?.outputSchema);
@@ -99,7 +123,12 @@ describe("extractOrder", () => {
   test("sends found dishes with the message and keeps them out of the system prompt", async () => {
     const fake = provider(plov);
     const found = menu.filter((item) => item.id === "plov");
-    await extractOrder(fake, "claude-haiku-5-5", { menu, message: "плов", foundDishes: found });
+    await extractOrder(fake, "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "плов",
+      foundDishes: found,
+    });
     const [request] = fake.requests;
     const first = request?.messages[0];
     const content = first?.role === "user" ? first.content : "";
@@ -119,6 +148,7 @@ describe("extractOrder", () => {
     const found = menu.filter((item) => item.id === "plov");
     const outcome = await extractOrder(provider(cola), "claude-haiku-5-5", {
       menu,
+      districts: ["Медеуский"],
       message: "колу",
       foundDishes: found,
     });

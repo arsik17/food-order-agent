@@ -1,6 +1,6 @@
 import type pg from "pg";
-import type { RequestedItem } from "../../domain/order.ts";
-import type { ConfirmedOrder, DialogScope, NewOrder } from "../../ordering/store.ts";
+import type { Delivery } from "../../domain/restaurant.ts";
+import type { ConfirmedOrder, DialogScope, NewOrder, PendingOrder } from "../../ordering/store.ts";
 
 export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
   // a transaction lives on one connection, so we take one from the pool instead of db.query
@@ -15,10 +15,19 @@ export async function saveOrder(db: pg.Pool, order: NewOrder): Promise<string> {
     );
 
     const { rows } = await client.query<{ id: string }>(
-      `insert into orders (customer_id, restaurant_id, raw_message)
-       values ($1, $2, $3)
+      `insert into orders (customer_id, restaurant_id, raw_message,
+                           delivery_address, delivery_district, delivery_fee, delivery_minutes)
+       values ($1, $2, $3, $4, $5, $6, $7)
        returning id`,
-      [order.customerId, order.restaurantId, order.rawMessage],
+      [
+        order.customerId,
+        order.restaurantId,
+        order.rawMessage,
+        order.delivery?.address ?? null,
+        order.delivery?.district ?? null,
+        order.delivery?.fee ?? null,
+        order.delivery?.minutes ?? null,
+      ],
     );
     const [created] = rows;
     if (!created) {
@@ -84,24 +93,29 @@ export async function confirmPendingOrder(
   return rows[0] ?? null;
 }
 
-export async function loadPendingItems(db: pg.Pool, scope: DialogScope, since: Date): Promise<RequestedItem[] | null> {
+export async function loadPendingOrder(db: pg.Pool, scope: DialogScope, since: Date): Promise<PendingOrder | null> {
   const { rows } = await db.query<{
-    id: string;
     menu_item_id: string | null;
     quantity: number | null;
     removed_ingredients: string[] | null;
+    delivery_address: string | null;
+    delivery_district: string | null;
+    delivery_fee: number | null;
+    delivery_minutes: number | null;
   }>(
-    `select o.id, i.menu_item_id, i.quantity, i.removed_ingredients
+    `select i.menu_item_id, i.quantity, i.removed_ingredients,
+            o.delivery_address, o.delivery_district, o.delivery_fee, o.delivery_minutes
      from orders o
      left join order_items i on i.order_id = o.id
      where o.customer_id = $1 and o.restaurant_id = $2 and o.status = 'pending' and o.created_at > $3
      order by i.id`,
     [scope.customerId, scope.restaurantId, since],
   );
-  if (rows.length === 0) {
+  const [first] = rows;
+  if (!first) {
     return null;
   }
-  return rows.flatMap((row) =>
+  const items = rows.flatMap((row) =>
     row.menu_item_id === null || row.quantity === null
       ? []
       : [
@@ -112,6 +126,35 @@ export async function loadPendingItems(db: pg.Pool, scope: DialogScope, since: D
           },
         ],
   );
+  // the table allows all four delivery fields or none
+  const delivery =
+    first.delivery_address === null ||
+    first.delivery_district === null ||
+    first.delivery_fee === null ||
+    first.delivery_minutes === null
+      ? null
+      : {
+          address: first.delivery_address,
+          district: first.delivery_district,
+          fee: first.delivery_fee,
+          minutes: first.delivery_minutes,
+        };
+  return { items, delivery };
+}
+
+export async function setPendingDelivery(
+  db: pg.Pool,
+  scope: DialogScope,
+  since: Date,
+  delivery: Delivery,
+): Promise<boolean> {
+  const result = await db.query(
+    `update orders
+     set delivery_address = $4, delivery_district = $5, delivery_fee = $6, delivery_minutes = $7
+     where customer_id = $1 and restaurant_id = $2 and status = 'pending' and created_at > $3`,
+    [scope.customerId, scope.restaurantId, since, delivery.address, delivery.district, delivery.fee, delivery.minutes],
+  );
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function cancelPendingOrder(db: pg.Pool, scope: DialogScope, since: Date): Promise<string | null> {

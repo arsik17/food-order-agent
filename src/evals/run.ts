@@ -29,6 +29,8 @@ export type EvalOptions = {
   provider: LlmProvider;
   model: ModelId;
   menu: MenuItem[];
+  // the delivery zones of the menu's restaurant
+  districts: string[];
   fixtures: Fixture[];
   // without it the model sees the whole menu
   search?: MenuSearch;
@@ -38,18 +40,24 @@ export type EvalOptions = {
 };
 
 export async function runEval(options: EvalOptions): Promise<CaseResult[]> {
-  const { provider, model, menu, fixtures, search } = options;
+  const { provider, model, menu, districts, fixtures, search } = options;
 
   const extract = async (fixture: Fixture) => {
     if (!search) {
       return {
         shown: menu,
-        outcome: await extractOrder(provider, model, { menu, message: fixture.message, history: fixture.history }),
+        outcome: await extractOrder(provider, model, {
+          menu,
+          districts,
+          message: fixture.message,
+          history: fixture.history,
+        }),
       };
     }
     const selection = await selectMenu(search, "eval", menu, searchQueries(fixture.history, fixture.message, search));
     const outcome = await extractOrder(provider, model, {
       menu,
+      districts,
       message: fixture.message,
       history: fixture.history,
       foundDishes: selection.items,

@@ -49,6 +49,12 @@ const decisionSchema = z.union([
   z.object({ status: z.literal("question") }),
   z.object({ status: z.literal("confirm"), has_question: z.boolean() }),
   z.object({ status: z.literal("cancel") }),
+  z.object({
+    status: z.literal("address"),
+    address: z.string().min(1),
+    district: z.string().min(1),
+    has_question: z.boolean(),
+  }),
 ]) satisfies z.ZodType<Decision>;
 
 const fixtureSchema = z.object({

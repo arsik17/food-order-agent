@@ -18,6 +18,8 @@ export type ExtractionRequest = {
   history?: DialogMessage[];
   // for a large menu: only these dishes are shown to the model, sent with the message
   foundDishes?: MenuItem[];
+  // the restaurant's delivery zones, the only districts an address can get
+  districts: string[];
 };
 
 export async function extractOrder(
@@ -25,10 +27,13 @@ export async function extractOrder(
   model: ModelId,
   request: ExtractionRequest,
 ): Promise<ExtractionOutcome> {
-  const { menu, message, history = [], foundDishes } = request;
+  const { menu, message, history = [], foundDishes, districts } = request;
   // built from the whole menu even when only found dishes are shown: the schema is part of the cached prompt,
   // so a schema that changed with every search would turn the cache off
-  const schema = buildExtractionSchema(menu.map((item) => item.id));
+  const schema = buildExtractionSchema(
+    menu.map((item) => item.id),
+    districts,
+  );
 
   const result = await provider.complete({
     model,

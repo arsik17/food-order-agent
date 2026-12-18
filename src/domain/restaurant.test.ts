@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { isOpen } from "./restaurant.ts";
+import { deliveryTo, isOpen } from "./restaurant.ts";
 
 const almaty = { timezone: "Asia/Almaty", opens_at: "10:00", closes_at: "23:00" };
 // Almaty is UTC+5, so 14:00 there is 09:00 UTC
@@ -35,5 +35,22 @@ describe("isOpen", () => {
 
   test("treats equal hours as open all day", () => {
     assert.equal(isOpen({ ...almaty, opens_at: "00:00", closes_at: "00:00" }, at("21:00")), true);
+  });
+});
+
+describe("deliveryTo", () => {
+  const zones = { delivery_zones: [{ district: "Медеуский", minutes: 45, fee: 500 }] };
+
+  test("takes the fee and time of the district's zone", () => {
+    assert.deepEqual(deliveryTo(zones, "Абая 10", "Медеуский"), {
+      address: "Абая 10",
+      district: "Медеуский",
+      fee: 500,
+      minutes: 45,
+    });
+  });
+
+  test("is null for a district the restaurant does not deliver to", () => {
+    assert.equal(deliveryTo(zones, "Абая 10", "Наурызбайский"), null);
   });
 });

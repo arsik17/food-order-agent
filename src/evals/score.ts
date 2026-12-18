@@ -9,6 +9,8 @@ export type Verdict =
   | "wrong_candidates"
   | "wrong_allergens"
   | "wrong_absent_items"
+  | "wrong_district"
+  | "wrong_address"
   | "missed_question";
 
 export function score(actual: Decision, expected: Decision): Verdict {
@@ -20,6 +22,15 @@ export function score(actual: Decision, expected: Decision): Verdict {
   }
 
   if (actual.status === "cancel" || actual.status === "not_order" || actual.status === "question") return "ok";
+
+  // the district picks the price and time, so it must match exactly. the address is free text,
+  // so only its numbers are compared: a missed house or flat number sends the courier to the wrong door
+  if (actual.status === "address") {
+    if (expected.status !== "address") return "wrong_status";
+    if (expected.district !== actual.district) return "wrong_district";
+    if (!sameLists(numbers(expected.address), numbers(actual.address))) return "wrong_address";
+    return actual.has_question === expected.has_question ? "ok" : "missed_question";
+  }
 
   // each check adds one field to the previous one, so the first check that fails names what went wrong
   if (actual.status === "order") {
@@ -53,6 +64,10 @@ export function score(actual: Decision, expected: Decision): Verdict {
       if (expected.reason !== "unknown_allergy") return "wrong_status";
       return expected.allergies.length === actual.allergies.length ? "ok" : "wrong_allergens";
   }
+}
+
+function numbers(text: string): string[] {
+  return text.match(/\d+/g) ?? [];
 }
 
 function dish(item: RequestedItem): string {

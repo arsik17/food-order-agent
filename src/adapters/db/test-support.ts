@@ -29,3 +29,5 @@ export const item = (id: string, quantity = 1, removed: string[] = []) => ({
 });
 
 export const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
+
+export const delivery = { address: "Абая 10", district: "Медеуский", fee: 500, minutes: 45 };

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { config } from "../src/config.ts";
 import { menuSchema } from "../src/domain/menu.ts";
+import { restaurantInfoSchema } from "../src/domain/restaurant.ts";
 import { createCachedEmbedder } from "../src/evals/cached-embedder.ts";
 import { loadFixtures } from "../src/evals/fixture.ts";
 import { menuSubset } from "../src/evals/menu-subset.ts";
@@ -31,8 +32,8 @@ const { values } = parseArgs({
 });
 
 const MENUS = {
-  small: { menu: "data/menu.json", fixtures: "evals/fixtures" },
-  large: { menu: "data/menu.large.json", fixtures: "evals/fixtures-large" },
+  small: { menu: "data/menu.json", restaurant: "data/restaurant.json", fixtures: "evals/fixtures" },
+  large: { menu: "data/menu.large.json", restaurant: "data/restaurant.large.json", fixtures: "evals/fixtures-large" },
 } as const;
 if (values.menu !== "small" && values.menu !== "large") {
   throw new Error("--menu must be small or large");
@@ -57,6 +58,9 @@ const cache = values.cache === "on";
 
 const fullMenu = menuSchema.parse(JSON.parse(readFileSync(paths.menu, "utf8"))).items;
 const fixtures = loadFixtures(paths.fixtures, fullMenu);
+const districts = restaurantInfoSchema
+  .parse(JSON.parse(readFileSync(paths.restaurant, "utf8")))
+  .delivery_zones.map((zone) => zone.district);
 const menu = values["menu-size"] ? menuSubset(fullMenu, fixtures, Number(values["menu-size"])) : fullMenu;
 const embedder = createCachedEmbedder(
   config.OPENAI_API_KEY ? createOpenAiEmbedder(config.OPENAI_API_KEY) : null,
@@ -86,6 +90,7 @@ for (const model of models as ModelId[]) {
     provider,
     model,
     menu,
+    districts,
     fixtures,
     ...(search && { search }),
     runs,

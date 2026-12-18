@@ -31,7 +31,11 @@ export function createPgOutbox(db: pg.Pool): Outbox {
                   'menu_item_id', i.menu_item_id, 'name', m.name, 'quantity', i.quantity,
                   'unit_price', i.unit_price, 'removed_ingredients', i.removed_ingredients
                 ) order by i.id) as items,
-                sum(i.unit_price * i.quantity)::int as total,
+                json_build_object(
+                  'address', o.delivery_address, 'district', o.delivery_district,
+                  'fee', o.delivery_fee, 'minutes', o.delivery_minutes
+                ) as delivery,
+                (sum(i.unit_price * i.quantity) + o.delivery_fee)::int as total,
                 'KZT' as currency,
                 x.created_at as confirmed_at
          from orders o
