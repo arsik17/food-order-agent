@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import pg from "pg";
+import { createDbPool } from "../src/adapters/db/pool.ts";
 import { config } from "../src/config.ts";
 import { menuSchema } from "../src/domain/menu.ts";
 import { log } from "../src/logger.ts";
@@ -9,7 +9,7 @@ import { embeddingsPath, loadMenuEmbeddings } from "../src/retrieval/menu-embedd
 // the seed sets them only once, so after npm run menu:embed this is how a running database gets them
 const MENUS = ["data/menu.json", "data/menu.large.json"];
 
-const db = new pg.Pool({ connectionString: config.DATABASE_URL });
+const db = createDbPool(config.DATABASE_URL);
 const client = await db.connect();
 try {
   // all dishes or none: a half updated menu would compare vectors of two different texts

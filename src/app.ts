@@ -1,6 +1,7 @@
-import pg from "pg";
+import type pg from "pg";
 import { createPgMenuIndex } from "./adapters/db/menu-repo.ts";
 import { createPgStore } from "./adapters/db/pg-store.ts";
+import { createDbPool } from "./adapters/db/pool.ts";
 import { createPgUpdateLog } from "./adapters/db/update-log.ts";
 import { config } from "./config.ts";
 import { EMBEDDING_MODEL } from "./llm/embeddings.ts";
@@ -16,7 +17,7 @@ const MENU_SEARCH = { k: 20, perPart: 5 };
 
 // the one place where real adapters are put together, for the http server and the polling script alike
 export function createApp(): { db: pg.Pool; deps: Deps; updates: UpdateLog; chats: ChatQueue } {
-  const db = new pg.Pool({ connectionString: config.DATABASE_URL });
+  const db = createDbPool(config.DATABASE_URL);
   const deps: Deps = {
     store: createPgStore(db),
     provider: createProvider(MODELS[config.MODEL].provider),
