@@ -1,0 +1,27 @@
+{
+  "id": "88_order_with_address",
+  "tags": [
+    "address"
+  ],
+  "history": [],
+  "message": "плов и колу на Абая 10, Алмалинский",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}

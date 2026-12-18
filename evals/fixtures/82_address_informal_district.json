@@ -1,0 +1,34 @@
+{
+  "id": "82_address_informal_district",
+  "tags": [
+    "address"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "два плова и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x2, 4800 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 5500 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    },
+    {
+      "role": "customer",
+      "text": "да"
+    },
+    {
+      "role": "bot",
+      "text": "Куда доставить? Напишите адрес и район. Мы доставляем в районы: Алмалинский, Бостандыкский, Медеуский, Ауэзовский, Алатауский."
+    }
+  ],
+  "message": "самал 2 дом 58 кв 7, медеу",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "address",
+    "address": "Самал-2, дом 58, кв 7",
+    "district": "Медеуский",
+    "has_question": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "83_address_without_district",
+  "tags": [
+    "address"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "два плова и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nПлов x2, 4800 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 5500 тг\nВсе верно? Напишите «да», чтобы подтвердить."
+    },
+    {
+      "role": "customer",
+      "text": "да"
+    },
+    {
+      "role": "bot",
+      "text": "Куда доставить? Напишите адрес и район. Мы доставляем в районы: Алмалинский, Бостандыкский, Медеуский, Ауэзовский, Алатауский."
+    }
+  ],
+  "message": "Толе би 45, кв 3",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "address",
+    "address": "Толе би 45, кв 3",
+    "district": "unknown",
+    "has_question": false
+  }
+}
