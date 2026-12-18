@@ -67,13 +67,13 @@ describe("formatReply", () => {
         menu_item_id: "drink_ayran",
         allergens: ["milk"],
         candidates: ["drink_cola"],
-        kept_items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }],
+        kept_items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: ["нут"] }],
       },
       menu,
     );
     assert.equal(
       reply,
-      "В блюде «Айран 0.5» есть молоко. Убрать «Айран 0.5» из заказа? Или напишите, на что заменить, например: Coca-Cola 0.5.\nОстальное оставляю в заказе: Плов x2.",
+      "В блюде «Айран 0.5» есть молоко. Убрать «Айран 0.5» из заказа? Или напишите, на что заменить, например: Coca-Cola 0.5.\nОстальное оставляю в заказе: Плов (без: нут) x2.",
     );
   });
 

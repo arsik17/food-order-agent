@@ -97,7 +97,11 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
         return question;
       }
       const kept = decision.kept_items
-        .map((keptItem) => `${item(keptItem.menu_item_id).name} x${keptItem.quantity}`)
+        .map((keptItem) => {
+          const without =
+            keptItem.removed_ingredients.length > 0 ? ` (без: ${keptItem.removed_ingredients.join(", ")})` : "";
+          return `${item(keptItem.menu_item_id).name}${without} x${keptItem.quantity}`;
+        })
         .join(", ");
       return `${question}\nОстальное оставляю в заказе: ${kept}.`;
     }
