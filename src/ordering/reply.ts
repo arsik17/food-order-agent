@@ -70,6 +70,8 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
       `Итого: ${orderTotal(decision.items, menu)} тг`,
       ...notes,
       "Все верно? Напишите «да», чтобы подтвердить.",
+      // people rarely mention an allergy by themselves, so the summary asks before the order is confirmed
+      "Если у кого-то есть аллергия, напишите, я проверю блюда.",
     ].join("\n");
   }
 
