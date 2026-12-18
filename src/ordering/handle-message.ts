@@ -150,7 +150,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
       orderId: null,
       error: null,
     });
-    const reply = await answerQuestion(deps, scope, menu, history, message.text);
+    const reply = await answerQuestion(deps, scope, info, menu, history, message.text);
     await store.saveMessage(scope, { role: "bot", text: reply });
     return { ok: true, decision, orderId: null, reply };
   }
@@ -280,7 +280,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     // the customer would think the order failed and order again
     let answer: string;
     try {
-      answer = await answerQuestion(deps, scope, menu, history, message.text, reply);
+      answer = await answerQuestion(deps, scope, info, menu, history, message.text, reply);
     } catch (error) {
       log.error("question after the order part failed", error);
       answer = QUESTION_FAILED_REPLY;
@@ -409,12 +409,13 @@ async function searchAndLog(
 async function answerQuestion(
   deps: Deps,
   scope: DialogScope,
+  // already loaded for the message, so the agent does not read it again
+  info: RestaurantInfo,
   menu: MenuItem[],
   history: DialogMessage[],
   text: string,
   alreadyAnswered?: string,
 ): Promise<string> {
-  const info = await deps.store.loadRestaurantInfo(scope.restaurantId);
   const search = deps.menuSearch;
   // a small menu is read whole with get_menu, a large one also gets a search by meaning
   const searchMenu =
