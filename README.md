@@ -4,6 +4,10 @@ A Telegram bot that takes food orders written in free text: Russian, Kazakh, sla
 
 Most of the work went into the eval harness: 74 test conversations on a 16-dish menu and 77 on a 262-dish menu that every model, prompt and search change is measured against, including a separate count of the mistakes that could hurt a customer, plus evals for the agent's answers and for the search alone.
 
+![A conversation with the bot and what happened inside on each message](docs/demo.gif)
+
+A real conversation, run through the bot's code on Claude Haiku 5.5 with the 262-dish menu. The panel on the right shows what the model returned for each message, what the code decided and what the step cost.
+
 ## Results
 
 51 fixtures, 3 runs each, prompt v5, measured on 2026-12-16 with list prices of that day.
