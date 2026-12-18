@@ -1,8 +1,10 @@
 import type pg from "pg";
 import type { Deal, Outbox, OutboxEntry } from "../../crm/types.ts";
 
-// how long a claimed entry stays with one worker. if the worker dies, another one takes the entry after this
-const LEASE = "1 minute";
+// how long a claimed entry stays with one worker. if the worker dies, another one takes the entry after this.
+// it must outlast a whole batch: 10 deals sent one by one with a 10 s timeout each can take 100 s,
+// and a shorter lease would let a second worker take and send the same deal while the first is still busy
+const LEASE = "3 minutes";
 
 export function createPgOutbox(db: pg.Pool): Outbox {
   return {
