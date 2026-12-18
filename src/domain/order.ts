@@ -151,6 +151,13 @@ function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Aller
 }
 
 // in tenge, by the menu prices of right now. the order keeps its own copy of the prices once it is saved
+// more of one dish than this is a catering order: the kitchen has to agree to it on the phone
+export const MAX_PORTIONS = 50;
+
+export function tooManyPortions(items: RequestedItem[]): RequestedItem[] {
+  return items.filter((item) => item.quantity > MAX_PORTIONS);
+}
+
 export function orderTotal(items: RequestedItem[], menu: MenuItem[]): number {
   return items.reduce((sum, requested) => {
     const dish = menu.find((item) => item.id === requested.menu_item_id);

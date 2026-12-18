@@ -8,6 +8,8 @@ export const UNKNOWN_DISTRICT = "unknown";
 export function buildExtractionSchema(menuItemIds: string[], districts: string[]) {
   const itemSchema = z.object({
     menu_item_id: z.enum(menuItemIds),
+    // no upper limit here: a cap in the schema would make the model quietly return a smaller order.
+    // any number reaches the code, which explains the limit to the customer
     quantity: z.number().int().positive(),
     removed_ingredients: z.array(z.string()),
   });

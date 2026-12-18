@@ -1,5 +1,5 @@
 import { allergenName, categoryName, type MenuItem } from "../domain/menu.ts";
-import { type Decision, type OrderNote, orderTotal, type RequestedItem } from "../domain/order.ts";
+import { type Decision, MAX_PORTIONS, type OrderNote, orderTotal, type RequestedItem } from "../domain/order.ts";
 import type { Delivery, RestaurantInfo } from "../domain/restaurant.ts";
 
 export const WELCOME_REPLY =
@@ -34,6 +34,15 @@ function districtList(info: Pick<RestaurantInfo, "delivery_zones">): string {
 
 export function closedReply(info: { opens_at: string; closes_at: string }): string {
   return `Сейчас ресторан закрыт, мы работаем с ${info.opens_at} до ${info.closes_at}. Напишите, пожалуйста, в это время, и я приму заказ.`;
+}
+
+export function tooManyPortionsReply(items: RequestedItem[], menu: MenuItem[], phone: string): string {
+  const dishes = items
+    .map(
+      (item) => `«${menu.find((dish) => dish.id === item.menu_item_id)?.name ?? item.menu_item_id}» x${item.quantity}`,
+    )
+    .join(", ");
+  return `Через бота можно заказать до ${MAX_PORTIONS} порций одного блюда, а у вас ${dishes}. Для большого заказа позвоните, пожалуйста, в ресторан: ${phone}.`;
 }
 
 // the current items are listed, so the next message can add to them instead of starting over

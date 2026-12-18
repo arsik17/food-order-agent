@@ -162,6 +162,16 @@ describe("setPendingDelivery", () => {
   });
 });
 
+describe("order_items table", () => {
+  test("refuses more than 50 of one dish, like the code", async () => {
+    const scope = await newScope(db);
+    await assert.rejects(
+      saveOrder(db, { ...scope, delivery, rawMessage: "плов", items: [item("plov", 51)] }),
+      /order_items_quantity_max/,
+    );
+  });
+});
+
 describe("orders table", () => {
   test("refuses to confirm an order without an address", async () => {
     const scope = await newScope(db);

@@ -796,6 +796,24 @@ describe("handleMessage", () => {
     assert.deepEqual(logs, []);
   });
 
+  test("does not save more than 50 of one dish and points to the phone", async () => {
+    const { store, saved, resolved } = fakeStore({ pendingOrderId: "order-7" });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 100, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(saved, []);
+    assert.deepEqual(resolved, ["cancelled"]);
+    assert.match(result.reply, /до 50 порций одного блюда, а у вас «Плов» x100/);
+    assert.match(result.reply, /\+7 700 000 00 00/);
+  });
+
   test("stops a chat after its messages for the day, without calling the model", async () => {
     const { store, messages, logs } = fakeStore({ messagesToday: 60 });
     const provider = fakeProvider("{}");

@@ -3,7 +3,7 @@ import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { type Decision, decideOrder, orderTotal } from "../domain/order.ts";
+import { type Decision, decideOrder, orderTotal, tooManyPortions } from "../domain/order.ts";
 import { type Delivery, deliveryTo, isOpen, type RestaurantInfo } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import { LlmCallError } from "../llm/call.ts";
@@ -27,6 +27,7 @@ import {
   TOO_LONG_REPLY,
   TOO_MANY_MESSAGES_REPLY,
   TOO_MANY_TODAY_REPLY,
+  tooManyPortionsReply,
   unavailableReply,
   unknownDistrictReply,
 } from "./reply.ts";
@@ -147,6 +148,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     if (!isOpen(info, (deps.now ?? (() => new Date()))())) {
       await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
       const reply = closedReply(info);
+      await store.saveMessage(scope, { role: "bot", text: reply });
+      return { ok: true, decision, orderId: null, reply };
+    }
+    if (decision.status === "order" && tooManyPortions(decision.items).length > 0) {
+      await store.cancelPendingOrder(scope, since);
+      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      const reply = tooManyPortionsReply(tooManyPortions(decision.items), menu, info.phone);
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
     }
