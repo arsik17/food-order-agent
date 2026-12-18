@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cleanText } from "../clean-text.ts";
 import type { IncomingUpdate, Messenger } from "../messaging/messenger.ts";
 
 // only the fields we use. stickers, photos and edited messages come without text and are skipped
@@ -54,7 +55,7 @@ export function splitMessage(text: string, limit = MAX_MESSAGE_LENGTH): string[]
 
 export function parseUpdate(body: unknown): IncomingUpdate {
   const update = updateSchema.parse(body);
-  const text = update.message?.text?.trim();
+  const text = cleanText(update.message?.text ?? "");
   return {
     updateId: update.update_id,
     // a customer is one chat. in a group every member would share one customer and could confirm,

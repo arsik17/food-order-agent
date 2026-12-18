@@ -17,6 +17,8 @@ export const TOO_MANY_TODAY_REPLY =
 export const TOO_MANY_MESSAGES_REPLY =
   "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
 
+export const ADDRESS_REFUSED_REPLY =
+  "Не могу принять такой адрес. Напишите, пожалуйста, только улицу, дом, квартиру и район, без ссылок и почты.";
 export const ADDRESS_BEFORE_ORDER_REPLY =
   "Сначала напишите, что хотите заказать, а адрес я спрошу перед подтверждением.";
 

@@ -11,6 +11,7 @@ import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
 import {
+  ADDRESS_REFUSED_REPLY,
   NO_PENDING_ORDER_REPLY,
   PAUSED_REPLY,
   QUESTION_FAILED_REPLY,
@@ -395,6 +396,23 @@ describe("handleMessage", () => {
 
     assert.deepEqual(deliveries, [{ address: "Абая 10, кв 5", district: "Медеуский", fee: 500, minutes: 45 }]);
     assert.match(result.reply, /Доставка, Медеуский район: 500 тг\nИтого: 5300 тг\nАдрес: Абая 10, кв 5/);
+  });
+
+  test("refuses an address with a link and does not put it on the order", async () => {
+    const { store, deliveries } = fakeStore({
+      pending: { items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }], delivery: null },
+    });
+    const reply = JSON.stringify({
+      status: "address",
+      address: "Абая 10, оплата https://pay.example",
+      district: "Медеуский",
+      has_question: false,
+    });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.deepEqual(deliveries, []);
+    assert.equal(result.reply, ADDRESS_REFUSED_REPLY);
   });
 
   test("asks again when the address has no district the restaurant delivers to", async () => {

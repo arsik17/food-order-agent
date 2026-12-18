@@ -154,4 +154,36 @@ describe("extractOrder", () => {
     });
     assert.ok(outcome.ok);
   });
+
+  test("cleans invisible characters out of the free text fields", async () => {
+    const answer = JSON.stringify({
+      status: "address",
+      address: "Абая\u200b 10\u202e",
+      district: "Медеуский",
+      has_question: false,
+    });
+    const outcome = await extractOrder(provider(answer), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "x",
+    });
+    assert.ok(outcome.ok && outcome.extraction.status === "address");
+    assert.equal(outcome.ok && outcome.extraction.status === "address" && outcome.extraction.address, "Абая 10");
+  });
+
+  test("fails the whole answer when an allergy is too long, instead of forgetting it", async () => {
+    const answer = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 1, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: ["к".repeat(150)],
+      has_question: false,
+    });
+    const outcome = await extractOrder(provider(answer), "claude-haiku-5-5", {
+      menu,
+      districts: ["Медеуский"],
+      message: "x",
+    });
+    assert.equal(outcome.ok, false);
+  });
 });

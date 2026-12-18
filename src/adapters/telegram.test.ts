@@ -16,6 +16,22 @@ describe("parseUpdate", () => {
     assert.deepEqual(parseUpdate(update), { updateId: 8, message: null });
   });
 
+  test("cleans invisible characters out of the text", () => {
+    const update = {
+      update_id: 11,
+      message: { message_id: 4, chat: { id: 42, type: "private" }, text: "пл\u200bов\u202e" },
+    };
+    assert.deepEqual(parseUpdate(update), { updateId: 11, message: { chatId: 42, text: "плов" } });
+  });
+
+  test("skips a message that is only invisible characters", () => {
+    const update = {
+      update_id: 12,
+      message: { message_id: 5, chat: { id: 42, type: "private" }, text: "\u200b\u200b" },
+    };
+    assert.deepEqual(parseUpdate(update), { updateId: 12, message: null });
+  });
+
   test("skips a message from a group chat", () => {
     const update = { update_id: 10, message: { message_id: 3, chat: { id: -100, type: "group" }, text: "да" } };
     assert.deepEqual(parseUpdate(update), { updateId: 10, message: null });

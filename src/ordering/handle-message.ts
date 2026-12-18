@@ -1,6 +1,7 @@
 import { buildAgentSystem } from "../agent/prompt.ts";
 import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
+import { isAcceptableAddress } from "../clean-text.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder, orderTotal, tooManyPortions } from "../domain/order.ts";
@@ -14,6 +15,7 @@ import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, type SearchQuery, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
   ADDRESS_BEFORE_ORDER_REPLY,
+  ADDRESS_REFUSED_REPLY,
   ALLERGY_QUESTION,
   askAddressReply,
   belowMinimumReply,
@@ -224,7 +226,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
       }
     } else if (decision.status === "address") {
       pending = await store.loadPendingOrder(scope, since);
-      delivery = deliveryTo(info, decision.address, decision.district);
+      delivery = isAcceptableAddress(decision.address) ? deliveryTo(info, decision.address, decision.district) : null;
       if (pending && delivery) {
         await store.setPendingDelivery(scope, since, delivery);
       }
@@ -254,6 +256,8 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     reply = NO_PENDING_ORDER_REPLY;
   } else if (needsAddress) {
     reply = askAddressReply(info);
+  } else if (decision.status === "address" && !isAcceptableAddress(decision.address)) {
+    reply = ADDRESS_REFUSED_REPLY;
   } else if (decision.status === "address") {
     reply = addressReply(pending, delivery, menu, info);
   } else {

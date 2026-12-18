@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cleanText } from "../clean-text.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
 import { failedLlmCall, LlmCallError, toLlmCall } from "../llm/call.ts";
@@ -73,5 +74,38 @@ export async function extractOrder(
     return { ok: false, error: z.prettifyError(parsed.error), call };
   }
 
-  return { ok: true, extraction: parsed.data, call };
+  const extraction = cleanFreeText(parsed.data);
+  if (!extraction) {
+    return { ok: false, error: "a free text field is empty or too long after cleaning", call };
+  }
+  return { ok: true, extraction, call };
+}
+
+// the schema closes dishes and districts with lists of values; these fields are the free text left.
+// one that is empty or too long fails the whole answer: dropping only an allergy would forget it
+const MAX_FREE_TEXT_LENGTH = 100;
+
+function cleanFreeText(extraction: Extraction): Extraction | null {
+  const cleanList = (values: string[]) => {
+    const cleaned = values.map(cleanText);
+    return cleaned.every((value) => value.length > 0 && value.length <= MAX_FREE_TEXT_LENGTH) ? cleaned : null;
+  };
+  let result: Extraction = extraction;
+  if ("other_allergies" in result) {
+    const otherAllergies = cleanList(result.other_allergies);
+    if (!otherAllergies) return null;
+    result = { ...result, other_allergies: otherAllergies };
+  }
+  if (result.status === "not_in_menu") {
+    const absentItems = cleanList(result.absent_items);
+    if (!absentItems) return null;
+    result = { ...result, absent_items: absentItems };
+  }
+  // the address gets its own length and link check in the service, which can ask for it again
+  if (result.status === "address") {
+    const address = cleanText(result.address);
+    if (!address) return null;
+    result = { ...result, address };
+  }
+  return result;
 }
