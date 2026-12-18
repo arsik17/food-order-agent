@@ -19,8 +19,13 @@ services:
       # a public bot needs a ceiling on what the models may cost per day, in dollars
       - key: DAILY_BUDGET_USD
         value: "1"
+      # confirmed orders go to the demo crm, an edge function in the same supabase project
       - key: RUN_CRM_WORKER
-        value: "false"
+        value: "true"
+      - key: CRM_WEBHOOK_URL
+        sync: false
+      - key: CRM_WEBHOOK_SECRET
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: ANTHROPIC_API_KEY
