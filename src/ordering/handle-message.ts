@@ -117,7 +117,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const info = await store.loadRestaurantInfo(scope.restaurantId);
   const districts = info.delivery_zones.map((zone) => zone.district);
   const shown = await menuForModel(deps, scope, menu, history, message.text);
-  const outcome = await withFallback(deps, "extract_order", (provider, model) =>
+  const outcome = await withFallback(deps, scope, "extract_order", (provider, model) =>
     extractOrder(provider, model, {
       menu,
       districts,
@@ -127,7 +127,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     }),
   );
   if (!outcome.ok) {
-    await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: outcome.error });
+    await store.logLlmCall({
+      customerId: scope.customerId,
+      call: outcome.call,
+      purpose: "extract_order",
+      orderId: null,
+      error: outcome.error,
+    });
     await store.saveMessage(scope, { role: "bot", text: FAILED_REPLY });
     return { ok: false, error: outcome.error, reply: FAILED_REPLY };
   }
@@ -137,7 +143,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   // a question, a greeting or thanks changes nothing in the order: the pending one keeps waiting for its "yes".
   // the agent answers them, because it sees the conversation and a fixed text cannot fit every moment of it
   if (decision.status === "question" || decision.status === "not_order") {
-    await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+    await store.logLlmCall({
+      customerId: scope.customerId,
+      call: outcome.call,
+      purpose: "extract_order",
+      orderId: null,
+      error: null,
+    });
     const reply = await answerQuestion(deps, scope, menu, history, message.text);
     await store.saveMessage(scope, { role: "bot", text: reply });
     return { ok: true, decision, orderId: null, reply };
@@ -146,14 +158,26 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   // an order outside opening hours would reach the crm at night, so it is neither saved nor confirmed
   if (decision.status === "order" || decision.status === "confirm") {
     if (!isOpen(info, (deps.now ?? (() => new Date()))())) {
-      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      await store.logLlmCall({
+        customerId: scope.customerId,
+        call: outcome.call,
+        purpose: "extract_order",
+        orderId: null,
+        error: null,
+      });
       const reply = closedReply(info);
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
     }
     if (decision.status === "order" && tooManyPortions(decision.items).length > 0) {
       await store.cancelPendingOrder(scope, since);
-      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      await store.logLlmCall({
+        customerId: scope.customerId,
+        call: outcome.call,
+        purpose: "extract_order",
+        orderId: null,
+        error: null,
+      });
       const reply = tooManyPortionsReply(tooManyPortions(decision.items), menu, info.phone);
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
@@ -162,7 +186,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     // the order shown before it no longer matches what the customer wants, so it is cancelled
     if (decision.status === "order" && orderTotal(decision.items, menu) < info.min_order) {
       await store.cancelPendingOrder(scope, since);
-      await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId: null, error: null });
+      await store.logLlmCall({
+        customerId: scope.customerId,
+        call: outcome.call,
+        purpose: "extract_order",
+        orderId: null,
+        error: null,
+      });
       const reply = belowMinimumReply(decision.items, menu, info.min_order);
       await store.saveMessage(scope, { role: "bot", text: reply });
       return { ok: true, decision, orderId: null, reply };
@@ -207,7 +237,13 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     }
   } finally {
     // the call is paid even if saving the order failed
-    await store.logLlmCall({ call: outcome.call, purpose: "extract_order", orderId, error: null });
+    await store.logLlmCall({
+      customerId: scope.customerId,
+      call: outcome.call,
+      purpose: "extract_order",
+      orderId,
+      error: null,
+    });
   }
 
   const needsAddress = decision.status === "confirm" && pending !== null && pending.delivery === null;
@@ -275,13 +311,14 @@ function addressReply(
 // a bad answer is a normal result that comes back as ok: false and is not retried with another model
 async function withFallback<T>(
   deps: Deps,
+  scope: DialogScope,
   purpose: LlmCallLog["purpose"],
   call: (provider: LlmProvider, model: ModelId) => Promise<T>,
 ): Promise<T> {
   try {
     return await call(deps.provider, deps.model);
   } catch (error) {
-    await logFailedCalls(deps, purpose, error);
+    await logFailedCalls(deps, scope, purpose, error);
     if (!deps.fallback) {
       throw error;
     }
@@ -289,20 +326,31 @@ async function withFallback<T>(
     try {
       return await call(deps.fallback.provider, deps.fallback.model);
     } catch (fallbackError) {
-      await logFailedCalls(deps, purpose, fallbackError);
+      await logFailedCalls(deps, scope, purpose, fallbackError);
       throw fallbackError;
     }
   }
 }
 
 // a failed attempt is logged too: its time is real, and an agent may have paid for steps before it failed
-async function logFailedCalls(deps: Deps, purpose: LlmCallLog["purpose"], error: unknown): Promise<void> {
+async function logFailedCalls(
+  deps: Deps,
+  scope: DialogScope,
+  purpose: LlmCallLog["purpose"],
+  error: unknown,
+): Promise<void> {
   if (!(error instanceof LlmCallError)) {
     return;
   }
   for (const call of error.calls) {
     const failed = call === error.calls.at(-1);
-    await deps.store.logLlmCall({ call, purpose, orderId: null, error: failed ? error.message : null });
+    await deps.store.logLlmCall({
+      customerId: scope.customerId,
+      call,
+      purpose,
+      orderId: null,
+      error: failed ? error.message : null,
+    });
   }
 }
 
@@ -337,6 +385,7 @@ async function searchAndLog(
   const selection = await selectMenu(search, scope.restaurantId, menu, queries);
   if (selection.embedding) {
     await deps.store.logLlmCall({
+      customerId: scope.customerId,
       call: {
         provider: search.embedder.provider,
         model: EMBEDDING_MODEL,
@@ -372,7 +421,7 @@ async function answerQuestion(
     search && menu.length > FULL_MENU_LIMIT
       ? (query: string) => searchAndLog(deps, search, scope, menu, searchQueries([], query, search))
       : undefined;
-  const run = await withFallback(deps, "answer_question", (provider, model) =>
+  const run = await withFallback(deps, scope, "answer_question", (provider, model) =>
     runAgent({
       provider,
       model,
@@ -385,7 +434,13 @@ async function answerQuestion(
     }),
   );
   for (const call of run.calls) {
-    await deps.store.logLlmCall({ call, purpose: "answer_question", orderId: null, error: null });
+    await deps.store.logLlmCall({
+      customerId: scope.customerId,
+      call,
+      purpose: "answer_question",
+      orderId: null,
+      error: null,
+    });
   }
   return run.reply;
 }

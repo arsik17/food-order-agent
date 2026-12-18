@@ -40,6 +40,8 @@ export type ConfirmedOrder = {
 
 export type LlmCallLog = {
   call: LlmCall;
+  // the customer the call served, null for calls outside a chat, like evals
+  customerId: string | null;
   purpose: "extract_order" | "answer_question" | "search_menu";
   // null when the call did not end in a saved order
   orderId: string | null;

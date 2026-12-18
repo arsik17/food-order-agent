@@ -142,6 +142,7 @@ describe("handleMessage", () => {
     assert.equal(saved[0]?.rawMessage, "две маргариты");
     assert.equal(logs[0]?.orderId, "order-1");
     assert.equal(logs[0]?.error, null);
+    assert.equal(logs[0]?.customerId, "customer-1");
   });
 
   test("says what changed in the order shown before", async () => {

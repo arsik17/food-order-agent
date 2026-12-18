@@ -68,9 +68,34 @@ describe("model spend", () => {
       costUsd: 0.000005,
       response: "{}",
     };
-    await logLlmCall(db, { call, purpose: "extract_order", orderId: null, error: null });
-    await logLlmCall(db, { call, purpose: "answer_question", orderId: null, error: null });
+    await logLlmCall(db, { call, customerId: null, purpose: "extract_order", orderId: null, error: null });
+    await logLlmCall(db, { call, customerId: null, purpose: "answer_question", orderId: null, error: null });
     assert.ok(Math.abs((await costSince(db, minutesAgo(1))) - before - 0.00001) < 1e-9);
+  });
+
+  test("keeps the customer a call served, so a chat's calls can be found", async () => {
+    const scope = await newScope(db);
+    const call = {
+      provider: "anthropic" as const,
+      model: "claude-haiku-5-5" as const,
+      promptVersion: "test",
+      inputTokens: 1,
+      outputTokens: 1,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+      latencyMs: 1,
+      costUsd: 0,
+      response: "{}",
+    };
+    await logLlmCall(db, {
+      call,
+      customerId: scope.customerId,
+      purpose: "answer_question",
+      orderId: null,
+      error: null,
+    });
+    const { rows } = await db.query("select purpose from llm_calls where customer_id = $1", [scope.customerId]);
+    assert.deepEqual(rows, [{ purpose: "answer_question" }]);
   });
 });
 
