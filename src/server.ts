@@ -12,8 +12,11 @@ import { log } from "./logger.ts";
 import { handleMessage, UnknownRestaurantError } from "./ordering/handle-message.ts";
 
 const MAX_BODY_BYTES = 16 * 1024;
-// a request stuck on a slow model call should not keep a stopping server alive for long
-const SHUTDOWN_TIMEOUT_MS = 10_000;
+// a message is usually handled in a few seconds, but a stalled provider, its retry and the fallback model
+// can take close to two minutes. the update is already marked seen, so a message cut off here is lost.
+// render waits maxShutdownDelaySeconds (render.yaml) before it kills the process; this stays under it.
+// locally a second Ctrl+C stops at once
+const SHUTDOWN_TIMEOUT_MS = 110_000;
 
 const messageBodySchema = z.object({
   restaurant_id: z.string().min(1),
