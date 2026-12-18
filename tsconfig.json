@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "evals"]
+  "include": ["src", "scripts", "evals", "supabase/functions/**/handler*.ts"]
 }
