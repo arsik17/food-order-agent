@@ -36,6 +36,8 @@ export function closedReply(info: { opens_at: string; closes_at: string }): stri
   return `Сейчас ресторан закрыт, мы работаем с ${info.opens_at} до ${info.closes_at}. Напишите, пожалуйста, в это время, и я приму заказ.`;
 }
 
+const MAX_LISTED_CANDIDATES = 6;
+
 export function tooManyPortionsReply(items: RequestedItem[], menu: MenuItem[], phone: string): string {
   const dishes = items
     .map(
@@ -161,6 +163,11 @@ export function formatReply(decision: Decision, menu: MenuItem[], delivery: Deli
 
   switch (decision.reason) {
     case "ambiguous_item": {
+      // "роллы" on a large menu matches about twenty dishes, and a list that long is not read
+      if (decision.candidates.length > MAX_LISTED_CANDIDATES) {
+        const names = decision.candidates.slice(0, MAX_LISTED_CANDIDATES - 1).map((id) => item(id).name);
+        return `Уточните, пожалуйста, какое блюдо. Например: ${orList(names)}. Всего подходит ${decision.candidates.length}, напишите название или спросите, что есть.`;
+      }
       const groups = Map.groupBy(decision.candidates.map(item), (candidate) => candidate.category);
       if (groups.size === 1) {
         return `Уточните, пожалуйста, какое блюдо: ${orList(decision.candidates.map((id) => item(id).name))}?`;

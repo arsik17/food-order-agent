@@ -7,6 +7,19 @@ import { changeLines, formatReply } from "./reply.ts";
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 
 describe("formatReply", () => {
+  test("names a few dishes and how many match when a request matches many", () => {
+    const candidates = menu.filter((item) => item.category !== "drinks").map((item) => item.id);
+    const reply = formatReply({ status: "clarify", reason: "ambiguous_item", candidates }, menu);
+    const names = candidates.slice(0, 5).map((id) => menu.find((item) => item.id === id)?.name);
+    assert.ok(candidates.length > 6);
+    assert.ok(reply.startsWith("Уточните, пожалуйста, какое блюдо. Например: "), reply);
+    assert.ok(
+      names.every((name) => name && reply.includes(name)),
+      reply,
+    );
+    assert.ok(reply.includes(`Всего подходит ${candidates.length}`), reply);
+  });
+
   test("lists order lines with total and notes", () => {
     const reply = formatReply(
       {
