@@ -169,7 +169,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   // then the question gets its answer in the same reply
   const asksToo = "has_question" in outcome.extraction && outcome.extraction.has_question;
   if (asksToo && !nothingToResolve && unavailable.length === 0) {
-    reply = `${reply}\n\n${await answerQuestion(deps, scope, menu, history, message.text)}`;
+    reply = `${reply}\n\n${await answerQuestion(deps, scope, menu, history, message.text, reply)}`;
   }
   await store.saveMessage(scope, { role: "bot", text: reply });
 
@@ -247,6 +247,7 @@ async function answerQuestion(
   menu: MenuItem[],
   history: DialogMessage[],
   text: string,
+  alreadyAnswered?: string,
 ): Promise<string> {
   const info = await deps.store.loadRestaurantInfo(scope.restaurantId);
   const search = deps.menuSearch;
@@ -262,6 +263,7 @@ async function answerQuestion(
       system: buildAgentSystem(info.name),
       history,
       question: text,
+      ...(alreadyAnswered && { alreadyAnswered }),
       tools: createTools(deps.store, scope, searchMenu ? { searchMenu } : {}),
       maxSteps: AGENT_MAX_STEPS,
     }),

@@ -18,6 +18,9 @@ export type AgentOptions = {
   system: string;
   history: DialogMessage[];
   question: string;
+  // what the bot already answered to the order part of the same message. without it the agent once told
+  // a customer to ask for "no onion" in the order, right under a summary that had already left the onion out
+  alreadyAnswered?: string;
   tools: AgentTool[];
   // the most model calls one question may take, so a model stuck in a loop cannot spend money forever
   maxSteps: number;
@@ -32,7 +35,12 @@ export type AgentRun = {
 };
 
 export async function runAgent(options: AgentOptions): Promise<AgentRun> {
-  const messages: ChatMessage[] = [{ role: "user", content: buildUserContent(options.history, options.question) }];
+  const handled = options.alreadyAnswered
+    ? `\n\nThe bot has already answered the order part of this message with:\n${options.alreadyAnswered}\nAnswer only the rest.`
+    : "";
+  const messages: ChatMessage[] = [
+    { role: "user", content: `${buildUserContent(options.history, options.question)}${handled}` },
+  ];
   const calls: LlmCall[] = [];
   const toolCalls: AgentRun["toolCalls"] = [];
 

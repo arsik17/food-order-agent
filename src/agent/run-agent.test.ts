@@ -107,6 +107,14 @@ describe("runAgent", () => {
     assert.match(first.content, /Медеуский/);
   });
 
+  test("tells the model what the bot already answered to the order part", async () => {
+    const provider = scriptedProvider([{ text: "ok" }]);
+    await runAgent({ ...options(provider), alreadyAnswered: "Ваш заказ: Плов x1" });
+    const first = provider.requests[0]?.messages[0];
+    assert.ok(first?.role === "user");
+    assert.match(first.content, /already answered the order part[\s\S]*Ваш заказ: Плов x1/);
+  });
+
   test("gives every call a short timeout, so a stalled provider does not keep the customer waiting", async () => {
     const provider = scriptedProvider([{ text: "ok" }]);
     await runAgent(options(provider));
