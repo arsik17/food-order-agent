@@ -283,3 +283,6 @@ Rules are cheap and give the same result every time, but they miss a wrong claim
 - The district comes from what the customer writes, and its zone sets the delivery fee. A customer can name a free district for an address in a paid one. A real deployment needs geocoding of the address, or an operator who checks the district before the courier goes.
 - An order and an address in one message, like "плов на Абая 10", keep the order and drop the address: the bot asks for it again before confirming.
 - The menu search runs on every message, also on a plain "да" or an address, where no dish is needed. That is an embeddings call and up to half a second for nothing. The search gets 3 s and no retry; when it stalls, the whole menu is sent instead.
+- `processed_updates` keeps every Telegram update id forever. Telegram resends an update for at most a day, so a job that deletes older rows is safe, but there is none yet.
+- The HTTP server (`src/server.ts`: the webhook secret check, the body size limit, shutdown) has no tests of its own; it is checked by hand and through the parts it calls.
+- The CRM signature covers the body but has no timestamp. A copied request is still kept once, because the demo CRM keys deals by the signed `order_id`, but a CRM that counts requests would see it twice.
