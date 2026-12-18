@@ -1,8 +1,10 @@
+import { z } from "zod";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { buildUserContent } from "../extraction/prompt.ts";
 import { failedLlmCall, LlmCallError, toLlmCall } from "../llm/call.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { ChatMessage, CompletionResult, LlmCall, LlmProvider, ToolResult } from "../llm/types.ts";
+import { log } from "../logger.ts";
 import { AGENT_PROMPT_VERSION } from "./prompt.ts";
 import type { AgentTool } from "./tools.ts";
 
@@ -92,9 +94,17 @@ export async function runAgent(options: AgentOptions): Promise<AgentRun> {
         toolCalls.push({ name: tool.name, isError: false });
         results.push({ callId: call.id, content });
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
+        // a wrong input is the model's to fix, so it sees what was wrong. anything else, like a database
+        // error, stays in the log: the model could repeat its text to the customer
+        const content =
+          error instanceof z.ZodError
+            ? `wrong input: ${z.prettifyError(error)}`
+            : `${tool.name} is not available right now`;
+        if (!(error instanceof z.ZodError)) {
+          log.error("agent tool failed", error, { tool: tool.name });
+        }
         toolCalls.push({ name: tool.name, isError: true });
-        results.push({ callId: call.id, content: message, isError: true });
+        results.push({ callId: call.id, content, isError: true });
       }
     }
     messages.push({ role: "tool", results });

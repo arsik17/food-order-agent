@@ -146,14 +146,30 @@ describe("runAgent", () => {
     assert.ok(last?.role === "tool" && last.results[0]?.isError === true);
   });
 
-  test("gives a failed tool back to the model as an error", async () => {
+  test("gives a failed tool back to the model as an error, without the internal message", async (t) => {
+    const logged = t.mock.method(console, "error", () => {});
     const broken = fakeTool("get_restaurant_info", async () => {
-      throw new Error("db is down");
+      throw new Error('relation "restaurants" does not exist');
     });
     const provider = scriptedProvider([callTool("get_restaurant_info"), { text: "Сейчас не могу проверить." }]);
     const run = await runAgent(options(provider, { tools: [broken] }));
     assert.equal(run.reply, "Сейчас не могу проверить.");
     assert.deepEqual(run.toolCalls, [{ name: "get_restaurant_info", isError: true }]);
+    const toolMessage = JSON.stringify(provider.requests[1]?.messages.at(-1));
+    assert.ok(!toolMessage.includes("relation"), toolMessage);
+    assert.ok(toolMessage.includes("not available right now"), toolMessage);
+    assert.equal(logged.mock.callCount(), 1);
+  });
+
+  test("tells the model what was wrong with its input", async () => {
+    const strict = fakeTool("get_menu", async (input) => {
+      z.object({ category: z.string() }).parse(input);
+      return "[]";
+    });
+    const provider = scriptedProvider([callTool("get_menu", { category: 5 }), { text: "ok" }]);
+    await runAgent(options(provider, { tools: [strict] }));
+    const toolMessage = JSON.stringify(provider.requests[1]?.messages.at(-1));
+    assert.ok(toolMessage.includes("wrong input"), toolMessage);
   });
 
   test("runs every tool the model asks for in one turn", async () => {
