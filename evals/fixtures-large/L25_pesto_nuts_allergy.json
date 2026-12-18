@@ -18,14 +18,9 @@
       "nuts"
     ],
     "candidates": [
-      "big_pizza_cheese_chicken",
-      "big_pizza_bbq_chicken",
       "big_pizza_teriyaki_chicken",
-      "big_pizza_chicken_ranch",
-      "big_pizza_chicken_mushroom",
-      "big_pizza_julienne",
       "big_pizza_caesar",
-      "big_pizza_sweet_chili"
+      "big_pizza_cheese_chicken"
     ],
     "kept_items": [
       {

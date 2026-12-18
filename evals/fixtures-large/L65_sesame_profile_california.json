@@ -19,12 +19,9 @@
       "sesame"
     ],
     "candidates": [
-      "big_roll_california_salmon",
-      "big_roll_california_baked",
-      "big_roll_green_dragon",
       "big_roll_alaska",
-      "big_roll_vegetable",
-      "big_roll_futomaki"
+      "big_roll_futomaki",
+      "big_roll_california_baked"
     ],
     "kept_items": []
   }
