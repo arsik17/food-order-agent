@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
-import { cancelPendingOrder, confirmPendingOrder, lastConfirmedAt, saveOrder } from "./order-repo.ts";
+import { cancelPendingOrder, confirmPendingOrder, lastConfirmedAt, loadPendingItems, saveOrder } from "./order-repo.ts";
 import { item, minutesAgo, newScope, testDb } from "./test-support.ts";
 
 const db = testDb();
@@ -108,6 +108,22 @@ describe("cancelPendingOrder", () => {
     const row = await orderRow(id);
     assert.equal(row?.status, "cancelled");
     assert.equal(row?.queued, false);
+  });
+});
+
+describe("loadPendingItems", () => {
+  test("returns the items of the order waiting for a yes", async () => {
+    const scope = await newScope(db);
+    await saveOrder(db, { ...scope, rawMessage: "плов", items: [item("plov", 2, ["нут"]), item("drink_cola")] });
+    assert.deepEqual(await loadPendingItems(db, scope, minutesAgo(30)), [item("plov", 2, ["нут"]), item("drink_cola")]);
+  });
+
+  test("returns null when nothing is pending", async () => {
+    const scope = await newScope(db);
+    const id = await saveOrder(db, { ...scope, rawMessage: "плов", items: [item("plov")] });
+    await cancelPendingOrder(db, scope, minutesAgo(30));
+    assert.ok(id);
+    assert.equal(await loadPendingItems(db, scope, minutesAgo(30)), null);
   });
 });
 

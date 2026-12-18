@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { menuSchema } from "../domain/menu.ts";
-import { formatReply } from "./reply.ts";
+import { changeLines, formatReply } from "./reply.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
 
@@ -99,5 +99,36 @@ describe("formatReply", () => {
     assert.throws(() =>
       formatReply({ status: "clarify", reason: "ambiguous_item", candidates: ["nope", "plov"] }, menu),
     );
+  });
+});
+
+describe("changeLines", () => {
+  const item = (id: string, quantity = 1, removed: string[] = []) => ({
+    menu_item_id: id,
+    quantity,
+    removed_ingredients: removed,
+  });
+
+  test("names a removed ingredient, so the change is not silent", () => {
+    assert.deepEqual(
+      changeLines(
+        [item("pizza_chicken_bbq"), item("drink_cola")],
+        [item("pizza_chicken_bbq", 1, ["красный лук"]), item("drink_cola")],
+        menu,
+      ),
+      ["Убрал из «Барбекю с курицей»: красный лук."],
+    );
+  });
+
+  test("names added and removed dishes and a new quantity", () => {
+    assert.deepEqual(changeLines([item("plov"), item("drink_cola")], [item("plov", 2), item("salad_caesar")], menu), [
+      "«Плов»: теперь x2 вместо x1.",
+      "Убрал «Coca-Cola 0.5».",
+      "Добавил «Цезарь с курицей» x1.",
+    ]);
+  });
+
+  test("says nothing when the order is the same", () => {
+    assert.deepEqual(changeLines([item("plov")], [item("plov")], menu), []);
   });
 });

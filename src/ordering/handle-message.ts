@@ -3,7 +3,7 @@ import { runAgent } from "../agent/run-agent.ts";
 import { createTools } from "../agent/tools.ts";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { type Decision, decideOrder, orderTotal } from "../domain/order.ts";
+import { type Decision, decideOrder, orderTotal, type RequestedItem } from "../domain/order.ts";
 import { isOpen } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
@@ -14,6 +14,7 @@ import { type MenuSearch, type SearchQuery, searchQueries, selectMenu } from "..
 import {
   ALLERGY_QUESTION,
   belowMinimumReply,
+  changeLines,
   closedReply,
   FAILED_REPLY,
   formatReply,
@@ -142,8 +143,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
 
   let orderId: string | null = null;
   let unavailable: string[] = [];
+  let shownBefore: RequestedItem[] | null = null;
   try {
     if (decision.status === "order") {
+      shownBefore = await store.loadPendingItems(scope, since);
       orderId = await store.saveOrder({ ...scope, rawMessage: message.text, items: decision.items });
     } else if (decision.status === "confirm") {
       const confirmed = await store.confirmPendingOrder(scope, since);
@@ -165,6 +168,12 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   let reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
   if (unavailable.length > 0) {
     reply = unavailableReply(unavailable);
+  }
+  if (decision.status === "order" && shownBefore) {
+    const changes = changeLines(shownBefore, decision.items, menu);
+    if (changes.length > 0) {
+      reply = `${changes.join("\n")}\n\n${reply}`;
+    }
   }
   const askedAboutAllergy = history.some((entry) => entry.role === "bot" && entry.text.includes(ALLERGY_QUESTION));
   if (decision.status === "order" && !askedAboutAllergy) {

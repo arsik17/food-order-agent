@@ -38,6 +38,44 @@ function orderLines(items: RequestedItem[], menu: MenuItem[]): string[] {
   });
 }
 
+// what the new order changed in the one shown before, so a change the customer asked for is never silent.
+// dishes are matched by id; a dish that appears twice in one order is not compared line by line
+export function changeLines(before: RequestedItem[], after: RequestedItem[], menu: MenuItem[]): string[] {
+  const name = (id: string) => menu.find((item) => item.id === id)?.name ?? id;
+  const ids = [...new Set([...before, ...after].map((item) => item.menu_item_id))];
+  return ids.flatMap((id) => {
+    const old = before.filter((item) => item.menu_item_id === id);
+    const now = after.filter((item) => item.menu_item_id === id);
+    if (old.length > 1 || now.length > 1) {
+      return [];
+    }
+    const [was] = old;
+    const [is] = now;
+    if (!was && is) {
+      return [`Добавил «${name(id)}» x${is.quantity}.`];
+    }
+    if (was && !is) {
+      return [`Убрал «${name(id)}».`];
+    }
+    if (!was || !is) {
+      return [];
+    }
+    const lines: string[] = [];
+    if (was.quantity !== is.quantity) {
+      lines.push(`«${name(id)}»: теперь x${is.quantity} вместо x${was.quantity}.`);
+    }
+    const removed = is.removed_ingredients.filter((ingredient) => !was.removed_ingredients.includes(ingredient));
+    const returned = was.removed_ingredients.filter((ingredient) => !is.removed_ingredients.includes(ingredient));
+    if (removed.length > 0) {
+      lines.push(`Убрал из «${name(id)}»: ${removed.join(", ")}.`);
+    }
+    if (returned.length > 0) {
+      lines.push(`Вернул в «${name(id)}»: ${returned.join(", ")}.`);
+    }
+    return lines;
+  });
+}
+
 export function unavailableReply(names: string[]): string {
   const dishes = names.map((name) => `«${name}»`).join(", ");
   return `К сожалению, сейчас нет в наличии: ${dishes}. Заказ не подтвержден, напишите, что взять вместо.`;

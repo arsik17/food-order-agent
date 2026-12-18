@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import type { DialogMessage } from "../domain/dialog.ts";
 import { menuSchema } from "../domain/menu.ts";
+import type { RequestedItem } from "../domain/order.ts";
 import { restaurantInfoSchema } from "../domain/restaurant.ts";
 import type { Embedder } from "../llm/embeddings.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/types.ts";
@@ -50,6 +51,7 @@ function fakeStore(
     recentMessages?: number;
     spentUsd?: number;
     restaurant?: typeof restaurant;
+    pendingItems?: RequestedItem[];
   } = {},
 ) {
   const saved: NewOrder[] = [];
@@ -81,6 +83,7 @@ function fakeStore(
       resolved.push(options.unavailable?.length ? "cancelled" : "confirmed");
       return { id: options.pendingOrderId, unavailable: options.unavailable ?? [] };
     },
+    loadPendingItems: async () => options.pendingItems ?? null,
     cancelPendingOrder: async () => {
       if (!options.pendingOrderId) {
         return null;
@@ -122,6 +125,25 @@ describe("handleMessage", () => {
     assert.equal(saved[0]?.rawMessage, "две маргариты");
     assert.equal(logs[0]?.orderId, "order-1");
     assert.equal(logs[0]?.error, null);
+  });
+
+  test("says what changed in the order shown before", async () => {
+    const pendingItems = [{ menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: [] }];
+    const { store } = fakeStore({
+      pendingItems,
+      history: [{ role: "bot", text: "Если у кого-то есть аллергия, напишите, я проверю блюда." }],
+    });
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "pizza_margherita", quantity: 2, removed_ingredients: ["базилик"] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+
+    const result = await handleMessage({ store, provider: fakeProvider(reply), model: "claude-haiku-5-5" }, message);
+
+    assert.ok(result.reply.startsWith("Убрал из «Маргарита»: базилик.\n\nВаш заказ:"), result.reply);
   });
 
   test("saves nothing for a clarify but still logs the call", async () => {
