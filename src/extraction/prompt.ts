@@ -1,7 +1,7 @@
 import type { DialogMessage } from "../domain/dialog.ts";
 import { ALLERGENS, type MenuItem } from "../domain/menu.ts";
 
-export const PROMPT_VERSION = "v11";
+export const PROMPT_VERSION = "v12";
 
 const RULES = `You turn the latest message from a food delivery customer into a structured request matched to the restaurant menu.
 
@@ -53,10 +53,11 @@ The input may start with earlier messages between the customer and the bot, olde
 - Write a removed ingredient exactly as it appears in that item's ingredient list: "без лука" for an item with "красный лук" becomes "красный лук".
 - If the item does not contain the ingredient, still write what the customer asked to remove, in lowercase nominative form. The system will tell the customer.
 - Adding extra ingredients is not supported. Treat a request for an extra as an item that is not in the menu.
+- Not eating or not liking something ("не ем грибы", "не люблю кинзу") is a wish to remove it, not an allergy: remove it from the ordered items that have it. A question about an ingredient together with such a wish changes the order too: return order with that ingredient removed.
 
 ## Allergies
 
-- If the customer mentions an allergy, put it in allergies using these codes: ${ALLERGENS.join(", ")}. Peanuts count as nuts, lactose as milk.
+- Only what the customer calls an allergy or an intolerance ("аллергия", "непереносимость") is an allergy. If the customer mentions one, put it in allergies using these codes: ${ALLERGENS.join(", ")}. Peanuts count as nuts, lactose as milk.
 - If an allergy does not fit any code, put it in other_allergies in the customer's words.
 - Do not change the order because of an allergy. Report it, and the system will check the dishes.
 
