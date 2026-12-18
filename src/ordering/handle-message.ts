@@ -12,6 +12,7 @@ import type { LlmProvider } from "../llm/types.ts";
 import { addLogContext, log } from "../logger.ts";
 import { type MenuSearch, searchQueries, selectMenu } from "../retrieval/menu-search.ts";
 import {
+  ALLERGY_QUESTION,
   belowMinimumReply,
   closedReply,
   FAILED_REPLY,
@@ -164,6 +165,10 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   let reply = nothingToResolve ? NO_PENDING_ORDER_REPLY : formatReply(decision, menu);
   if (unavailable.length > 0) {
     reply = unavailableReply(unavailable);
+  }
+  const askedAboutAllergy = history.some((entry) => entry.role === "bot" && entry.text.includes(ALLERGY_QUESTION));
+  if (decision.status === "order" && !askedAboutAllergy) {
+    reply = `${reply}\n${ALLERGY_QUESTION}`;
   }
   // "да, а сколько ждать?" or "плов, и через сколько привезете?": the order part is handled first,
   // then the question gets its answer in the same reply

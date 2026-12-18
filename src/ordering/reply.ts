@@ -8,6 +8,8 @@ export const FAILED_REPLY = "Не получилось разобрать соо
 export const ERROR_REPLY = "Что-то пошло не так. Попробуйте, пожалуйста, еще раз чуть позже.";
 export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, который ждет подтверждения. Напишите, что хотите заказать.";
 export const PAUSED_REPLY = "Сейчас бот не принимает заказы. Попробуйте, пожалуйста, позже.";
+// people rarely mention an allergy by themselves, so the bot asks once a dialog, under the first order summary
+export const ALLERGY_QUESTION = "Если у кого-то есть аллергия, напишите, я проверю блюда.";
 export const TOO_MANY_MESSAGES_REPLY =
   "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
 
@@ -70,8 +72,6 @@ export function formatReply(decision: Decision, menu: MenuItem[]): string {
       `Итого: ${orderTotal(decision.items, menu)} тг`,
       ...notes,
       "Все верно? Напишите «да», чтобы подтвердить.",
-      // people rarely mention an allergy by themselves, so the summary asks before the order is confirmed
-      "Если у кого-то есть аллергия, напишите, я проверю блюда.",
     ].join("\n");
   }
 

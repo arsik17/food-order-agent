@@ -539,6 +539,28 @@ describe("handleMessage", () => {
     assert.deepEqual(resolved, ["cancelled"]);
   });
 
+  test("asks about allergies under the first order summary only", async () => {
+    const reply = JSON.stringify({
+      status: "order",
+      items: [{ menu_item_id: "plov", quantity: 2, removed_ingredients: [] }],
+      allergies: [],
+      other_allergies: [],
+      has_question: false,
+    });
+    const first = await handleMessage(
+      { store: fakeStore().store, provider: fakeProvider(reply), model: "claude-haiku-5-5" },
+      { ...message, text: "два плова" },
+    );
+    assert.match(first.reply, /аллергия/);
+
+    const history = [{ role: "bot" as const, text: first.reply }];
+    const second = await handleMessage(
+      { store: fakeStore({ history }).store, provider: fakeProvider(reply), model: "claude-haiku-5-5" },
+      { ...message, text: "два плова" },
+    );
+    assert.doesNotMatch(second.reply, /аллергия/);
+  });
+
   test("does not save an order while the restaurant is closed", async () => {
     const { store, saved, messages } = fakeStore({ restaurant });
     const reply = JSON.stringify({
