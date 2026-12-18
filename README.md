@@ -99,18 +99,16 @@ The small OpenAI model missed slang and Latin names: "фила" found rolls with
 ## How a message is handled
 
 ```mermaid
-flowchart LR
-  tg["Telegram"] --> bot["bot<br/>webhook, each update once"]
-  bot --> handle["handleMessage"]
-  handle -->|"menu over 100 dishes"| search["search<br/>pgvector"]
+flowchart TD
+  tg["Telegram"] --> handle["bot and handleMessage<br/>each update once, the conversation so far"]
+  handle -->|"menu over 100 dishes"| search["search in pgvector"]
   search --> model
-  handle --> model["model<br/>text to request<br/>JSON schema + Zod"]
-  model --> rules["decideOrder<br/>allergens, substitutes"]
-  model -->|"question, greeting"| agent["agent<br/>read-only tools"]
-  rules --> db[("Postgres<br/>pending order")]
+  handle --> model["model: text to request<br/>JSON schema + Zod"]
+  model -->|"question, greeting"| agent["agent with read-only tools"]
+  model --> rules["decideOrder: allergens, substitutes"]
+  rules --> db[("Postgres: pending order")]
   db -->|"yes + address"| outbox[("crm_outbox")]
-  outbox --> worker["worker<br/>retries, HMAC"]
-  worker --> crm["CRM webhook"]
+  outbox --> crm["worker to CRM webhook<br/>retries, HMAC"]
 ```
 
 1. **Bot** ([src/bot.ts](src/bot.ts)). Takes an update from the Telegram webhook (or from long polling in local development). Each update id is stored, so a message Telegram resends is handled once.
