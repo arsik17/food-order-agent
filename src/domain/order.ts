@@ -118,7 +118,11 @@ function findItem(menuById: Map<string, MenuItem>, id: string): MenuItem {
   return item;
 }
 
-// offers the safe items of the same category that share the most ingredients with the one we refuse
+// a large menu has dozens of safe dishes in one category, and a customer reads a few
+const MAX_SUBSTITUTES = 3;
+
+// offers the safe items of the same category that share the most ingredients with the one we refuse.
+// when none share any, like drinks, the closest in price come first, so a cheap drink is not swapped for a dear one
 function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Allergen>, kept: RequestedItem[]): Decision {
   const options = menu.filter(
     (other) => other.id !== item.id && other.category === item.category && isSafe(other, allergies),
@@ -126,7 +130,9 @@ function allergenConflict(item: MenuItem, menu: MenuItem[], allergies: Set<Aller
   const shared = (other: MenuItem) =>
     other.ingredients.filter((ingredient) => item.ingredients.includes(ingredient)).length;
   const best = Math.max(0, ...options.map(shared));
-  const candidates = best > 0 ? options.filter((other) => shared(other) === best) : options;
+  const candidates = (best > 0 ? options.filter((other) => shared(other) === best) : options)
+    .toSorted((a, b) => Math.abs(a.price - item.price) - Math.abs(b.price - item.price))
+    .slice(0, MAX_SUBSTITUTES);
 
   return {
     status: "clarify",

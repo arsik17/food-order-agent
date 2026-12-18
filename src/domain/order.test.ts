@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
-import { type Allergen, menuSchema } from "./menu.ts";
+import { type Allergen, type MenuItem, menuSchema } from "./menu.ts";
 import { type CustomerRequest, decideOrder, orderTotal } from "./order.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
@@ -75,6 +75,30 @@ describe("decideOrder", () => {
       candidates: ["pizza_chicken_bbq"],
       kept_items: [],
     });
+  });
+
+  test("offers at most three substitutes, the closest in price first", () => {
+    const drinks = Array.from({ length: 6 }, (_, i) => ({
+      id: `drink_${i}`,
+      name: `Напиток ${i}`,
+      category: "drinks",
+      price: 500 + i * 100,
+      ingredients: [`вкус ${i}`],
+      removable: [],
+      allergens: [],
+    }));
+    const ayran: MenuItem = {
+      id: "ayran",
+      name: "Айран",
+      category: "drinks",
+      price: 800,
+      ingredients: ["айран"],
+      removable: [],
+      allergens: ["milk"],
+    };
+    const decision = decideOrder(order([["ayran", 1]]), [ayran, ...drinks], ["milk"]);
+    assert.ok(decision.status === "clarify" && decision.reason === "allergen_conflict");
+    assert.deepEqual(decision.candidates, ["drink_3", "drink_2", "drink_4"]);
   });
 
   test("uses an allergy mentioned in the message, even with no safe alternative", () => {
