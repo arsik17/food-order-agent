@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { createTelegramClient, parseUpdate } from "./telegram.ts";
+import { createTelegramClient, parseUpdate, splitMessage } from "./telegram.ts";
 
 describe("parseUpdate", () => {
   test("takes chat id and text from a text message", () => {
@@ -66,5 +66,70 @@ describe("telegram client", () => {
     const fakeFetch = (async () =>
       new Response(JSON.stringify({ ok: false, description: "chat not found" }))) as typeof fetch;
     await assert.rejects(createTelegramClient("TOKEN", fakeFetch).send(1, "x"), /chat not found/);
+  });
+
+  test("tries again after a network error and a 5xx, then sends", async () => {
+    const answers = [
+      () => {
+        throw new TypeError("fetch failed");
+      },
+      () => new Response("<html>bad gateway</html>", { status: 502 }),
+      () => new Response(JSON.stringify({ ok: true, result: {} })),
+    ];
+    let calls = 0;
+    const fakeFetch = (async () => answers[calls++]?.()) as typeof fetch;
+    const waits: number[] = [];
+
+    await createTelegramClient("TOKEN", fakeFetch, async (ms) => waits.push(ms)).send(42, "привет");
+
+    assert.equal(calls, 3);
+    assert.deepEqual(waits, [1000, 2000]);
+  });
+
+  test("waits as long as telegram asks after a 429", async () => {
+    const answers = [
+      () =>
+        new Response(JSON.stringify({ ok: false, description: "too many", parameters: { retry_after: 3 } }), {
+          status: 429,
+        }),
+      () => new Response(JSON.stringify({ ok: true, result: {} })),
+    ];
+    let calls = 0;
+    const fakeFetch = (async () => answers[calls++]?.()) as typeof fetch;
+    const waits: number[] = [];
+
+    await createTelegramClient("TOKEN", fakeFetch, async (ms) => waits.push(ms)).send(42, "привет");
+
+    assert.deepEqual(waits, [3000]);
+  });
+
+  test("does not try again when the chat does not exist", async () => {
+    let calls = 0;
+    const fakeFetch = (async () => {
+      calls++;
+      return new Response(JSON.stringify({ ok: false, description: "chat not found" }), { status: 400 });
+    }) as typeof fetch;
+    await assert.rejects(createTelegramClient("TOKEN", fakeFetch, async () => {}).send(1, "x"), /chat not found/);
+    assert.equal(calls, 1);
+  });
+
+  test("sends a text longer than one telegram message in parts", async () => {
+    const sent: string[] = [];
+    const fakeFetch = (async (_url: string, init: RequestInit) => {
+      sent.push(JSON.parse(String(init.body)).text);
+      return new Response(JSON.stringify({ ok: true, result: {} }));
+    }) as typeof fetch;
+    const text = `${"а".repeat(3000)}\n${"б".repeat(3000)}`;
+
+    await createTelegramClient("TOKEN", fakeFetch).send(42, text);
+
+    assert.deepEqual(sent, ["а".repeat(3000), "б".repeat(3000)]);
+  });
+});
+
+describe("splitMessage", () => {
+  test("leaves a short text whole and cuts a line with no break at the limit", () => {
+    assert.deepEqual(splitMessage("привет"), ["привет"]);
+    assert.deepEqual(splitMessage("абвгд", 2), ["аб", "вг", "д"]);
   });
 });
