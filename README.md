@@ -1,5 +1,7 @@
 # food-order-agent
 
+[![ci](https://github.com/arsik17/food-order-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/arsik17/food-order-agent/actions/workflows/ci.yml)
+
 A Telegram bot that takes food orders written in free text: Russian, Kazakh, slang, typos, speech-to-text output. It turns a message into a structured order, checks it against the menu and the customer's allergies, asks when something is unclear, takes the delivery address and shows the delivery fee, saves the order to Postgres after the customer confirms it, and sends it to a CRM webhook. Questions that are not orders, like opening hours, delivery time or "where is my order", go to an agent with read-only tools. A menu of more than 100 dishes is searched with embeddings in pgvector before the model sees it.
 
 Most of the work went into the eval harness: 88 test conversations on a 16-dish menu and 85 on a 262-dish menu that every model, prompt and search change is measured against, including a separate count of the mistakes that could hurt a customer, plus evals for the agent's answers and for the search alone.
