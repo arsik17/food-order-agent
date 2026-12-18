@@ -41,6 +41,7 @@ function startWorkerIfAsked() {
   if (!config.RUN_CRM_WORKER) {
     return null;
   }
+  // checked in env.ts already; this only tells typescript
   if (!config.CRM_WEBHOOK_URL || !config.CRM_WEBHOOK_SECRET) {
     throw new Error("RUN_CRM_WORKER needs CRM_WEBHOOK_URL and CRM_WEBHOOK_SECRET");
   }
