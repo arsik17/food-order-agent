@@ -22,3 +22,35 @@ export function toLlmCall(
     response: result.text || JSON.stringify(result.toolCalls),
   };
 }
+
+// a call that threw reports no usage, so it is logged with its time and zero tokens.
+// its real cost is unknown; the maxTokens of the request bounds it
+export function failedLlmCall(
+  provider: LlmProvider,
+  model: ModelId,
+  promptVersion: string,
+  latencyMs: number,
+): LlmCall {
+  return {
+    provider: provider.name,
+    model,
+    promptVersion,
+    inputTokens: 0,
+    outputTokens: 0,
+    cacheReadTokens: 0,
+    cacheWriteTokens: 0,
+    latencyMs,
+    costUsd: 0,
+    response: "",
+  };
+}
+
+// carries the calls made before a failure, the failed one last, so they still reach the llm_calls log
+export class LlmCallError extends Error {
+  readonly calls: LlmCall[];
+
+  constructor(cause: unknown, calls: LlmCall[]) {
+    super(cause instanceof Error ? cause.message : String(cause), { cause });
+    this.calls = calls;
+  }
+}

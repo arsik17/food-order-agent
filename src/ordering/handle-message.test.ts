@@ -396,7 +396,7 @@ describe("handleMessage", () => {
 
   test("asks the fallback model when the main provider fails", async (t) => {
     const logged = t.mock.method(console, "error", () => {});
-    const { store, saved } = fakeStore();
+    const { store, saved, logs } = fakeStore();
     const down: LlmProvider = {
       name: "anthropic",
       complete: async () => {
@@ -424,6 +424,10 @@ describe("handleMessage", () => {
     assert.equal(result.ok, true);
     assert.equal(saved.length, 1);
     assert.equal(logged.mock.callCount(), 1);
+    // the failed attempt is logged too, so its time shows up and it is not invisible to the budget
+    assert.equal(logs[0]?.error, "timeout");
+    assert.equal(logs[0]?.call.model, "claude-haiku-5-5");
+    assert.equal(logs[1]?.call.model, "gemini-3.5-flash-lite");
   });
 
   test("asks the fallback model when the main provider fails in the middle of an answer", async (t) => {

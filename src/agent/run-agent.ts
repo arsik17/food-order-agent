@@ -1,8 +1,8 @@
 import type { DialogMessage } from "../domain/dialog.ts";
 import { buildUserContent } from "../extraction/prompt.ts";
-import { toLlmCall } from "../llm/call.ts";
+import { failedLlmCall, LlmCallError, toLlmCall } from "../llm/call.ts";
 import type { ModelId } from "../llm/models.ts";
-import type { ChatMessage, LlmCall, LlmProvider, ToolResult } from "../llm/types.ts";
+import type { ChatMessage, CompletionResult, LlmCall, LlmProvider, ToolResult } from "../llm/types.ts";
 import { AGENT_PROMPT_VERSION } from "./prompt.ts";
 import type { AgentTool } from "./tools.ts";
 
@@ -11,6 +11,8 @@ export const AGENT_GAVE_UP_REPLY = "Не получилось найти отв�
 // an agent call has no json schema to compile and answers in a few seconds. the default 40 s timeout is there for
 // the first schema call, and on an agent call it kept customers waiting 42 s when the provider stalled
 export const AGENT_CALL_TIMEOUT_MS = 15_000;
+// an answer is a few short sentences, about 200 tokens. the cap keeps a request for a long text cheap
+const AGENT_MAX_TOKENS = 1000;
 
 export type AgentOptions = {
   provider: LlmProvider;
@@ -45,13 +47,22 @@ export async function runAgent(options: AgentOptions): Promise<AgentRun> {
   const toolCalls: AgentRun["toolCalls"] = [];
 
   for (let step = 0; step < options.maxSteps; step++) {
-    const result = await options.provider.complete({
-      model: options.model,
-      system: options.system,
-      messages,
-      tools: options.tools,
-      timeoutMs: AGENT_CALL_TIMEOUT_MS,
-    });
+    const startedAt = performance.now();
+    let result: CompletionResult;
+    try {
+      result = await options.provider.complete({
+        model: options.model,
+        system: options.system,
+        messages,
+        tools: options.tools,
+        timeoutMs: AGENT_CALL_TIMEOUT_MS,
+        maxTokens: AGENT_MAX_TOKENS,
+      });
+    } catch (error) {
+      const latencyMs = Math.round(performance.now() - startedAt);
+      const failed = failedLlmCall(options.provider, options.model, AGENT_PROMPT_VERSION, latencyMs);
+      throw new LlmCallError(error, [...calls, failed]);
+    }
 
     calls.push(toLlmCall(options.provider, options.model, AGENT_PROMPT_VERSION, result));
 

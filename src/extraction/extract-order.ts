@@ -1,9 +1,9 @@
 import { z } from "zod";
 import type { DialogMessage } from "../domain/dialog.ts";
 import type { MenuItem } from "../domain/menu.ts";
-import { toLlmCall } from "../llm/call.ts";
+import { failedLlmCall, LlmCallError, toLlmCall } from "../llm/call.ts";
 import type { ModelId } from "../llm/models.ts";
-import type { LlmCall, LlmProvider } from "../llm/types.ts";
+import type { CompletionResult, LlmCall, LlmProvider } from "../llm/types.ts";
 import { buildSystemPrompt, buildUserContent, PROMPT_VERSION } from "./prompt.ts";
 import { buildExtractionSchema, type Extraction } from "./schema.ts";
 
@@ -22,6 +22,9 @@ export type ExtractionRequest = {
   districts: string[];
 };
 
+// a long order is a few hundred tokens of json. the cap keeps a message that asks for a long text cheap
+const MAX_EXTRACTION_TOKENS = 2000;
+
 export async function extractOrder(
   provider: LlmProvider,
   model: ModelId,
@@ -35,14 +38,22 @@ export async function extractOrder(
     districts,
   );
 
-  const result = await provider.complete({
-    model,
-    system: foundDishes ? buildSystemPrompt(menu, "message") : buildSystemPrompt(menu, "system"),
-    // history goes inside one user turn instead of alternating roles: the bot's replies are plain text,
-    // while this model only answers with json, and some providers require strict role order
-    messages: [{ role: "user", content: buildUserContent(history, message, foundDishes ?? null) }],
-    outputSchema: schema,
-  });
+  const startedAt = performance.now();
+  let result: CompletionResult;
+  try {
+    result = await provider.complete({
+      model,
+      system: foundDishes ? buildSystemPrompt(menu, "message") : buildSystemPrompt(menu, "system"),
+      // history goes inside one user turn instead of alternating roles: the bot's replies are plain text,
+      // while this model only answers with json, and some providers require strict role order
+      messages: [{ role: "user", content: buildUserContent(history, message, foundDishes ?? null) }],
+      outputSchema: schema,
+      maxTokens: MAX_EXTRACTION_TOKENS,
+    });
+  } catch (error) {
+    const latencyMs = Math.round(performance.now() - startedAt);
+    throw new LlmCallError(error, [failedLlmCall(provider, model, PROMPT_VERSION, latencyMs)]);
+  }
 
   const call = toLlmCall(provider, model, PROMPT_VERSION, result);
 

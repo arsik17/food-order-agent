@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { z } from "zod";
+import { LlmCallError } from "../llm/call.ts";
 import type { CompletionRequest, CompletionResult, LlmProvider, ToolCall } from "../llm/types.ts";
 import { AGENT_CALL_TIMEOUT_MS, AGENT_GAVE_UP_REPLY, type AgentOptions, runAgent } from "./run-agent.ts";
 import type { AgentTool } from "./tools.ts";
@@ -119,6 +120,21 @@ describe("runAgent", () => {
     const provider = scriptedProvider([{ text: "ok" }]);
     await runAgent(options(provider));
     assert.equal(provider.requests[0]?.timeoutMs, AGENT_CALL_TIMEOUT_MS);
+  });
+
+  test("keeps the paid steps when a later call fails, so they still reach the log", async () => {
+    const provider = scriptedProvider([callTool("get_restaurant_info")]);
+    const error = await runAgent(options(provider)).catch((caught: unknown) => caught);
+    assert.ok(error instanceof LlmCallError);
+    assert.equal(error.calls.length, 2);
+    assert.equal(error.calls[0]?.inputTokens, 100);
+    assert.equal(error.calls[1]?.costUsd, 0);
+  });
+
+  test("caps the length of every answer", async () => {
+    const provider = scriptedProvider([{ text: "ok" }]);
+    await runAgent(options(provider));
+    assert.equal(provider.requests[0]?.maxTokens, 1000);
   });
 
   test("tells the model about a tool that does not exist instead of throwing", async () => {

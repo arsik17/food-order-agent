@@ -6,6 +6,7 @@ import type { MenuItem } from "../domain/menu.ts";
 import { type Decision, decideOrder, orderTotal } from "../domain/order.ts";
 import { type Delivery, deliveryTo, isOpen, type RestaurantInfo } from "../domain/restaurant.ts";
 import { extractOrder } from "../extraction/extract-order.ts";
+import { LlmCallError } from "../llm/call.ts";
 import { EMBEDDING_MODEL } from "../llm/embeddings.ts";
 import type { ModelId } from "../llm/models.ts";
 import type { LlmProvider } from "../llm/types.ts";
@@ -27,7 +28,7 @@ import {
   unavailableReply,
   unknownDistrictReply,
 } from "./reply.ts";
-import type { DialogScope, OrderStore, PendingOrder } from "./store.ts";
+import type { DialogScope, LlmCallLog, OrderStore, PendingOrder } from "./store.ts";
 
 // a dialog ends with a confirmed order, so this is only a cap on the cost of a very long one
 const HISTORY_LIMIT = 50;
@@ -106,7 +107,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const info = await store.loadRestaurantInfo(scope.restaurantId);
   const districts = info.delivery_zones.map((zone) => zone.district);
   const shown = await menuForModel(deps, scope, menu, history, message.text);
-  const outcome = await withFallback(deps, (provider, model) =>
+  const outcome = await withFallback(deps, "extract_order", (provider, model) =>
     extractOrder(provider, model, {
       menu,
       districts,
@@ -246,15 +247,36 @@ function addressReply(
 
 // only a failed call goes to the fallback: timeouts, network errors, a provider that is down.
 // a bad answer is a normal result that comes back as ok: false and is not retried with another model
-async function withFallback<T>(deps: Deps, call: (provider: LlmProvider, model: ModelId) => Promise<T>): Promise<T> {
+async function withFallback<T>(
+  deps: Deps,
+  purpose: LlmCallLog["purpose"],
+  call: (provider: LlmProvider, model: ModelId) => Promise<T>,
+): Promise<T> {
   try {
     return await call(deps.provider, deps.model);
   } catch (error) {
+    await logFailedCalls(deps, purpose, error);
     if (!deps.fallback) {
       throw error;
     }
     log.error("model failed, trying the fallback", error, { model: deps.model, fallback: deps.fallback.model });
-    return call(deps.fallback.provider, deps.fallback.model);
+    try {
+      return await call(deps.fallback.provider, deps.fallback.model);
+    } catch (fallbackError) {
+      await logFailedCalls(deps, purpose, fallbackError);
+      throw fallbackError;
+    }
+  }
+}
+
+// a failed attempt is logged too: its time is real, and an agent may have paid for steps before it failed
+async function logFailedCalls(deps: Deps, purpose: LlmCallLog["purpose"], error: unknown): Promise<void> {
+  if (!(error instanceof LlmCallError)) {
+    return;
+  }
+  for (const call of error.calls) {
+    const failed = call === error.calls.at(-1);
+    await deps.store.logLlmCall({ call, purpose, orderId: null, error: failed ? error.message : null });
   }
 }
 
@@ -324,7 +346,7 @@ async function answerQuestion(
     search && menu.length > FULL_MENU_LIMIT
       ? (query: string) => searchAndLog(deps, search, scope, menu, searchQueries([], query, search))
       : undefined;
-  const run = await withFallback(deps, (provider, model) =>
+  const run = await withFallback(deps, "answer_question", (provider, model) =>
     runAgent({
       provider,
       model,
