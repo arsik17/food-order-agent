@@ -36,7 +36,7 @@ export type AgentRun = {
 
 export async function runAgent(options: AgentOptions): Promise<AgentRun> {
   const handled = options.alreadyAnswered
-    ? `\n\nThe bot has already answered the order part of this message with:\n${options.alreadyAnswered}\nAnswer only the rest.`
+    ? `\n\nThe bot has already answered the order part of this message with:\n${options.alreadyAnswered}\nAnswer only the rest, in one short sentence, and do not repeat, doubt or add to what that answer did.`
     : "";
   const messages: ChatMessage[] = [
     { role: "user", content: `${buildUserContent(options.history, options.question)}${handled}` },
