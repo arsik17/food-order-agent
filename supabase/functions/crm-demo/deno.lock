@@ -1,0 +1,20 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:postgres@3": "3.4.11",
+    "npm:zod@4": "4.6.5"
+  },
+  "npm": {
+    "postgres@3.4.11": {
+      "integrity": "sha512-Nq+91BoO4YpEuINyPO+Vq61gyZSqLnhYxxlmTM4yFnJNljC8awbwLlIfUyWlLFLb05Vkx3pPfv6FSvCu/CA2CA=="
+    },
+    "zod@4.6.5": {
+      "integrity": "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q=="
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "npm:zod@4"
+    ]
+  }
+}

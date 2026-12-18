@@ -12,9 +12,10 @@ const sql = postgres(dbUrl, { prepare: false, max: 1 });
 
 Deno.serve((request) =>
   handleDeal(request, secret, {
+    // the driver turns the value into json itself; a string given here would be saved as one json string
     async save(key, deal) {
       const rows = await sql`
-        insert into crm.deals (idempotency_key, payload) values (${key}, ${JSON.stringify(deal)}::jsonb)
+        insert into crm.deals (idempotency_key, payload) values (${key}, ${sql.json(deal as postgres.JSONValue)})
         on conflict do nothing
         returning idempotency_key`;
       return rows.length === 1;
