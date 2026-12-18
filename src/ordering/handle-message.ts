@@ -25,6 +25,7 @@ import {
   PAUSED_REPLY,
   TOO_LONG_REPLY,
   TOO_MANY_MESSAGES_REPLY,
+  TOO_MANY_TODAY_REPLY,
   unavailableReply,
   unknownDistrictReply,
 } from "./reply.ts";
@@ -45,6 +46,10 @@ export const FULL_MENU_LIMIT = 100;
 // every message is a paid model call, so one chat cannot send more than this in a minute.
 // the count is in the database, so it holds for several server instances too
 export const MESSAGES_PER_MINUTE = 10;
+// an order takes 8 to 10 messages. with every answer capped, this also caps what one chat can spend in a day,
+// so one person cannot use up the daily budget of every customer
+export const MESSAGES_PER_DAY = 60;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export class UnknownRestaurantError extends Error {}
 
@@ -77,7 +82,7 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
     return { ok: false, error: "message is too long", reply: TOO_LONG_REPLY };
   }
   if (deps.dailyBudgetUsd !== undefined) {
-    const spent = await store.costSince(new Date(Date.now() - 24 * 60 * 60 * 1000));
+    const spent = await store.costSince(new Date(Date.now() - DAY_MS));
     if (spent >= deps.dailyBudgetUsd) {
       log.warn("daily budget is spent, not calling the model", { spent, budget: deps.dailyBudgetUsd });
       return { ok: false, error: "daily budget is spent", reply: PAUSED_REPLY };
@@ -92,6 +97,9 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   const scope: DialogScope = { customerId: customer.id, restaurantId: message.restaurantId };
   addLogContext({ customerId: customer.id });
   // a refused message is not saved, so a chat that keeps sending is let through again a minute after it stops
+  if ((await store.countCustomerMessages(scope, new Date(Date.now() - DAY_MS))) >= MESSAGES_PER_DAY) {
+    return { ok: false, error: "daily message limit", reply: TOO_MANY_TODAY_REPLY };
+  }
   if ((await store.countCustomerMessages(scope, new Date(Date.now() - 60_000))) >= MESSAGES_PER_MINUTE) {
     return { ok: false, error: "too many messages", reply: TOO_MANY_MESSAGES_REPLY };
   }

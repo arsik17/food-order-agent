@@ -11,6 +11,8 @@ export const NO_PENDING_ORDER_REPLY = "Сейчас нет заказа, кот�
 export const PAUSED_REPLY = "Сейчас бот не принимает заказы. Попробуйте, пожалуйста, позже.";
 // people rarely mention an allergy by themselves, so the bot asks once a dialog, under the first order summary
 export const ALLERGY_QUESTION = "Если у кого-то есть аллергия, напишите, я проверю блюда.";
+export const TOO_MANY_TODAY_REPLY =
+  "На сегодня лимит сообщений закончился. Напишите, пожалуйста, завтра или позвоните в ресторан.";
 export const TOO_MANY_MESSAGES_REPLY =
   "Слишком много сообщений подряд. Подождите, пожалуйста, минуту и напишите снова.";
 

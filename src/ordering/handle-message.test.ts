@@ -10,7 +10,7 @@ import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/ty
 import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
-import { NO_PENDING_ORDER_REPLY, PAUSED_REPLY, TOO_MANY_MESSAGES_REPLY } from "./reply.ts";
+import { NO_PENDING_ORDER_REPLY, PAUSED_REPLY, TOO_MANY_MESSAGES_REPLY, TOO_MANY_TODAY_REPLY } from "./reply.ts";
 import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore, PendingOrder } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
@@ -50,6 +50,7 @@ function fakeStore(
     menu?: typeof menu;
     unavailable?: string[];
     recentMessages?: number;
+    messagesToday?: number;
     spentUsd?: number;
     restaurant?: typeof restaurant;
     // the order waiting for a "yes". left out, a test with pendingOrderId gets one that already has an address
@@ -77,7 +78,9 @@ function fakeStore(
       return options.history ?? [];
     },
     lastConfirmedAt: async () => options.confirmedAt ?? null,
-    countCustomerMessages: async () => options.recentMessages ?? 0,
+    // the last minute and the last day are told apart by how far back the count starts
+    countCustomerMessages: async (_scope, since) =>
+      Date.now() - since.getTime() > 120_000 ? (options.messagesToday ?? 0) : (options.recentMessages ?? 0),
     costSince: async () => options.spentUsd ?? 0,
     confirmPendingOrder: async () => {
       if (!options.pendingOrderId) {
@@ -743,6 +746,18 @@ describe("handleMessage", () => {
 
     assert.equal(result.ok, false);
     assert.equal(result.reply, TOO_MANY_MESSAGES_REPLY);
+    assert.equal(provider.requests.length, 0);
+    assert.deepEqual(messages, []);
+    assert.deepEqual(logs, []);
+  });
+
+  test("stops a chat after its messages for the day, without calling the model", async () => {
+    const { store, messages, logs } = fakeStore({ messagesToday: 60 });
+    const provider = fakeProvider("{}");
+
+    const result = await handleMessage({ store, provider, model: "claude-haiku-5-5" }, message);
+
+    assert.equal(result.reply, TOO_MANY_TODAY_REPLY);
     assert.equal(provider.requests.length, 0);
     assert.deepEqual(messages, []);
     assert.deepEqual(logs, []);
