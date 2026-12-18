@@ -23,6 +23,7 @@ import {
   formatReply,
   NO_PENDING_ORDER_REPLY,
   PAUSED_REPLY,
+  QUESTION_FAILED_REPLY,
   TOO_LONG_REPLY,
   TOO_MANY_MESSAGES_REPLY,
   TOO_MANY_TODAY_REPLY,
@@ -231,7 +232,16 @@ export async function handleMessage(deps: Deps, message: IncomingMessage): Promi
   // then the question gets its answer in the same reply
   const asksToo = "has_question" in outcome.extraction && outcome.extraction.has_question;
   if (asksToo && !nothingToResolve && unavailable.length === 0) {
-    reply = `${reply}\n\n${await answerQuestion(deps, scope, menu, history, message.text, reply)}`;
+    // the order part is already saved or confirmed, so a failed answer must not hide it behind an error:
+    // the customer would think the order failed and order again
+    let answer: string;
+    try {
+      answer = await answerQuestion(deps, scope, menu, history, message.text, reply);
+    } catch (error) {
+      log.error("question after the order part failed", error);
+      answer = QUESTION_FAILED_REPLY;
+    }
+    reply = `${reply}\n\n${answer}`;
   }
   await store.saveMessage(scope, { role: "bot", text: reply });
 

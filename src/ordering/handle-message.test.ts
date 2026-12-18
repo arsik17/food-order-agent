@@ -10,7 +10,13 @@ import type { CompletionRequest, CompletionResult, LlmProvider } from "../llm/ty
 import { loadMenuEmbeddings } from "../retrieval/menu-embeddings.ts";
 import { createMemoryIndex } from "../retrieval/menu-search.ts";
 import { handleMessage, MAX_MESSAGE_LENGTH, UnknownRestaurantError } from "./handle-message.ts";
-import { NO_PENDING_ORDER_REPLY, PAUSED_REPLY, TOO_MANY_MESSAGES_REPLY, TOO_MANY_TODAY_REPLY } from "./reply.ts";
+import {
+  NO_PENDING_ORDER_REPLY,
+  PAUSED_REPLY,
+  QUESTION_FAILED_REPLY,
+  TOO_MANY_MESSAGES_REPLY,
+  TOO_MANY_TODAY_REPLY,
+} from "./reply.ts";
 import type { HistoryQuery, LlmCallLog, NewOrder, OrderStore, PendingOrder } from "./store.ts";
 
 const menu = menuSchema.parse(JSON.parse(readFileSync("data/menu.json", "utf8"))).items;
@@ -285,6 +291,45 @@ describe("handleMessage", () => {
 
     assert.equal(result.ok && result.decision.status, "clarify");
     assert.deepEqual(resolved, ["cancelled"]);
+  });
+
+  test("keeps the confirmation when the answer to the question fails", async (t) => {
+    const logged = t.mock.method(console, "error", () => {});
+    const { store, resolved, messages } = fakeStore({ pendingOrderId: "order-7" });
+    let callCount = 0;
+    const provider: LlmProvider = {
+      name: "anthropic",
+      complete: async () => {
+        callCount++;
+        if (callCount > 1) {
+          throw new Error("timeout");
+        }
+        return {
+          text: JSON.stringify({ status: "confirm", has_question: true }),
+          stopReason: "end",
+          toolCalls: [],
+          inputTokens: 100,
+          outputTokens: 10,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          latencyMs: 5,
+        };
+      },
+    };
+
+    const result = await handleMessage(
+      { store, provider, model: "claude-haiku-5-5" },
+      { ...message, text: "да, а сколько ждать?" },
+    );
+
+    assert.deepEqual(resolved, ["confirmed"]);
+    assert.equal(result.ok, true);
+    assert.equal(
+      result.reply,
+      `Спасибо, заказ подтвержден. Привезем примерно через 45 минут.\n\n${QUESTION_FAILED_REPLY}`,
+    );
+    assert.equal(messages.at(-1)?.text, result.reply);
+    assert.equal(logged.mock.callCount(), 1);
   });
 
   test("confirms first and then answers the question in the same reply", async () => {
