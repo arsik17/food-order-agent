@@ -6,7 +6,7 @@ const updateSchema = z.object({
   update_id: z.number().int(),
   message: z
     .object({
-      chat: z.object({ id: z.number().int() }),
+      chat: z.object({ id: z.number().int(), type: z.string() }),
       text: z.string().optional(),
     })
     .optional(),
@@ -23,7 +23,12 @@ export function parseUpdate(body: unknown): IncomingUpdate {
   const text = update.message?.text?.trim();
   return {
     updateId: update.update_id,
-    message: update.message && text ? { chatId: update.message.chat.id, text } : null,
+    // a customer is one chat. in a group every member would share one customer and could confirm,
+    // cancel or read the order of another, so the bot only talks in private chats
+    message:
+      update.message && text && update.message.chat.type === "private"
+        ? { chatId: update.message.chat.id, text }
+        : null,
   };
 }
 

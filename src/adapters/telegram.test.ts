@@ -16,6 +16,11 @@ describe("parseUpdate", () => {
     assert.deepEqual(parseUpdate(update), { updateId: 8, message: null });
   });
 
+  test("skips a message from a group chat", () => {
+    const update = { update_id: 10, message: { message_id: 3, chat: { id: -100, type: "group" }, text: "да" } };
+    assert.deepEqual(parseUpdate(update), { updateId: 10, message: null });
+  });
+
   test("skips updates that are not new messages", () => {
     assert.deepEqual(parseUpdate({ update_id: 9, edited_message: { text: "x" } }), { updateId: 9, message: null });
   });
