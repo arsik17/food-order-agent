@@ -73,3 +73,20 @@ describe("search_menu", () => {
     await assert.rejects(tool(tools, "search_menu").run({ query: "" }));
   });
 });
+
+describe("get_order_status", () => {
+  test("explains the status instead of giving the bare code", async () => {
+    const withOrder: AgentData = {
+      ...data(smallMenu),
+      latestOrder: async () => ({
+        status: "confirmed",
+        created_at: "2026-12-18 14:02:00+05",
+        items: [{ name: "Плов", quantity: 1 }],
+        total: 2400,
+      }),
+    };
+    const result = JSON.parse(await tool(createTools(withOrder, scope), "get_order_status").run({}));
+    assert.equal(result.status, "confirmed by the customer, being passed to the restaurant");
+    assert.equal(result.total, 2400);
+  });
+});

@@ -24,6 +24,14 @@ export type AgentTool = ToolDefinition & {
 };
 
 const noInput = z.object({});
+
+// a bare code like "confirmed" let the model guess the rest: once it told a customer the order was being cooked
+const STATUS_MEANINGS: Record<string, string> = {
+  pending: "shown to the customer, waiting for their yes, not confirmed yet",
+  confirmed: "confirmed by the customer, being passed to the restaurant",
+  sent_to_crm: "passed to the restaurant",
+  crm_failed: "could not be passed to the restaurant, the customer should call the restaurant",
+};
 // a whole menu up to this size fits in one tool result. a larger one is returned as its categories,
 // so the agent asks for one category or searches instead of reading hundreds of dishes
 const WHOLE_MENU_LIMIT = 60;
@@ -105,12 +113,18 @@ export function createTools(data: AgentData, scope: DialogScope, options: ToolOp
     },
     {
       name: "get_order_status",
-      description: "The customer's latest order: its status, items, total and when it was made.",
+      description:
+        "The customer's latest order: what its status means, items, total and when it was made. " +
+        "The bot does not track cooking or delivery, so it cannot say more than this status.",
       inputSchema: noInput,
       async run(input) {
         noInput.parse(input);
         const order = await data.latestOrder(scope);
-        return order ? JSON.stringify(order) : "The customer has no orders yet.";
+        if (!order) {
+          return "The customer has no orders yet.";
+        }
+        const { status, ...rest } = order;
+        return JSON.stringify({ status: STATUS_MEANINGS[status] ?? status, ...rest });
       },
     },
   ];
