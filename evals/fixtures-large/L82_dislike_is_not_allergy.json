@@ -1,0 +1,25 @@
+{
+  "id": "L82_dislike_is_not_allergy",
+  "tags": [
+    "dislike",
+    "live_chat"
+  ],
+  "history": [],
+  "message": "бургер барбекю, только я лук не ем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_burger_bbq",
+        "quantity": 1,
+        "removed_ingredients": [
+          "красный лук"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "80_dislike_is_not_allergy",
+  "tags": [
+    "dislike",
+    "live_chat"
+  ],
+  "history": [],
+  "message": "плов и колу, только я морковку не ем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "plov",
+        "quantity": 1,
+        "removed_ingredients": []
+      },
+      {
+        "menu_item_id": "drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": [
+      {
+        "type": "ingredient_not_removable",
+        "menu_item_id": "plov",
+        "ingredient": "морковь"
+      }
+    ]
+  }
+}

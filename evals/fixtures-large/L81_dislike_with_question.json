@@ -1,0 +1,39 @@
+{
+  "id": "L81_dislike_with_question",
+  "tags": [
+    "dislike",
+    "live_chat"
+  ],
+  "history": [
+    {
+      "role": "customer",
+      "text": "давайте большую с говядиной и колу"
+    },
+    {
+      "role": "bot",
+      "text": "Ваш заказ:\nШаурма с говядиной большая x1, 2900 тг\nCoca-Cola 0.5 x1, 700 тг\nИтого: 3600 тг\nВсе верно? Напишите «да», чтобы подтвердить.\nЕсли у кого-то есть аллергия, напишите, я проверю блюда."
+    }
+  ],
+  "message": "а лук там есть? я лук не ем",
+  "customer": {
+    "allergies": []
+  },
+  "expected": {
+    "status": "order",
+    "items": [
+      {
+        "menu_item_id": "big_shawarma_beef_big",
+        "quantity": 1,
+        "removed_ingredients": [
+          "красный лук"
+        ]
+      },
+      {
+        "menu_item_id": "big_drink_cola",
+        "quantity": 1,
+        "removed_ingredients": []
+      }
+    ],
+    "notes": []
+  }
+}
